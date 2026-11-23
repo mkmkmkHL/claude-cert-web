@@ -219,11 +219,14 @@ def nav_groups_block(items, groups, current_url, header):
     items.append('<div class="nav-sec">%s</div>' % header)
     for g in groups:
         active = current_url.startswith(g["prefix"])
-        items.append('<a class="nav-a%s" href="/%s"><span>%s</span></a>'
-                     % (" nav-active" if active else "", g["pages"][0][0], g["label"]))
-        if active:
-            items.append('<div class="nav-sub">' + "".join(
-                '<a href="/%s">%s</a>' % (u, lbl) for u, lbl, _ in g["pages"]) + "</div>")
+        items.append('<div class="nav-a nav-row%s">'
+                     '<a class="nav-a-lbl" href="/%s"><span>%s</span></a>'
+                     '<button class="nav-x" aria-expanded="%s" title="Expand or collapse">'
+                     '<span class="material-symbols-outlined text-[16px]">expand_more</span></button></div>'
+                     % (" nav-active" if active else "", g["pages"][0][0], g["label"],
+                        "true" if active else "false"))
+        items.append('<div class="nav-sub%s">' % (" open" if active else "") + "".join(
+            '<a href="/%s">%s</a>' % (u, lbl) for u, lbl, _ in g["pages"]) + "</div>")
 
 def nav_html(current_sec, current_url="", ray=None, pau=None):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
@@ -236,7 +239,7 @@ def nav_html(current_sec, current_url="", ray=None, pau=None):
         items.append('<a class="nav-a%s" href="/%s/index.html"><span>%s</span></a>'
                      % (" nav-active" if cur else "", sec, st))
         if cur:
-            items.append('<div class="nav-sub">' + "".join(
+            items.append('<div class="nav-sub open">' + "".join(
                 '<a href="/%s/%s.html">%s</a>' % (sec, "index" if f == "README" else f, p)
                 for f, p in EXAM_PAGES) + "</div>")
         if idx == 0 and ray:
@@ -248,7 +251,7 @@ def nav_html(current_sec, current_url="", ray=None, pau=None):
     items.append('<a class="nav-a%s" href="/guide/index.html"><span>Program guide</span></a>'
                  % (" nav-active" if cur else ""))
     if cur:
-        items.append('<div class="nav-sub">' + "".join(
+        items.append('<div class="nav-sub open">' + "".join(
             '<a href="/guide/%s.html">%s</a>' % ("index" if f == "README" else f,
                                                  GUIDE_TITLES.get(f, f.replace("-", " ").title()))
             for f in GUIDE_ORDER) + "</div>")
@@ -306,6 +309,10 @@ SHELL = """<!DOCTYPE html><html lang="en"><head>
    document.querySelectorAll('#nav a').forEach(function(a){
      a.style.display=a.textContent.toLowerCase().indexOf(v)<0?'none':'';});};
  var th=document.getElementById('theme-toggle');
+ document.querySelectorAll('.nav-x').forEach(function(b){
+   b.onclick=function(){var sub=b.parentNode.nextElementSibling;
+     var open=sub.classList.toggle('open');
+     b.setAttribute('aria-expanded',open);};});
  function paint(t){if(th)th.querySelector('span').textContent=t==='dark'?'light_mode':'dark_mode';}
  paint(document.documentElement.dataset.theme);
  if(th)th.onclick=function(){

@@ -1,0 +1,82 @@
+# CONTEXT — how this site is built, deployed, and maintained
+
+Audience: a human or AI agent picking this repo up cold. Read README.md first, this file second, `build/DESIGN.md` before touching any UI.
+
+## What this is
+
+An "all-in-1 learning station" for Claude certification study. The repo itself contains NO content pages — it contains a build pipeline that clones several public upstream repos at build time, converts their Markdown into one styled static site (`_site/`), and Vercel serves it.
+
+## Repo / account topology
+
+| Thing | Where | Role |
+|---|---|---|
+| This repo | `mkmkmkHL/claude-cert-web` (private, branch `main`) | Frontend + build pipeline. Connected to Vercel. |
+| Vercel project | `claude-cert-mk` (team `mkmkmk3`, user `mkwork1994-8428`, id `prj_vvbqTix9TtvBdO8TRsBf47i04Urb`) | Auto-builds on every push to `main`. |
+| Production URLs | `claude-cert-mk-mkmkmk3.vercel.app`, `claude-cert-theta.vercel.app` | Same deployment. |
+| Content sources (public, cloned at build time) | see table below | Input content. |
+| Private mirrors (GitHub `mkmkmkHL/claude-cert-*`) | each has `sync-upstream.yml` (daily merge from upstream) | Backups/notes workspace. The site does NOT read them — it clones the public upstreams (Vercel cannot clone private repos anonymously). |
+| Superseded repo | `mkmkmkHL/claude-cert-website` | Older copy of this pipeline. Delete when no longer needed. |
+
+## Content sources (fetched fresh on every build)
+
+| Site path | Upstream repo | Notes |
+|---|---|---|
+| `/guide/…` (53 pages + quiz/flashcard/tracker widgets) | `Amey-Thakur/CLAUDE-CERTIFICATIONS` | Assembled via upstream's own `.github/pages/assemble.sh` into `site-src/`, then converted. |
+| `/ray-beecham/…` (189 pages, 13 nav groups) | `raybeecham/claude-certified-associate-foundations` | MkDocs-materials style markdown, converted directly. |
+| `/paullarionov/…` (single long guide + TOC) | `paullarionov/claude-certified-architect` | Only `guide_en.md` + `README_en.md`; translations skipped. |
+
+Total ~242 pages. `build/build.py` rewrites all internal links; links to files we don't ship are externalized to GitHub.
+
+## Build pipeline (in order)
+
+1. `vercel.json` → `"buildCommand": "bash build/build.sh"`, `"outputDirectory": "_site"`.
+   - Vercel hard-caps inline buildCommand at 256 chars — that's why it's a script. Never inline the pipeline again.
+2. `build/build.sh`:
+   - `python3 -m venv .venv` + `pip install markdown pygments`
+   - `git clone --depth 1` each upstream into `_amey/`, `_ray/`, `_pau/`
+   - run upstream assemble.sh inside `_amey/`
+   - run `python build/build.py`
+3. `build/build.py`: generates `_site/` — every md → html using the shared SHELL template (topbar with search filter, sidebar nav, prose styling), home page from `build/home_body.html`, shared `site.css` + `tw.js` copied in.
+4. Vercel serves `_site/`.
+
+Frontend = Tailwind CDN + `build/tw.js` token config + `build/site.css` (hand-written shell/prose CSS). Design tokens and component rules: `build/DESIGN.md`.
+
+## Refresh / deploy triggers
+
+- Push to `main` → Vercel git integration builds (~15 s) → new production deployment.
+- Nightly: `.github/workflows/daily-rebuild.yml` (cron 06:30 UTC) curls the Vercel **deploy hook** (repo secret `VERCEL_DEPLOY_HOOK`, hook name `daily-rebuild`, branch main) → fresh clones of upstreams. Without this the content stays frozen until the next push.
+- The mirror repos sync from their upstreams separately (their own workflow, ~05:17 UTC).
+
+## Editing recipes
+
+- **Add a content source**: add a `git clone` line in `build.sh` + a conversion section in `build.py` (copy the paullarionov section — it's the simplest: N md files → N html + nav entry). Also add a mirror repo with `sync-upstream.yml` if you want a backup.
+- **Change styling**: `build/site.css` (shell, prose, nav) and `build/home_body.html` + `build/tw.js` (home page Tailwind tokens). Keep hex values in sync with `build/DESIGN.md`.
+- **Change content**: never vendor upstream files here — content lives upstream; this repo only converts. Fork + mirror if you need edits.
+
+## Local testing
+
+Requires git-bash (Windows) or any bash, and python 3.11+:
+
+```bash
+bash build/build.sh            # full pipeline, produces _site/ (~1 min)
+# or fast iteration after one full run (keeps _amey/_ray/_pau clones):
+python3 build/build.py && python3 -m http.server -d _site
+```
+
+Link audit after changes: any 404-checker over `_site/` (all `href`/`src` ending in .html/.css/.js must resolve locally).
+
+## Gotchas (learned the hard way)
+
+- Vercel `buildCommand` > 256 chars → build fails at config time, not at build time.
+- Building from a repo Vercel's GitHub app can't read → **empty deployment marked Ready** (site 404s with no error). `vercel project inspect --json` → check `link.repo` matches this repo. If a bad deploy ships, recover with `vercel rollback <last-good-url>`.
+- Private repos cannot be cloned inside a Vercel build without a token — only clone public upstreams.
+- pip on corporate network needs `--trusted-host pypi.org --trusted-host files.pythonhosted.org` (Vercel itself doesn't).
+- `guide/` widgets load their JS from the same origin; don't break the `/guide/` mount when renaming.
+- Don't reintroduce mkdocs/mkdocs-material into the build — pure `markdown` + `pygments` only.
+
+## Known in-progress / open items
+
+- Theme toggle DONE: theme tokens live in `build/site.css` (`:root` = light, `html[data-theme="dark"]` = warm charcoal). Button `#theme-toggle` in the top bar, persisted in localStorage `cc-theme`, default light. Keep any new colors as tokens so both themes stay in sync.
+- Widgets (quiz/flashcards/tracker) come from upstream `stylesheets/extra.css`, which requires mkdocs-material `--md-*` variables — these are mapped to the theme in `site.css`. If a widget looks unstyled after an upstream change, check for new `--md-*` usages there.
+- Stale pinned aliases `claude-cert-mk.vercel.app` / `claude-cert-mkm.vercel.app` need manual removal in the Vercel dashboard (CLI refuses).
+- Candidate extra sources not yet wired: `vkorost/claude-certified-developer-guide`, `AndyMDH/claude_developer_foundations`.

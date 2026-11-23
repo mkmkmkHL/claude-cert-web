@@ -256,8 +256,9 @@ def nav_html(current_sec, current_url="", ray=None, pau=None):
                  % (" nav-active" if current_sec == "certificates" else ""))
     return "\n".join(items)
 
-SHELL = """<!DOCTYPE html><html class="dark" lang="en"><head>
+SHELL = """<!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cc-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <title>%(title)s \u00b7 Claude Certifications</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -281,6 +282,7 @@ SHELL = """<!DOCTYPE html><html class="dark" lang="en"><head>
 <div class="relative hidden md:flex items-center bg-surface-interactive rounded-lg px-3 py-1.5 w-56">
 <span class="material-symbols-outlined text-text-secondary text-[18px] mr-2">search</span>
 <input id="nav-search" class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder-text-secondary focus:outline-none w-full" placeholder="Filter pages" type="text"></div>
+<button id="theme-toggle" class="hbtn" title="Toggle dark / light theme" aria-label="Toggle dark or light theme"><span class="material-symbols-outlined text-[18px]">dark_mode</span></button>
 <button id="toggle-toc" class="hbtn"><span class="material-symbols-outlined text-[18px] text-primary">toc</span><span class="hidden sm:inline">Contents</span></button>
 <a class="hbtn" href="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS" rel="noopener" target="_blank"><span class="material-symbols-outlined text-[18px]">code</span><span class="hidden sm:inline">GitHub</span></a></div></header>
 <main class="pt-16 min-h-screen" id="main-content"><div class="%(maincls)s">
@@ -303,6 +305,13 @@ SHELL = """<!DOCTYPE html><html class="dark" lang="en"><head>
  if(q)q.oninput=function(){var v=q.value.toLowerCase();
    document.querySelectorAll('#nav a').forEach(function(a){
      a.style.display=a.textContent.toLowerCase().indexOf(v)<0?'none':'';});};
+ var th=document.getElementById('theme-toggle');
+ function paint(t){if(th)th.querySelector('span').textContent=t==='dark'?'light_mode':'dark_mode';}
+ paint(document.documentElement.dataset.theme);
+ if(th)th.onclick=function(){
+   var t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+   document.documentElement.dataset.theme=t;paint(t);
+   try{localStorage.setItem('cc-theme',t);}catch(e){}};
 })();
 </script></body></html>"""
 

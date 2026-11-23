@@ -11,3 +11,6 @@ Static study site frontend (Stitch design) that compiles content from three upst
 Build: bash build/build.sh (venv -> clone sources -> assemble -> python build/build.py -> _site/)
 Deploy: Vercel project claude-cert-mk (git integration, production = main).
 
+
+Deployed by Vercel git integration (branch main); daily rebuild hook at 06:30 UTC.
+

@@ -1,0 +1,643 @@
+<div class="w-full px-space-lg py-space-lg max-w-6xl mx-auto xl:mx-0">
+<div class="flex flex-col w-full space-y-12">
+<!-- 1. Hero Header & Amey Thakur's Note -->
+<section class="relative overflow-hidden rounded-xl bg-surface-elevated p-8 shadow-md" id="overview">
+<div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-6">
+<div class="flex flex-wrap items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase px-2.5 py-1 rounded bg-surface-interactive text-primary">Community Hub</span>
+<span class="font-label-sm text-label-sm text-text-secondary">4 Tracks · 320+ Questions · 26 Free Courses</span>
+</div>
+<div class="space-y-3 max-w-3xl">
+<h1 class="font-headline-xl text-headline-xl text-text-primary">Claude Certifications</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+<strong class="text-text-primary font-semibold">One place to prepare for every Anthropic Claude certification.</strong> Official exam guides, blueprints, policies, courses, and study notes, collected and organized so you can spend your time studying, not searching.
+        </p>
+</div>
+<!-- Quick-jump links -->
+<nav aria-label="Quick jump" class="flex flex-wrap items-center gap-x-3 gap-y-2 font-label-md text-label-md text-text-secondary">
+<a class="hover:text-primary transition-colors" href="#the-certifications">Certifications</a>
+<span aria-hidden="true">·</span>
+<a class="hover:text-primary transition-colors" href="#start-here">Start here</a>
+<span aria-hidden="true">·</span>
+<a class="hover:text-primary transition-colors" href="guide/index.html">Program guide</a>
+<span aria-hidden="true">·</span>
+<a class="hover:text-primary transition-colors" href="guide/quiz.html">Practice engine</a>
+<span aria-hidden="true">·</span>
+<a class="hover:text-primary transition-colors" href="certificates/index.html">Certificates</a>
+<span aria-hidden="true">·</span>
+<a class="hover:text-primary transition-colors" href="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS">Repository</a>
+</nav>
+<!-- Primary CTA -->
+<div class="flex flex-wrap items-center gap-4 pt-1">
+<a class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:bg-primary transition-colors shadow-sm" href="assets/claude-certifications-companion.pdf">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download the companion (PDF)</span>
+</a>
+<span class="font-body-sm text-body-sm text-text-secondary">the whole guide in one printable file</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary max-w-3xl">
+        This site is the readable version of the <a class="text-primary hover:underline" href="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS">CLAUDE-CERTIFICATIONS repository</a>, built and maintained by <a class="text-primary hover:underline" href="https://github.com/Amey-Thakur">Amey Thakur</a> after completing the program's curriculum. It is a community resource, not an official Anthropic site: the official program lives on <a class="text-primary hover:underline" href="https://anthropic-partners.skilljar.com/">Anthropic Partner Academy</a>, and exams are delivered by <a class="text-primary hover:underline" href="https://www.pearsonvue.com/us/en/anthropic.html">Pearson VUE</a>.
+      </p>
+<!-- Amey Thakur's Note Callout -->
+<div class="relative rounded-xl bg-surface-container-low p-5 pl-6 overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[18px]">edit_note</span>
+<span class="font-label-md text-label-md uppercase text-primary">Note</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          I worked through every course and collected all of this while preparing myself. None of it required anything you do not already have: the official material is free, the blueprints tell you exactly what is tested, and the rest is steady work. I put it in one place so your time goes into learning rather than looking. If it helps you get certified, it did its job.
+        </p>
+<div class="mt-3 font-label-md text-label-md text-text-primary">— Amey Thakur</div>
+</div>
+</div>
+</section>
+<!-- 2. Try One Question Interactive Quiz Card -->
+<section class="space-y-4" id="try-one-question">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary">01</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Try one question</h2>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-interactive text-text-secondary">CCDV-F · Sample</span>
+</div>
+<div class="rounded-xl bg-surface-elevated p-6 shadow-md space-y-5" id="quiz-card">
+<div class="space-y-2">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Tool Use &amp; Structured Outputs</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">
+          When building an agentic workflow with the Claude Messages API, what is the primary purpose of setting <code class="font-label-md text-label-md px-1.5 py-0.5 rounded bg-surface-interactive text-primary">tool_choice: {"type": "any"}</code>?
+        </h3>
+</div>
+<div class="grid grid-cols-1 gap-3" id="quiz-options">
+<button class="quiz-option w-full text-left p-4 rounded-xl bg-surface-container-low hover:bg-surface-interactive transition-colors flex items-start gap-3.5 group" data-option="A" type="button">
+<span class="option-badge shrink-0 w-7 h-7 rounded-lg bg-surface-interactive text-text-secondary font-label-md text-label-md flex items-center justify-center group-hover:text-text-primary">A</span>
+<span class="font-body-md text-body-md text-on-surface">It allows Claude to decide whether to respond with plain text or invoke one of the provided tools.</span>
+</button>
+<button class="quiz-option w-full text-left p-4 rounded-xl bg-surface-container-low hover:bg-surface-interactive transition-colors flex items-start gap-3.5 group" data-option="B" type="button">
+<span class="option-badge shrink-0 w-7 h-7 rounded-lg bg-surface-interactive text-text-secondary font-label-md text-label-md flex items-center justify-center group-hover:text-text-primary">B</span>
+<span class="font-body-md text-body-md text-on-surface">It forces Claude to invoke at least one of the provided tools rather than replying with plain text alone.</span>
+</button>
+<button class="quiz-option w-full text-left p-4 rounded-xl bg-surface-container-low hover:bg-surface-interactive transition-colors flex items-start gap-3.5 group" data-option="C" type="button">
+<span class="option-badge shrink-0 w-7 h-7 rounded-lg bg-surface-interactive text-text-secondary font-label-md text-label-md flex items-center justify-center group-hover:text-text-primary">C</span>
+<span class="font-body-md text-body-md text-on-surface">It restricts Claude to calling only a single specific tool named in the system prompt.</span>
+</button>
+<button class="quiz-option w-full text-left p-4 rounded-xl bg-surface-container-low hover:bg-surface-interactive transition-colors flex items-start gap-3.5 group" data-option="D" type="button">
+<span class="option-badge shrink-0 w-7 h-7 rounded-lg bg-surface-interactive text-text-secondary font-label-md text-label-md flex items-center justify-center group-hover:text-text-primary">D</span>
+<span class="font-body-md text-body-md text-on-surface">It disables parallel tool calling so tools execute strictly one at a time.</span>
+</button>
+</div>
+<div class="hidden rounded-xl bg-surface-container-low p-4" id="quiz-feedback">
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="quiz-feedback-text"></p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+<a class="inline-flex items-center gap-2 font-label-lg text-label-lg text-primary hover:underline" href="guide/quiz.html">
+<span>Take a full practice exam</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<button class="hidden font-label-md text-label-md text-text-secondary hover:text-text-primary transition-colors" id="quiz-reset" type="button">
+          Reset question
+        </button>
+</div>
+</div>
+</section>
+<!-- 3. The Whole Program on One Page & The Whole Guide as One File -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" id="program-roadmap">
+<div class="lg:col-span-8 rounded-xl bg-surface-elevated p-6 shadow-md flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary">02</span>
+<h2 class="font-headline-md text-headline-md text-text-primary">The whole program on one page</h2>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary hover:underline" href="assets/roadmap.png">
+<span>View full size</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+<a class="block overflow-hidden rounded-xl bg-surface-container-low group" href="assets/roadmap.png" title="View the certification roadmap at full size">
+<img class="w-full h-64 object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="A clean, high-contrast dark mode technical certification roadmap diagram on a warm charcoal #131312 background, illustrating four Anthropic Claude certification tracks (Associate Foundations CCAO-F, Developer Foundations CCDV-F, Architect Foundations CCAR-F, and Architect Professional CCAR-P) connected by crisp terracotta #D97757 and teal #5EDAC7 pathways, minimalist vector aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDottAfOVdzk9uUBGmdRwsvoWzhkFTW_iwDfI_b5D5jllqZ5rR2X4qoT7sFt_nYxay-jv0ZAo5f5fcPJfcn_Of15niih4OykvFeYvZwjLl2AiZhF28n3ZzgHW0jnx9rsQuxRTC4KcsyDDKtyHiF23V5_UzgCbO4CXlAIOP3wke_2ScBfIVdPXhohwB7dWKLOt6Szs7zpB4Zb97hrSr5oHaWSmmB7Hx40m40O-4HEpxH"/>
+</a>
+</div>
+<div class="lg:col-span-4 rounded-xl bg-surface-elevated p-6 shadow-md flex flex-col justify-between gap-5">
+<div class="space-y-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-text-primary">The whole guide as one file</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Thirty-three pages in five parts: choose your exam, know what it measures, prepare for it, sit it, and keep going. Every card, cheat sheet, and the full method, in one file that works offline. Everything embedded, so it works offline and can be passed on as a single file.
+        </p>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:bg-primary transition-colors" href="assets/claude-certifications-companion.pdf">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download the companion (PDF)</span>
+</a>
+</div>
+</section>
+<!-- 4. The Certifications Comparison Table -->
+<section class="space-y-5" id="the-certifications">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary">03</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">The certifications</h2>
+</div>
+<div class="rounded-xl bg-surface-elevated shadow-md overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-sm text-label-sm uppercase text-text-secondary">
+<th class="py-3.5 px-4">Certification</th>
+<th class="py-3.5 px-4">Exam code</th>
+<th class="py-3.5 px-4">Questions</th>
+<th class="py-3.5 px-4">Fee</th>
+<th class="py-3.5 px-4">Study guide</th>
+<th class="py-3.5 px-4">Notes</th>
+<th class="py-3.5 px-4">Exam guide</th>
+<th class="py-3.5 px-4">Practice</th>
+<th class="py-3.5 px-4">Mock</th>
+<th class="py-3.5 px-4">Cheat sheet</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<tr class="bg-surface-elevated hover:bg-surface-interactive transition-colors">
+<td class="py-3.5 px-4 font-medium text-text-primary whitespace-nowrap">Associate – Foundations</td>
+<td class="py-3.5 px-4"><span class="font-label-md text-label-md px-2 py-0.5 rounded bg-surface-interactive text-primary">CCAO-F</span></td>
+<td class="py-3.5 px-4 text-on-surface">60</td>
+<td class="py-3.5 px-4 text-on-surface">$99</td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="associate-foundations/index.html">Guide</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="associate-foundations/notes.html">Notes</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="associate-foundations/exam-guide.pdf">PDF</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="associate-foundations/practice-questions.html">Questions</a></td>
+<td class="py-3.5 px-4 whitespace-nowrap text-text-secondary">
+<a class="text-primary hover:underline" href="associate-foundations/mock-exam-1.html">1</a> ·
+                <a class="text-primary hover:underline" href="associate-foundations/mock-exam-2.html">2</a> ·
+                <a class="text-primary hover:underline" href="associate-foundations/mock-exam-3.html">3</a>
+</td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="associate-foundations/cheat-sheet.html">Sheet</a></td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-interactive transition-colors">
+<td class="py-3.5 px-4 font-medium text-text-primary whitespace-nowrap">Developer – Foundations</td>
+<td class="py-3.5 px-4"><span class="font-label-md text-label-md px-2 py-0.5 rounded bg-surface-interactive text-primary">CCDV-F</span></td>
+<td class="py-3.5 px-4 text-on-surface">53</td>
+<td class="py-3.5 px-4 text-on-surface">$125</td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="developer-foundations/index.html">Guide</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="developer-foundations/notes.html">Notes</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="developer-foundations/exam-guide.pdf">PDF</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="developer-foundations/practice-questions.html">Questions</a></td>
+<td class="py-3.5 px-4 whitespace-nowrap text-text-secondary">
+<a class="text-primary hover:underline" href="developer-foundations/mock-exam-1.html">1</a> ·
+                <a class="text-primary hover:underline" href="developer-foundations/mock-exam-2.html">2</a> ·
+                <a class="text-primary hover:underline" href="developer-foundations/mock-exam-3.html">3</a>
+</td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="developer-foundations/cheat-sheet.html">Sheet</a></td>
+</tr>
+<tr class="bg-surface-elevated hover:bg-surface-interactive transition-colors">
+<td class="py-3.5 px-4 font-medium text-text-primary whitespace-nowrap">Architect – Foundations</td>
+<td class="py-3.5 px-4"><span class="font-label-md text-label-md px-2 py-0.5 rounded bg-surface-interactive text-primary">CCAR-F</span></td>
+<td class="py-3.5 px-4 text-on-surface">60</td>
+<td class="py-3.5 px-4 text-on-surface">$125</td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-foundations/index.html">Guide</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-foundations/notes.html">Notes</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-foundations/exam-guide.pdf">PDF</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-foundations/practice-questions.html">Questions</a></td>
+<td class="py-3.5 px-4 whitespace-nowrap text-text-secondary">
+<a class="text-primary hover:underline" href="architect-foundations/mock-exam-1.html">1</a> ·
+                <a class="text-primary hover:underline" href="architect-foundations/mock-exam-2.html">2</a> ·
+                <a class="text-primary hover:underline" href="architect-foundations/mock-exam-3.html">3</a>
+</td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-foundations/cheat-sheet.html">Sheet</a></td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-interactive transition-colors">
+<td class="py-3.5 px-4 font-medium text-text-primary whitespace-nowrap">Architect – Professional</td>
+<td class="py-3.5 px-4"><span class="font-label-md text-label-md px-2 py-0.5 rounded bg-surface-interactive text-tertiary">CCAR-P</span></td>
+<td class="py-3.5 px-4 text-on-surface">63</td>
+<td class="py-3.5 px-4 text-on-surface">$175</td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-professional/index.html">Guide</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-professional/notes.html">Notes</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-professional/exam-guide.pdf">PDF</a></td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-professional/practice-questions.html">Questions</a></td>
+<td class="py-3.5 px-4 whitespace-nowrap text-text-secondary">
+<a class="text-primary hover:underline" href="architect-professional/mock-exam-1.html">1</a> ·
+                <a class="text-primary hover:underline" href="architect-professional/mock-exam-2.html">2</a> ·
+                <a class="text-primary hover:underline" href="architect-professional/mock-exam-3.html">3</a>
+</td>
+<td class="py-3.5 px-4"><a class="text-primary hover:underline" href="architect-professional/cheat-sheet.html">Sheet</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
+      Every exam: 120 minutes, closed book, proctored by Pearson VUE online or at a test center, passing score 720 on a scaled range of 100 to 1,000, credential valid 12 months with free renewal, badge via Credly. Fees are list prices in USD; partner tiers receive automatic discounts. Registration requires a Claude Partner Network company email.
+    </p>
+<!-- Free Claude Academy Tip Callout -->
+<div class="relative rounded-xl bg-surface-elevated p-5 pl-6 overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-container"></div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]">lightbulb</span>
+<span class="font-label-md text-label-md uppercase text-tertiary">Tip</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Every course in the program is free on the public <a class="text-primary hover:underline" href="https://academy.claude.com/">Claude Academy</a>, no partner account needed. Only the proctored exams require Claude Partner Network membership, so you can learn the whole syllabus before deciding whether to certify.
+      </p>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">
+      Prefer one file? The whole guide is a printable companion: <a class="text-primary hover:underline" href="assets/claude-certifications-companion.pdf">claude-certifications-companion.pdf</a>, thirty-three pages in five parts: choose your exam, know it, prepare, sit it, and keep going.
+    </p>
+</section>
+<!-- 5. Start Here Decision Flowchart & 3-Step Guide -->
+<section class="space-y-6" id="start-here">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary">04</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Start here</h2>
+</div>
+<!-- Decision Flowchart -->
+<div class="rounded-xl bg-surface-elevated p-6 shadow-md space-y-6">
+<div class="flex justify-center">
+<div class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm shadow-sm">
+          What do you do?
+        </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- Branch 1 -->
+<div class="rounded-xl bg-surface-container-low p-5 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Advise customers and run engagements</span>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</div>
+</div>
+<a class="block p-4 rounded-xl bg-surface-interactive hover:bg-surface-container-high transition-colors" href="associate-foundations/index.html">
+<div class="font-headline-sm text-headline-sm text-text-primary">Associate - Foundations</div>
+<div class="font-label-md text-label-md text-primary mt-1">CCAO-F</div>
+</a>
+</div>
+<!-- Branch 2 -->
+<div class="rounded-xl bg-surface-container-low p-5 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Build with the API, Claude Code, or MCP</span>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</div>
+</div>
+<a class="block p-4 rounded-xl bg-surface-interactive hover:bg-surface-container-high transition-colors" href="developer-foundations/index.html">
+<div class="font-headline-sm text-headline-sm text-text-primary">Developer - Foundations</div>
+<div class="font-label-md text-label-md text-primary mt-1">CCDV-F</div>
+</a>
+</div>
+<!-- Branch 3 -->
+<div class="rounded-xl bg-surface-container-low p-5 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Design solutions end to end</span>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</div>
+</div>
+<div class="space-y-2">
+<a class="block p-4 rounded-xl bg-surface-interactive hover:bg-surface-container-high transition-colors" href="architect-foundations/index.html">
+<div class="font-headline-sm text-headline-sm text-text-primary">Architect - Foundations</div>
+<div class="font-label-md text-label-md text-primary mt-1">CCAR-F</div>
+</a>
+<div class="flex items-center justify-center gap-1.5 font-label-sm text-label-sm text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">south</span>
+<span>then</span>
+</div>
+<a class="block p-4 rounded-xl bg-surface-interactive hover:bg-surface-container-high transition-colors" href="architect-professional/index.html">
+<div class="font-headline-sm text-headline-sm text-text-primary">Architect - Professional</div>
+<div class="font-label-md text-label-md text-tertiary mt-1">CCAR-P</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- 3-Step Guide -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Step 1 -->
+<div class="rounded-xl bg-surface-elevated p-6 shadow-md space-y-4">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center justify-center font-semibold">1</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Pick your exam</h3>
+</div>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li>Advise customers → <a class="text-primary hover:underline" href="associate-foundations/index.html">Associate, CCAO-F</a></li>
+<li>Build with API / MCP → <a class="text-primary hover:underline" href="developer-foundations/index.html">Developer, CCDV-F</a></li>
+<li>Design end to end → <a class="text-primary hover:underline" href="architect-foundations/index.html">CCAR-F</a>, then <a class="text-primary hover:underline" href="architect-professional/index.html">CCAR-P</a></li>
+</ul>
+<p class="font-body-sm text-body-sm text-text-secondary">
+          Not sure which fits? Read <a class="text-primary hover:underline" href="guide/learning-paths.html">how the certifications connect</a>.
+        </p>
+</div>
+<!-- Step 2 -->
+<div class="rounded-xl bg-surface-elevated p-6 shadow-md space-y-4">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center justify-center font-semibold">2</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Study</h3>
+</div>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li>Your exam's own <strong class="text-text-primary">study guide</strong> and <strong class="text-text-primary">notes</strong>, linked in the table above</li>
+<li><a class="text-primary hover:underline" href="guide/study-strategy.html">Study strategy</a>, for a working plan rather than a reading list</li>
+<li><a class="text-primary hover:underline" href="guide/courses.html">The 26 official courses</a>, with <a class="text-primary hover:underline" href="guide/course-notes.html">per-course notes</a> and <a class="text-primary hover:underline" href="guide/resources.html">official resources</a></li>
+<li><a class="text-primary hover:underline" href="guide/quiz.html">The practice engine</a>: shuffled, timed and scored, drawn from 320 original questions</li>
+</ul>
+</div>
+<!-- Step 3 -->
+<div class="rounded-xl bg-surface-elevated p-6 shadow-md space-y-4">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center justify-center font-semibold">3</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Book and sit</h3>
+</div>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li><a class="text-primary hover:underline" href="guide/registration.html">Registration guide</a>, covering partner email problems and the proctoring network allowlist</li>
+<li><a class="text-primary hover:underline" href="guide/policies.html">Policies</a>, for retakes, validity and appeals</li>
+<li><a class="text-primary hover:underline" href="guide/faq.html">FAQ</a>, for the short answers</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 6. The Maintainer's Certificates (27 Verifiable Badges in 3-Column Grid) -->
+<section class="space-y-5" id="maintainers-certificates">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary">05</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">The maintainer's certificates</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+      Twenty-two Claude Academy course completion certificates behind this program, each with its issued PDF and Skilljar verification record. Twenty-six courses were also issued a digital completion badge on <a class="text-primary hover:underline" href="https://academy.claude.com">Claude Academy</a>, verifiable on Anthropic's own domain, and there are twenty-seven badges because one course issued twice. Every badge below links to its own verification page.
+    </p>
+<div class="relative rounded-xl bg-surface-elevated p-5 pl-6 overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="font-label-md text-label-md uppercase text-primary mb-1">Note · Two badges, one course</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        AI Fluency for Creative Work was issued a completion badge on 22 August 2026 and again on 27 August 2026. Both verify on Anthropic's own domain, so both are shown: twenty-seven badges across twenty-six courses.
+      </p>
+</div>
+<!-- 27 Badges 3-Column Dark Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/13103f134da7befe9615ec2adfc8c50e" title="Verify Claude 101 on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Claude 101</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/c916ad7d1190ea2447bb2fcf3809ef16" title="Verify Claude Platform 101 on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Claude Platform 101</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/47482157d8dbc48e39d22aaa49d6d9b1" title="Verify Claude Code 101 on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Claude Code 101</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/7f0839f0576b57f38658e8784e4c9a83" title="Verify Claude Code in Action on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Claude Code in Action</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/7e0320325938630d9536a61078cc69a9" title="Verify Introduction to Claude Cowork on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Introduction to Claude Cowork</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/f6a1826e7f9054f5e41bf340a402fe58" title="Verify Building with the Claude API on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Building with the Claude API</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/0377c528acb2ecff93695ef9a9b56369" title="Verify Introduction to Model Context Protocol on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Introduction to Model Context Protocol</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/f7904c762c678c6e136bc866545a47e4" title="Verify Model Context Protocol: Advanced Topics on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Model Context Protocol: Advanced Topics</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/f568ff531665f510978b957c865f2af4" title="Verify Introduction to agent skills on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Introduction to agent skills</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/7c8ad2d367ff550c18bfb458cfcf5bd5" title="Verify Introduction to subagents on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Introduction to subagents</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/8fb5e32058c121d343c34e341f56f375" title="Verify Claude with Amazon Bedrock on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Claude with Amazon Bedrock</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/7ba0a150a9136308e1efa4b708fd9815" title="Verify Claude with Google Cloud's Vertex AI on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Claude with Google Cloud's Vertex AI</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/707d8089647cf8c2a99e833811ef8411" title="Verify AI Fluency: Framework &amp; Foundations on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Fluency: Framework &amp; Foundations</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/09810945e075b401092e66d40dca790b" title="Verify AI Capabilities and Limitations on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Capabilities and Limitations</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/6b67e458243ba97237de011382e2bedf" title="Verify AI Fluency for Builders on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Fluency for Builders</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/3b7797440c1c56ed02ce4311c95313f1" title="Verify AI Fluency for educators on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Fluency for educators</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/e8df6427179f879404b68f93cdbbb1b6" title="Verify AI Fluency for pK-12 Educators on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Fluency for pK-12 Educators</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/84c728c31bdfe38efa149672b5477163" title="Verify AI Fluency for students on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Fluency for students</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/06b8ffc13e282f6c78d810d8a6575579" title="Verify AI Fluency for nonprofits on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Fluency for nonprofits</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/bf4fc4c30c02eb1d4aca988a212a44c8" title="Verify AI Fluency for Small Businesses on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Fluency for Small Businesses</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/59092b63e1969a2cb07ac14a57bd13ed" title="Verify Teaching AI Fluency on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Teaching AI Fluency</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/427635f5a6ca3fd34ed84bbdf7fb0275" title="Verify AI Fluency for Creative Work on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Fluency for Creative Work</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/15dd1b6eef52c127e4e4111f1d15e72e" title="Verify AI Fluency for Creative Work on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">AI Fluency for Creative Work</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/296e047c54c8ed404a99a7151c65ddf6" title="Verify Deploying Claude Enterprise with Confidence on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Deploying Claude Enterprise with Confidence</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/19e7b159384e4cd4ef30b6102dbc59f5" title="Verify Building Effective Human Agent Teams (Beta) on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Building Effective Human Agent Teams (Beta)</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/1457c145d13c12616f01f80a990a7fe7" title="Verify Introduction to Claude Tag on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Introduction to Claude Tag</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+<a class="rounded-xl bg-surface-elevated p-4 hover:bg-surface-interactive transition-colors flex items-center justify-between gap-3 group" href="https://academy.claude.com/verify/ac91804e4cdffd691da6e75dc697c659" title="Verify Tool use with the Messages API on Claude Academy">
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm font-semibold text-text-primary truncate">Tool use with the Messages API</div>
+<div class="font-label-sm text-label-sm text-primary mt-1">Verify →</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary text-[20px] shrink-0">verified</span>
+</a>
+</div>
+<div class="space-y-2">
+<a class="inline-flex items-center gap-2 font-body-md text-body-md font-semibold text-primary hover:underline" href="certificates/index.html">
+<span>All twenty-two certificates and twenty-seven badges, with their PDFs, Skilljar records and verification links</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<p class="font-body-sm text-body-sm text-text-secondary">
+        A course completion certificate is not a certification credential. The courses are free and self-paced; the four certifications require a proctored Pearson VUE exam and are issued separately as Credly badges.
+      </p>
+</div>
+</section>
+<!-- 7. Official Links, Questions & Community, NDA Callout -->
+<section class="space-y-6" id="official-links">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary">06</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Official links</h2>
+</div>
+<div class="rounded-xl bg-surface-elevated shadow-md overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-sm text-label-sm uppercase text-text-secondary">
+<th class="py-3 px-4">Resource</th>
+<th class="py-3 px-4">Link</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<tr class="bg-surface-elevated hover:bg-surface-interactive transition-colors">
+<td class="py-3 px-4 text-text-primary font-medium">Partner Academy home</td>
+<td class="py-3 px-4"><a class="text-primary hover:underline" href="https://anthropic-partners.skilljar.com/">anthropic-partners.skilljar.com</a></td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-interactive transition-colors">
+<td class="py-3 px-4 text-text-primary font-medium">Certifications overview and registration</td>
+<td class="py-3 px-4"><a class="text-primary hover:underline" href="https://anthropic-partners.skilljar.com/page/partner-certifications">Certifications page</a></td>
+</tr>
+<tr class="bg-surface-elevated hover:bg-surface-interactive transition-colors">
+<td class="py-3 px-4 text-text-primary font-medium">Prep courses</td>
+<td class="py-3 px-4"><a class="text-primary hover:underline" href="https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses">Exam prep courses</a></td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-interactive transition-colors">
+<td class="py-3 px-4 text-text-primary font-medium">Pearson VUE for Anthropic</td>
+<td class="py-3 px-4"><a class="text-primary hover:underline" href="https://www.pearsonvue.com/us/en/anthropic.html">pearsonvue.com/us/en/anthropic</a></td>
+</tr>
+<tr class="bg-surface-elevated hover:bg-surface-interactive transition-colors">
+<td class="py-3 px-4 text-text-primary font-medium">OnVUE requirements and rules</td>
+<td class="py-3 px-4"><a class="text-primary hover:underline" href="https://www.pearsonvue.com/us/en/anthropic/onvue.html">pearsonvue.com/us/en/anthropic/onvue</a></td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-interactive transition-colors">
+<td class="py-3 px-4 text-text-primary font-medium">OnVUE system test</td>
+<td class="py-3 px-4"><a class="text-primary hover:underline" href="https://system-test.onvue.com/system_test?customer=pearson_vue&amp;clientcode=ANTHROPIC&amp;locale=en_US">system-test.onvue.com</a></td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-interactive transition-colors">
+<td class="py-3 px-4 text-text-primary font-medium">Become a partner</td>
+<td class="py-3 px-4"><a class="text-primary hover:underline" href="https://claude.com/partners">claude.com/partners</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="space-y-4" id="questions-community">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-primary">07</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Questions and community</h2>
+</div>
+<div class="rounded-xl bg-surface-elevated p-6 shadow-md space-y-3 font-body-md text-body-md text-on-surface-variant">
+<p>Preparing someone else? The <a class="text-primary hover:underline" href="guide/share.html">share kit</a> has the links, ready-to-use copy, and images.</p>
+<p>Ask questions and compare preparation notes in <a class="text-primary hover:underline" href="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/discussions">GitHub Discussions</a>. Found a broken link or an outdated fact? <a class="text-primary hover:underline" href="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/issues/new/choose">Open an issue</a>.</p>
+</div>
+<!-- NDA Info Callout -->
+<div class="relative rounded-xl bg-surface-elevated p-5 pl-6 overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">info</span>
+<span class="font-label-md text-label-md uppercase text-secondary">Info</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Every candidate accepts a non-disclosure agreement covering exam questions, answer options, and scenarios, and it extends explicitly to online forums. Never post or request real exam content there. Blueprints, official sample questions, and the practice material in this repository are all fair game.
+      </p>
+</div>
+</section>
+</div>
+</div>

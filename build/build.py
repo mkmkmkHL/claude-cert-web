@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""Build the Stitch-shell static site from two upstream content sources.
+
+  site-src/  Amey Thakur CLAUDE-CERTIFICATIONS (via .github/pages/assemble.sh)
+  _ray/      raybeecham associate-foundations course (cloned by the CI build)
+
+Writes _site/. Frontend: Stitch dark design (home_body.html + site-assets/).
+shortcut: Ray Beeecham's prompts/, tools/, scripts/, data/ folders are not
+published (links to them fall back to GitHub); add them as pages on request.
+"""
+import os, re, shutil
+import markdown
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(ROOT, ".."))
+SRC = os.path.normpath(os.path.join(REPO, "_amey", "site-src"))
+RAY = os.path.normpath(os.path.join(REPO, "_ray"))
+PAU = os.path.normpath(os.path.join(REPO, "_pau"))
+OUT = os.path.normpath(os.path.join(REPO, "_site"))
+RAY_GITHUB = "https://github.com/raybeecham/claude-certified-associate-foundations/blob/main/"
+PAU_GITHUB = "https://github.com/paullarionov/claude-certified-architect/blob/main/"
+
+EXAMS = [
+    ("associate-foundations", "Associate \u2013 Foundations"),
+    ("developer-foundations", "Developer \u2013 Foundations"),
+    ("architect-foundations", "Architect \u2013 Foundations"),
+    ("architect-professional", "Architect \u2013 Professional"),
+]
+EXAM_PAGES = [
+    ("README", "Study guide"), ("cheat-sheet", "Cheat sheet"),
+    ("notes", "Study notes"), ("practice-questions", "Practice questions"),
+    ("mock-exam-1", "Mock exam 1"), ("mock-exam-2", "Mock exam 2"),
+    ("mock-exam-3", "Mock exam 3"),
+]
+GUIDE_ORDER = ["README", "is-it-worth-it", "compared", "learning-paths", "courses",
+               "course-notes", "study-strategy", "resources", "videos", "tracker",
+               "quiz", "prompts", "practice", "registration", "policies", "faq",
+               "confusions", "glossary", "program-changes", "official-sources",
+               "flashcards", "share", "maintenance"]
+GUIDE_TITLES = {"README": "Program guide overview"}
+
+PAGE_JS = {
+    "guide/quiz.html": ["quiz.js"],
+    "guide/flashcards.html": ["flashcards.js"],
+    "guide/tracker.html": ["tracker.js"],
+}
+
+ADM_TITLES = {"note": "Note", "abstract": "Summary", "info": "Info", "tip": "Tip",
+              "success": "Answer and rationale", "question": "Question",
+              "warning": "Warning", "failure": "Caution", "danger": "Danger",
+              "bug": "Bug", "example": "Example", "quote": "Quote"}
+
+MD = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists", "def_list"],
+                       extension_configs={"toc": {"toc_depth": "2-3", "permalink": False}})
+
+def render_blocks(lines):
+    out, buf, i, n = [], [], 0, len(lines)
+    while i < n:
+        line = lines[i]
+        m = re.match(r"^(?:\?{3}|!{3})(\+)?\s+(?:(\w+)\s+)?(?:\"([^\"]*)\")?\s*$", line)
+        if m:
+            out.append(MD.reset().convert("\n".join(buf))); buf = []
+            closed, kind, title = m.group(1) is None, m.group(2) or "note", m.group(3)
+            body, j = [], i + 1
+            while j < n:
+                if lines[j].startswith("    "):
+                    body.append(lines[j][4:]); j += 1
+                elif not lines[j].strip():
+                    body.append(""); j += 1
+                else:
+                    break
+            while body and not body[-1].strip():
+                body.pop()
+            inner = render_blocks(body)
+            label = title or ADM_TITLES.get(kind, kind.capitalize())
+            if closed:
+                out.append('<details class="adm adm-%s"><summary>%s</summary><div class="adm-body">%s</div></details>'
+                           % (kind, label, inner))
+            else:
+                out.append('<div class="adm adm-%s static"><div class="adm-title">%s</div><div class="adm-body">%s</div></div>'
+                           % (kind, label, inner))
+            i = j
+        else:
+            buf.append(line); i += 1
+    out.append(MD.reset().convert("\n".join(buf)))
+    return "\n".join(out)
+
+KNOWN_EXT = (".html", ".pdf", ".png", ".svg", ".jpg", ".jpeg", ".json", ".tsv",
+             ".txt", ".js", ".css", ".xml", ".webp", ".gif")
+
+def fix_links(html):
+    def repl(m):
+        path, anchor = m.group(1), m.group(2) or ""
+        if re.match(r"^(https?:|mailto:|tel:|#|/site-assets|/stylesheets|/javascripts)", path):
+            return m.group(0)
+        if path.endswith(".md"):
+            path = path[:-3] + ".html"
+        path = re.sub(r"README$", "index", path)
+        if not path.endswith(KNOWN_EXT):
+            path = path.rstrip("/") + ".html"
+        path = path.replace("README.html", "index.html")
+        return 'href="%s%s"' % (path, anchor)
+    return re.sub(r'href="([^"]+?)(#[^"]*)?"', repl, html)
+
+FRONTM = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+
+def read_md(path):
+    text = open(path, encoding="utf-8").read()
+    title = None
+    m = FRONTM.match(text)
+    if m:
+        t = re.search(r'^title:\s*"([^"]+)"', m.group(1), re.M)
+        if t:
+            title = t.group(1).strip()
+        text = text[m.end():]
+    html = fix_links(render_blocks(text.splitlines()))
+    html = re.sub(r'<a class="headerlink"[^>]*>.*?</a>', "", html, flags=re.S)
+    if not title:
+        t = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+        title = re.sub(r"<[^>]+>", "", t.group(1)).strip() if t else os.path.basename(path)
+    toc = re.findall(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', html, re.S)
+    toc = [(int(l), i, re.sub(r"<[^>]+>", "", t).strip()) for l, i, t in toc]
+    return title, html, toc
+
+def prettify(stem):
+    s = re.sub(r"^\d+[a-z]?[-_]\s*", "", stem)
+    return s.replace("-", " ").strip().title()
+
+# ---------------------------------------------------------------- ray content
+
+def ray_groups():
+    if not os.path.isdir(RAY):
+        return []
+    groups = []
+
+    def page(rel):  # rel path with .md from repo root
+        url = "ray-beecham/" + rel.replace(os.sep, "/")
+        url = re.sub(r"README\.md$", "index.md", url)
+        return url[:-3] + ".html"
+
+    def add(label, prefix, items):
+        pages = [(page(r), prettify(os.path.splitext(os.path.basename(r))[0]), os.path.join(RAY, r))
+                 for r in items if os.path.exists(os.path.join(RAY, r))]
+        if pages:
+            groups.append({"label": label, "prefix": "ray-beecham/" + prefix, "pages": pages})
+
+    docs_order = ["index.md", "certification-overview.md", "study-plan.md", "exam-strategy.md",
+                  "master-cheat-sheet.md", "glossary.md", "official-resources.md",
+                  "progress-tracker.md", "question-writing-guide.md"]
+    extra = sorted("docs/" + f for f in os.listdir(os.path.join(RAY, "docs"))
+                   if f.endswith(".md") and "docs/" + f not in docs_order)
+    add("Start here & strategy", "docs/", ["docs/" + f for f in docs_order] + extra)
+
+    mdir = os.path.join(RAY, "modules")
+    if os.path.isdir(mdir):
+        for mname in sorted(os.listdir(mdir)):
+            mpath = os.path.join(mdir, mname)
+            if not os.path.isdir(mpath):
+                continue
+            files = [os.path.join("modules", mname, "README.md")]
+            ldir = os.path.join(mpath, "lessons")
+            if os.path.isdir(ldir):
+                files += [os.path.join("modules", mname, "lessons", f)
+                          for f in sorted(os.listdir(ldir)) if f.endswith(".md")]
+            for f in ("notes.md", "quiz.md", "flashcards.md", "lab.md"):
+                if os.path.exists(os.path.join(mpath, f)):
+                    files.append(os.path.join("modules", mname, f))
+            mm = re.match(r"(\d+)-(.*)", mname)
+            label = ("M%s \u00b7 %s" % (mm.group(1), prettify(mm.group(2)))) if mm else prettify(mname)
+            add(label, "modules/" + mname + "/", files)
+
+    for prefix, label in [("practice-exams", "Practice exams"),
+                          ("patterns", "Patterns"),
+                          ("case-studies", "Case studies"),
+                          ("ai-systems-engineering", "AI systems engineering")]:
+        base = os.path.join(RAY, prefix)
+        if not os.path.isdir(base):
+            continue
+        files = []
+        for dp, _, fs in os.walk(base):
+            for f in sorted(fs):
+                if f.endswith(".md"):
+                    files.append(os.path.relpath(os.path.join(dp, f), RAY))
+        files.sort(key=lambda p: (os.path.dirname(p) != prefix, os.path.basename(p) != "README.md", p))
+        add(label, prefix + "/", files)
+    return groups
+
+def pau_groups():
+    if not os.path.isdir(PAU):
+        return []
+    files, labels = [], [("Architect guide (EN) \u2014 full study guide", "guide_en.md"),
+                         ("About this guide", "README.md")]
+    for label, fn in labels:
+        if os.path.exists(os.path.join(PAU, fn)):
+            url = "paullarionov/" + ("index.html" if fn == "README.md" else fn[:-3] + ".html")
+            files.append((url, label, os.path.join(PAU, fn)))
+    if not files:
+        return []
+    return [{"label": "Architect guide \u00b7 paullarionov", "prefix": "paullarionov/", "pages": files}]
+
+def externalize(html, page_outrel, included, github=RAY_GITHUB, prefix="ray-beecham/"):
+    base = os.path.dirname(page_outrel)
+    def repl(m):
+        url, anchor = m.group(1), m.group(2) or ""
+        if url.startswith(("http", "mailto:", "tel:", "#", "/", "data:")):
+            return m.group(0)
+        target = os.path.normpath(os.path.join(base, url)).replace("\\", "/").lstrip("/")
+        if target in included:
+            return m.group(0)
+        src = re.sub(r"\.html$", ".md", url).replace("index.md", "README.md")
+        srcpath = re.sub("^" + re.escape(prefix), "",
+                         os.path.normpath(os.path.join(base, src)).replace("\\", "/"))
+        return 'href="%s%s%s"' % (github, srcpath, anchor)
+    return re.sub(r'href="([^"#]+)(#[^"]*)?"', repl, html)
+
+# ---------------------------------------------------------------- nav + shell
+
+def nav_groups_block(items, groups, current_url, header):
+    items.append('<div class="nav-sec">%s</div>' % header)
+    for g in groups:
+        active = current_url.startswith(g["prefix"])
+        items.append('<a class="nav-a%s" href="/%s"><span>%s</span></a>'
+                     % (" nav-active" if active else "", g["pages"][0][0], g["label"]))
+        if active:
+            items.append('<div class="nav-sub">' + "".join(
+                '<a href="/%s">%s</a>' % (u, lbl) for u, lbl, _ in g["pages"]) + "</div>")
+
+def nav_html(current_sec, current_url="", ray=None, pau=None):
+    items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
+             % (" nav-active" if current_sec is None else "")]
+    items.append('<div class="nav-sec">Foundations</div>')
+    for idx, (sec, st) in enumerate(EXAMS):
+        if idx == 3:
+            items.append('<div class="nav-sec">Professional</div>')
+        cur = current_sec == sec
+        items.append('<a class="nav-a%s" href="/%s/index.html"><span>%s</span></a>'
+                     % (" nav-active" if cur else "", sec, st))
+        if cur:
+            items.append('<div class="nav-sub">' + "".join(
+                '<a href="/%s/%s.html">%s</a>' % (sec, "index" if f == "README" else f, p)
+                for f, p in EXAM_PAGES) + "</div>")
+        if idx == 0 and ray:
+            nav_groups_block(items, ray, current_url, "Associate course \u00b7 Ray Beecham")
+        if idx == 2 and pau:
+            nav_groups_block(items, pau, current_url, "Architect guide \u00b7 paullarionov")
+    items.append('<div class="nav-sec">Resources</div>')
+    cur = current_sec == "guide"
+    items.append('<a class="nav-a%s" href="/guide/index.html"><span>Program guide</span></a>'
+                 % (" nav-active" if cur else ""))
+    if cur:
+        items.append('<div class="nav-sub">' + "".join(
+            '<a href="/guide/%s.html">%s</a>' % ("index" if f == "README" else f,
+                                                 GUIDE_TITLES.get(f, f.replace("-", " ").title()))
+            for f in GUIDE_ORDER) + "</div>")
+    items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
+                 % (" nav-active" if current_sec == "certificates" else ""))
+    return "\n".join(items)
+
+SHELL = """<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>%(title)s \u00b7 Claude Certifications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="/site-assets/tw.js"></script>
+<link rel="stylesheet" href="/stylesheets/extra.css">
+<link rel="stylesheet" href="/site-assets/site.css">
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased overflow-x-hidden">
+<aside id="left-sidebar" class="left-sidebar"><div class="px-6 mb-6 flex items-center gap-3">
+<div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[18px]">verified</span></div>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Claude Certs</span></div>
+<nav id="nav" class="flex-1 px-4 space-y-1 overflow-y-auto">%(nav)s</nav></aside>
+<div id="content-wrapper" class="content-wrapper wide"><header class="top-header">
+<div class="flex items-center gap-3">
+<button id="toggle-left" class="hbtn" title="Toggle sidebar"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+<span class="font-headline-sm text-headline-sm text-on-surface">Claude Certifications</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-interactive text-text-secondary">Docs</span></div>
+<div class="flex items-center gap-3">
+<div class="relative hidden md:flex items-center bg-surface-interactive rounded-lg px-3 py-1.5 w-56">
+<span class="material-symbols-outlined text-text-secondary text-[18px] mr-2">search</span>
+<input id="nav-search" class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder-text-secondary focus:outline-none w-full" placeholder="Filter pages" type="text"></div>
+<button id="toggle-toc" class="hbtn"><span class="material-symbols-outlined text-[18px] text-primary">toc</span><span class="hidden sm:inline">Contents</span></button>
+<a class="hbtn" href="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS" rel="noopener" target="_blank"><span class="material-symbols-outlined text-[18px]">code</span><span class="hidden sm:inline">GitHub</span></a></div></header>
+<main class="pt-16 min-h-screen" id="main-content"><div class="%(maincls)s">
+%(crumb)s<article class="prose">%(body)s</article></div>
+%(prevnext)s</main></div>
+<aside id="toc-drawer" class="toc-drawer"><div class="flex items-center justify-between mb-4 pb-3 border-b border-border-warm/30">
+<span class="font-label-sm text-label-sm uppercase font-semibold text-text-primary tracking-wider">On this page</span>
+<button id="close-toc" class="p-1 rounded-lg text-text-secondary hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button></div>
+<ul class="space-y-2 font-body-sm text-body-sm">%(toc)s</ul></aside>
+<script>
+(function(){
+ var sb=document.getElementById('left-sidebar'),cw=document.getElementById('content-wrapper'),
+     tg=document.getElementById('toggle-left'),open=window.innerWidth>=1024;
+ function apply(){sb.classList.toggle('sb-hidden',!open);cw.classList.toggle('wide',open);}
+ tg.onclick=function(){open=!open;apply();};apply();
+ var dr=document.getElementById('toc-drawer'),tt=document.getElementById('toggle-toc'),
+     ct=document.getElementById('close-toc');
+ tt.onclick=function(){dr.classList.toggle('open');};if(ct)ct.onclick=function(){dr.classList.remove('open');};
+ var q=document.getElementById('nav-search');
+ if(q)q.oninput=function(){var v=q.value.toLowerCase();
+   document.querySelectorAll('#nav a').forEach(function(a){
+     a.style.display=a.textContent.toLowerCase().indexOf(v)<0?'none':'';});};
+})();
+</script></body></html>"""
+
+def crumb(sect, sect_url, title):
+    parts = ['<a href="/index.html">Home</a>', '<span class="text-text-secondary">/</span>',
+             '<a href="%s">%s</a>' % (sect_url, sect), '<span class="text-text-secondary">/</span>',
+             '<span class="text-on-surface">%s</span>' % title]
+    return '<nav class="crumb">' + " ".join(parts) + "</nav>"
+
+def toc_html(toc):
+    return "".join('<li><a class="toc-%d" href="#%s">%s</a></li>' % (l, i, t) for l, i, t in toc)
+
+def prevnext_html(idx, titles):
+    def side(i, txt, cls):
+        if 0 <= i < len(titles):
+            return '<a class="pn-link %s" href="/%s">%s</a>' % (cls, titles[i][1], txt % titles[i][0])
+        return "<span></span>"
+    return ('<footer class="pn">%s<div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div>%s</footer>'
+            % (side(idx - 1, "\u2190 %s", "pn-prev"), side(idx + 1, "%s \u2192", "pn-next")))
+
+def main():
+    # ---- collect page list: (src_abs, outrel, sect, sect_url, ray_group_or_none)
+    pages = []
+    for sec, st in EXAMS:
+        for f, p in EXAM_PAGES:
+            src = os.path.join(SRC, sec, f + ".md")
+            if os.path.exists(src):
+                pages.append((src, "%s/%s.html" % (sec, "index" if f == "README" else f),
+                              st, "/%s/index.html" % sec, sec, None, None))
+    for f in GUIDE_ORDER:
+        src = os.path.join(SRC, "guide", f + ".md")
+        if os.path.exists(src):
+            pages.append((src, "guide/%s.html" % ("index" if f == "README" else f),
+                          "Program guide", "/guide/index.html", "guide", None, None))
+    pages.append((os.path.join(SRC, "certificates", "README.md"), "certificates/index.html",
+                  "Resources", "/certificates/index.html", "certificates", None, None))
+
+    ray = ray_groups()
+    pau = pau_groups()
+    for g in ray + pau:
+        for url, label, src in g["pages"]:
+            is_pau = url.startswith("paullarionov/")
+            pages.append((src, url,
+                          "Architect guide \u00b7 paullarionov" if is_pau else "Ray Beecham course",
+                          "/paullarionov/index.html" if is_pau else "/ray-beecham/docs/index.html",
+                          "pau" if is_pau else "ray-beecham", g,
+                          PAU_GITHUB if is_pau else RAY_GITHUB))
+
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    included = {p[1] for p in pages}
+
+    built = []
+    for src, outrel, sect, sect_url, sec, grp, gh in pages:
+        title, html, toc = read_md(src)
+        if grp:
+            html = externalize(html, outrel, included, gh, "pau" == sec and "paullarionov/" or "ray-beecham/")
+        built.append((sect, sect_url, sec, title, html, toc, outrel))
+
+    titles = [(b[3], b[6]) for b in built]
+    for idx, (sect, sect_url, sec, title, html, toc, outrel) in enumerate(built):
+        js = "".join('<script src="/javascripts/%s"></script>' % j for j in PAGE_JS.get(outrel, []))
+        out = SHELL % dict(title=title,
+                           nav=nav_html(sec, outrel, ray, pau),
+                           crumb=crumb(sect, sect_url, title),
+                           body=html, toc=toc_html(toc), maincls="page-wrap",
+                           prevnext=prevnext_html(idx, titles) + js)
+        dest = os.path.join(OUT, outrel)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        open(dest, "w", encoding="utf-8").write(out)
+
+    body = open(os.path.join(ROOT, "home_body.html"), encoding="utf-8").read()
+    body = re.sub(r'src="https://lh3\.googleusercontent[^"]+"', 'src="/assets/roadmap.png"', body)
+    body = fix_links(body)
+    h2s = re.findall(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)
+    toc = [(2, i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in h2s]
+    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau), crumb="",
+                       body=body, toc=toc_html(toc), maincls="home-wrap",
+                       prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer>')
+    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)
+
+    for d in ("assets", "javascripts"):
+        shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
+    os.makedirs(os.path.join(OUT, "stylesheets"), exist_ok=True)
+    shutil.copy(os.path.join(SRC, "stylesheets", "extra.css"), os.path.join(OUT, "stylesheets", "extra.css"))
+    os.makedirs(os.path.join(OUT, "site-assets"), exist_ok=True)
+    for fn in ("site.css", "tw.js"):
+        shutil.copy(os.path.join(ROOT, fn), os.path.join(OUT, "site-assets", fn))
+    for sec in [s for s, _ in EXAMS] + ["guide", "certificates"]:
+        sdir, odir = os.path.join(SRC, sec), os.path.join(OUT, sec)
+        for fn in os.listdir(sdir):
+            src = os.path.join(sdir, fn)
+            if os.path.isdir(src):
+                shutil.copytree(src, os.path.join(odir, fn), dirs_exist_ok=True)
+            elif not fn.endswith(".md"):
+                shutil.copy(src, os.path.join(odir, fn))
+    if os.path.isdir(RAY):  # non-md assets from the ray course tree
+        for dp, _, fs in os.walk(RAY):
+            if ".git" in dp:
+                continue
+            for fn in fs:
+                if fn.endswith(".md"):
+                    continue
+                rel = os.path.relpath(os.path.join(dp, fn), RAY).replace(os.sep, "/")
+                if not rel.startswith(("docs/", "modules/", "practice-exams/", "patterns/",
+                                       "case-studies/", "ai-systems-engineering/")):
+                    continue
+                dst = os.path.join(OUT, "ray-beecham", *rel.split("/"))
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy(os.path.join(dp, fn), dst)
+    if os.path.isdir(PAU):
+        for fn in os.listdir(PAU):
+            fp = os.path.join(PAU, fn)
+            if os.path.isfile(fp) and not fn.endswith('.md') and not fn.startswith('.'):
+                shutil.copy(fp, os.path.join(OUT, 'paullarionov', fn))
+    print("built %d pages -> %s (ray groups: %d)" % (len(built) + 1, OUT, len(ray)))
+
+if __name__ == "__main__":
+    main()

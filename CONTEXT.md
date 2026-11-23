@@ -6,6 +6,8 @@ Audience: a human or AI agent picking this repo up cold. Read README.md first, t
 
 An "all-in-1 learning station" for Claude certification study. The repo itself contains NO content pages — it contains a build pipeline that clones several public upstream repos at build time, converts their Markdown into one styled static site (`_site/`), and Vercel serves it.
 
+Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATIONS` is the base — its repo is effectively its own website, and we mirror it faithfully while our shell (Stitch design, nav, search, theme) wraps it. Additional repos (Ray Beecham, paullarionov, future ones) are add-ons compiled on top. Amey keeps updating his repo; every build (push or nightly) re-clones him fresh, and `build.py` scans his exam/guide directories dynamically, so pages he adds appear without code changes. Never fork or vendor his content.
+
 ## Repo / account topology
 
 | Thing | Where | Role |

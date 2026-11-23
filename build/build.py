@@ -216,7 +216,11 @@ def externalize(html, page_outrel, included, github=RAY_GITHUB, prefix="ray-beec
 # ---------------------------------------------------------------- nav + shell
 
 def nav_groups_block(items, groups, current_url, header):
-    items.append('<div class="nav-sec">%s</div>' % header)
+    open_ = any(current_url.startswith(g["prefix"]) for g in groups)
+    items.append('<div class="nav-sec nav-sec-x" aria-expanded="%s"><span>%s</span>'
+                 '<span class="material-symbols-outlined text-[16px]">expand_more</span></div>'
+                 % ("true" if open_ else "false", header))
+    items.append('<div class="nav-sect%s">' % (" open" if open_ else ""))
     for g in groups:
         active = current_url.startswith(g["prefix"])
         items.append('<div class="nav-a nav-row%s">'
@@ -227,8 +231,19 @@ def nav_groups_block(items, groups, current_url, header):
                         "true" if active else "false"))
         items.append('<div class="nav-sub%s">' % (" open" if active else "") + "".join(
             '<a href="/%s">%s</a>' % (u, lbl) for u, lbl, _ in g["pages"]) + "</div>")
+    items.append("</div>")
 
-def nav_html(current_sec, current_url="", ray=None, pau=None):
+def scan_pages(sec_dir, preferred):
+    """All .md in a site-src section dir: preferred order first, new upstream pages appended."""
+    d = os.path.join(SRC, sec_dir)
+    if not os.path.isdir(d):
+        return []
+    files = sorted(f[:-3] for f in os.listdir(d) if f.endswith(".md"))
+    order = [f for f in preferred if f in files]
+    order += [f for f in files if f not in order]
+    return order
+
+def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, guide_order=None):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
              % (" nav-active" if current_sec is None else "")]
     items.append('<div class="nav-sec">Foundations</div>')
@@ -240,8 +255,9 @@ def nav_html(current_sec, current_url="", ray=None, pau=None):
                      % (" nav-active" if cur else "", sec, st))
         if cur:
             items.append('<div class="nav-sub open">' + "".join(
-                '<a href="/%s/%s.html">%s</a>' % (sec, "index" if f == "README" else f, p)
-                for f, p in EXAM_PAGES) + "</div>")
+                '<a href="/%s/%s.html">%s</a>' % (sec, "index" if f == "README" else f,
+                                                  dict(EXAM_PAGES).get(f, prettify(f)))
+                for f in (exam_pages or {}).get(sec, [])) + "</div>")
         if idx == 0 and ray:
             nav_groups_block(items, ray, current_url, "Associate course \u00b7 Ray Beecham")
         if idx == 2 and pau:
@@ -254,7 +270,7 @@ def nav_html(current_sec, current_url="", ray=None, pau=None):
         items.append('<div class="nav-sub open">' + "".join(
             '<a href="/guide/%s.html">%s</a>' % ("index" if f == "README" else f,
                                                  GUIDE_TITLES.get(f, f.replace("-", " ").title()))
-            for f in GUIDE_ORDER) + "</div>")
+            for f in (guide_order or GUIDE_ORDER)) + "</div>")
     items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
                  % (" nav-active" if current_sec == "certificates" else ""))
     return "\n".join(items)
@@ -313,6 +329,10 @@ SHELL = """<!DOCTYPE html><html lang="en"><head>
    b.onclick=function(){var sub=b.parentNode.nextElementSibling;
      var open=sub.classList.toggle('open');
      b.setAttribute('aria-expanded',open);};});
+ document.querySelectorAll('.nav-sec-x').forEach(function(h){
+   h.onclick=function(){var sect=h.nextElementSibling;
+     var open=sect.classList.toggle('open');
+     h.setAttribute('aria-expanded',open);};});
  function paint(t){if(th)th.querySelector('span').textContent=t==='dark'?'light_mode':'dark_mode';}
  paint(document.documentElement.dataset.theme);
  if(th)th.onclick=function(){
@@ -342,17 +362,17 @@ def prevnext_html(idx, titles):
 def main():
     # ---- collect page list: (src_abs, outrel, sect, sect_url, ray_group_or_none)
     pages = []
+    exam_pages = {sec: scan_pages(sec, [f for f, _ in EXAM_PAGES]) for sec, _ in EXAMS}
+    guide_order = scan_pages("guide", GUIDE_ORDER)
     for sec, st in EXAMS:
-        for f, p in EXAM_PAGES:
+        for f in exam_pages[sec]:
             src = os.path.join(SRC, sec, f + ".md")
-            if os.path.exists(src):
-                pages.append((src, "%s/%s.html" % (sec, "index" if f == "README" else f),
-                              st, "/%s/index.html" % sec, sec, None, None))
-    for f in GUIDE_ORDER:
+            pages.append((src, "%s/%s.html" % (sec, "index" if f == "README" else f),
+                          st, "/%s/index.html" % sec, sec, None, None))
+    for f in guide_order:
         src = os.path.join(SRC, "guide", f + ".md")
-        if os.path.exists(src):
-            pages.append((src, "guide/%s.html" % ("index" if f == "README" else f),
-                          "Program guide", "/guide/index.html", "guide", None, None))
+        pages.append((src, "guide/%s.html" % ("index" if f == "README" else f),
+                      "Program guide", "/guide/index.html", "guide", None, None))
     pages.append((os.path.join(SRC, "certificates", "README.md"), "certificates/index.html",
                   "Resources", "/certificates/index.html", "certificates", None, None))
 
@@ -383,7 +403,7 @@ def main():
     for idx, (sect, sect_url, sec, title, html, toc, outrel) in enumerate(built):
         js = "".join('<script src="/javascripts/%s"></script>' % j for j in PAGE_JS.get(outrel, []))
         out = SHELL % dict(title=title,
-                           nav=nav_html(sec, outrel, ray, pau),
+                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order),
                            crumb=crumb(sect, sect_url, title),
                            body=html, toc=toc_html(toc), maincls="page-wrap",
                            prevnext=prevnext_html(idx, titles) + js)
@@ -396,7 +416,7 @@ def main():
     body = fix_links(body)
     h2s = re.findall(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)
     toc = [(2, i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in h2s]
-    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau), crumb="",
+    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order), crumb="",
                        body=body, toc=toc_html(toc), maincls="home-wrap",
                        prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)

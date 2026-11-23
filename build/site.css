@@ -86,6 +86,13 @@ body { background: var(--background); }
 .nav-active:hover { background: var(--primary); color: #fff; }
 .nav-sec { padding: .75rem .75rem .25rem; font-family: "JetBrains Mono", monospace; font-size: 11px;
   letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); }
+.nav-sec-x { display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  border-radius: .25rem; }
+.nav-sec-x:hover { color: var(--text-primary); }
+.nav-sec-x span.material-symbols-outlined { transition: transform .15s; }
+.nav-sec-x[aria-expanded="true"] span.material-symbols-outlined { transform: rotate(180deg); }
+.nav-sect { display: none; }
+.nav-sect.open { display: block; }
 .nav-row { padding-right: .25rem; }
 .nav-a-lbl { flex: 1; display: flex; align-items: center; justify-content: space-between; color: inherit; }
 .nav-x { display: flex; align-items: center; padding: .125rem; border-radius: .25rem; opacity: .7; }

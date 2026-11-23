@@ -16,9 +16,13 @@ REPO = os.path.normpath(os.path.join(ROOT, ".."))
 SRC = os.path.normpath(os.path.join(REPO, "_amey", "site-src"))
 RAY = os.path.normpath(os.path.join(REPO, "_ray"))
 PAU = os.path.normpath(os.path.join(REPO, "_pau"))
+VK = os.path.normpath(os.path.join(REPO, "_vk"))
+PRE = os.path.normpath(os.path.join(REPO, "_pre"))
 OUT = os.path.normpath(os.path.join(REPO, "_site"))
 RAY_GITHUB = "https://github.com/raybeecham/claude-certified-associate-foundations/blob/main/"
 PAU_GITHUB = "https://github.com/paullarionov/claude-certified-architect/blob/main/"
+VK_GITHUB = "https://github.com/vkorost/claude-certified-developer-guide/blob/main/"
+PRE_GITHUB = "https://github.com/preporato/claude-certification-guide/blob/main/"
 
 EXAMS = [
     ("associate-foundations", "Associate \u2013 Foundations"),
@@ -243,7 +247,40 @@ def scan_pages(sec_dir, preferred):
     order += [f for f in files if f not in order]
     return order
 
-def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, guide_order=None):
+def vk_groups():
+    if not os.path.isdir(VK):
+        return []
+    d = os.path.join(VK, "book", "chapters")
+    if not os.path.isdir(d):
+        return []
+    files = sorted(f for f in os.listdir(d) if f.endswith(".md"))
+    pages = [("vkorost/" + f[:-3] + ".html", prettify(f[:-3]), os.path.join(d, f)) for f in files]
+    return [{"label": "CCDV-F: the decisions the exam tests", "prefix": "vkorost/", "pages": pages}]
+
+def pre_groups():
+    if not os.path.isdir(PRE):
+        return []
+    specs = [("ccao-f", "Associate Foundations"), ("ccdv-f", "Developer Foundations"),
+             ("cca-f", "Architect Foundations"), ("ccar-p", "Architect Professional")]
+    names = {"README": "About", "guide": "Study guide", "practice-questions": "Practice questions"}
+    groups = []
+    for d, label in specs:
+        dd = os.path.join(PRE, d)
+        if not os.path.isdir(dd):
+            continue
+        pages = []
+        for fn in sorted(os.listdir(dd)):
+            if not fn.endswith(".md"):
+                continue
+            stem = fn[:-3]
+            pages.append(("preporato/%s/%s.html" % (d, "index" if stem == "README" else stem),
+                          names.get(stem, prettify(stem)), os.path.join(dd, fn)))
+        if pages:
+            groups.append({"label": label, "prefix": "preporato/" + d + "/", "pages": pages})
+    return groups
+
+def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, guide_order=None,
+             vk=None, pre=None):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
              % (" nav-active" if current_sec is None else "")]
     items.append('<div class="nav-sec">Foundations</div>')
@@ -260,8 +297,12 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
                 for f in (exam_pages or {}).get(sec, [])) + "</div>")
         if idx == 0 and ray:
             nav_groups_block(items, ray, current_url, "Associate course \u00b7 Ray Beecham")
+        if idx == 1 and vk:
+            nav_groups_block(items, vk, current_url, "Developer guide \u00b7 vkorost")
         if idx == 2 and pau:
             nav_groups_block(items, pau, current_url, "Architect guide \u00b7 paullarionov")
+        if idx == 3 and pre:
+            nav_groups_block(items, pre, current_url, "Exam guides \u00b7 preporato")
     items.append('<div class="nav-sec">Resources</div>')
     cur = current_sec == "guide"
     items.append('<a class="nav-a%s" href="/guide/index.html"><span>Program guide</span></a>'
@@ -378,14 +419,22 @@ def main():
 
     ray = ray_groups()
     pau = pau_groups()
-    for g in ray + pau:
-        for url, label, src in g["pages"]:
-            is_pau = url.startswith("paullarionov/")
-            pages.append((src, url,
-                          "Architect guide \u00b7 paullarionov" if is_pau else "Ray Beecham course",
-                          "/paullarionov/index.html" if is_pau else "/ray-beecham/docs/index.html",
-                          "pau" if is_pau else "ray-beecham", g,
-                          PAU_GITHUB if is_pau else RAY_GITHUB))
+    vk = vk_groups()
+    pre = pre_groups()
+    src_specs = [(ray, RAY_GITHUB, "ray-beecham/", "Ray Beecham course",
+                  "/ray-beecham/docs/index.html", "ray-beecham"),
+                 (pau, PAU_GITHUB, "paullarionov/", "Architect guide \u00b7 paullarionov",
+                  "/paullarionov/index.html", "pau"),
+                 (vk, VK_GITHUB, "vkorost/", "Developer guide \u00b7 vkorost",
+                  "/vkorost/00-preface.html", "vk"),
+                 (pre, PRE_GITHUB, "preporato/", "Exam guides \u00b7 preporato",
+                  "/preporato/ccao-f/index.html", "pre")]
+    prefix_of = {}
+    for groups, gh, prefix, sect, sect_url, sec in src_specs:
+        prefix_of[sec] = prefix
+        for g in groups:
+            for url, label, src in g["pages"]:
+                pages.append((src, url, sect, sect_url, sec, g, gh))
 
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -396,14 +445,14 @@ def main():
     for src, outrel, sect, sect_url, sec, grp, gh in pages:
         title, html, toc = read_md(src)
         if grp:
-            html = externalize(html, outrel, included, gh, "pau" == sec and "paullarionov/" or "ray-beecham/")
+            html = externalize(html, outrel, included, gh, prefix_of[sec])
         built.append((sect, sect_url, sec, title, html, toc, outrel))
 
     titles = [(b[3], b[6]) for b in built]
     for idx, (sect, sect_url, sec, title, html, toc, outrel) in enumerate(built):
         js = "".join('<script src="/javascripts/%s"></script>' % j for j in PAGE_JS.get(outrel, []))
         out = SHELL % dict(title=title,
-                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order),
+                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order, vk, pre),
                            crumb=crumb(sect, sect_url, title),
                            body=html, toc=toc_html(toc), maincls="page-wrap",
                            prevnext=prevnext_html(idx, titles) + js)
@@ -416,7 +465,7 @@ def main():
     body = fix_links(body)
     h2s = re.findall(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)
     toc = [(2, i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in h2s]
-    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order), crumb="",
+    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre), crumb="",
                        body=body, toc=toc_html(toc), maincls="home-wrap",
                        prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)

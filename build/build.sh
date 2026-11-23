@@ -6,4 +6,6 @@ git clone --depth 1 https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS.git _am
 (cd _amey && bash .github/pages/assemble.sh)
 git clone --depth 1 https://github.com/raybeecham/claude-certified-associate-foundations.git _ray
 git clone --depth 1 https://github.com/paullarionov/claude-certified-architect.git _pau
+git clone --depth 1 https://github.com/vkorost/claude-certified-developer-guide.git _vk
+git clone --depth 1 https://github.com/preporato/claude-certification-guide.git _pre
 .venv/bin/python build/build.py

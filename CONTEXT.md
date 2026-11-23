@@ -16,18 +16,22 @@ Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATI
 | Vercel project | `claude-cert-mk` (team `mkmkmk3`, user `mkwork1994-8428`, id `prj_vvbqTix9TtvBdO8TRsBf47i04Urb`) | Auto-builds on every push to `main`. |
 | Production URLs | `claude-cert-mk-mkmkmk3.vercel.app`, `claude-cert-theta.vercel.app` | Same deployment. |
 | Content sources (public, cloned at build time) | see table below | Input content. |
-| Private mirrors (GitHub `mkmkmkHL/claude-cert-*`) | each has `sync-upstream.yml` (daily merge from upstream) | Backups/notes workspace. The site does NOT read them — it clones the public upstreams (Vercel cannot clone private repos anonymously). |
+| Private mirrors (GitHub `mkmkmkHL/claude-cert-*`) | each has `sync-upstream.yml` (daily merge from upstream) | Backups/notes workspace (ameythakur, raybeecham, vkorost, paullarionov, preporato, jakekelley, mrkindly). The site does NOT read them — it clones the public upstreams (Vercel cannot clone private repos anonymously). |
 | Superseded repo | `mkmkmkHL/claude-cert-website` | Older copy of this pipeline. Delete when no longer needed. |
 
 ## Content sources (fetched fresh on every build)
 
 | Site path | Upstream repo | Notes |
 |---|---|---|
-| `/guide/…` (53 pages + quiz/flashcard/tracker widgets) | `Amey-Thakur/CLAUDE-CERTIFICATIONS` | Assembled via upstream's own `.github/pages/assemble.sh` into `site-src/`, then converted. |
+| `/guide/…` (53 pages + quiz/flashcard/tracker widgets) | `Amey-Thakur/CLAUDE-CERTIFICATIONS` | Base site. Assembled via upstream's own `.github/pages/assemble.sh` into `site-src/`, then converted. Exam + guide page lists are SCANNED dynamically — new upstream .md files appear automatically. |
 | `/ray-beecham/…` (189 pages, 13 nav groups) | `raybeecham/claude-certified-associate-foundations` | MkDocs-materials style markdown, converted directly. |
-| `/paullarionov/…` (single long guide + TOC) | `paullarionov/claude-certified-architect` | Only `guide_en.md` + `README_en.md`; translations skipped. |
+| `/vkorost/…` (26 pages) | `vkorost/claude-certified-developer-guide` | CCDV-F book: `book/chapters/*.md`, sorted by filename. |
+| `/paullarionov/…` (single long guide + TOC) | `paullarionov/claude-certified-architect` | Only `guide_en.md` + `README.md`; translations skipped. |
+| `/preporato/…` (12 pages) | `preporato/claude-certification-guide` | Per-exam dirs `ccao-f, ccdv-f, cca-f (=Architect-F), ccar-p`: guide + practice questions. |
 
-Total ~242 pages. `build/build.py` rewrites all internal links; links to files we don't ship are externalized to GitHub.
+Total ~280 pages. `build/build.py` rewrites all internal links; links to files we don't ship are externalized to GitHub.
+
+There is NO "Developer – Professional" exam — the four tracks are Associate-F, Developer-F, Architect-F, Architect-P.
 
 ## Build pipeline (in order)
 
@@ -35,7 +39,7 @@ Total ~242 pages. `build/build.py` rewrites all internal links; links to files w
    - Vercel hard-caps inline buildCommand at 256 chars — that's why it's a script. Never inline the pipeline again.
 2. `build/build.sh`:
    - `python3 -m venv .venv` + `pip install markdown pygments`
-   - `git clone --depth 1` each upstream into `_amey/`, `_ray/`, `_pau/`
+   - `git clone --depth 1` each upstream into `_amey/`, `_ray/`, `_vk/`, `_pau/`, `_pre/`
    - run upstream assemble.sh inside `_amey/`
    - run `python build/build.py`
 3. `build/build.py`: generates `_site/` — every md → html using the shared SHELL template (topbar with search filter, sidebar nav, prose styling), home page from `build/home_body.html`, shared `site.css` + `tw.js` copied in.
@@ -81,4 +85,5 @@ Link audit after changes: any 404-checker over `_site/` (all `href`/`src` ending
 - Theme toggle DONE: theme tokens live in `build/site.css` (`:root` = light, `html[data-theme="dark"]` = warm charcoal). Button `#theme-toggle` in the top bar, persisted in localStorage `cc-theme`, default light. Keep any new colors as tokens so both themes stay in sync.
 - Widgets (quiz/flashcards/tracker) come from upstream `stylesheets/extra.css`, which requires mkdocs-material `--md-*` variables — these are mapped to the theme in `site.css`. If a widget looks unstyled after an upstream change, check for new `--md-*` usages there.
 - Stale pinned aliases `claude-cert-mk.vercel.app` / `claude-cert-mkm.vercel.app` need manual removal in the Vercel dashboard (CLI refuses).
-- Candidate extra sources not yet wired: `vkorost/claude-certified-developer-guide`, `AndyMDH/claude_developer_foundations`.
+- Candidate extra source not yet wired: `AndyMDH/claude_developer_foundations` (small CCDV-F notes, overlaps vkorost).
+- New add-on recipe: clone step in `build.sh` + a `xxx_groups()` returning `[{label, prefix, pages:[(url,label,path)]}]` + entry in `src_specs` + optional `nav_groups_block` call — see `vk_groups` (flat md dir) or `pre_groups` (fixed dirs).

@@ -233,9 +233,19 @@
     mount.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  fetch("/assets/question-bank.json")
-    .then(function (r) { return r.json(); })
-    .then(function (data) { BANK = data; renderStart(); })
+  Promise.all([
+    fetch("/assets/question-bank.json").then(function (r) { return r.json(); }),
+    fetch("/assets/question-bank-ccdvp.json").then(function (r) { return r.json(); }).catch(function () { return null; })
+  ])
+    .then(function (both) {
+      var bank = both[0];
+      if (both[1]) {
+        Object.assign(bank.exams, both[1].exams);
+        bank.questions = bank.questions.concat(both[1].questions);
+      }
+      BANK = bank;
+      renderStart();
+    })
     .catch(function () {
       mount.appendChild(el("p", null, "The question bank could not be loaded."));
     });

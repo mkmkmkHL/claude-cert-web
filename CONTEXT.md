@@ -16,7 +16,7 @@ Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATI
 | Vercel project | `claude-cert-mk` (team `mkmkmk3`, user `mkwork1994-8428`, id `prj_vvbqTix9TtvBdO8TRsBf47i04Urb`) | Auto-builds on every push to `main`. |
 | Production URLs | `claude-cert-mk-mkmkmk3.vercel.app`, `claude-cert-theta.vercel.app` | Same deployment. |
 | Content sources (public, cloned at build time) | see table below | Input content. |
-| Private mirrors (GitHub `mkmkmkHL/claude-cert-*`) | each has `sync-upstream.yml` (daily merge from upstream) | Backups/notes workspace (ameythakur, raybeecham, vkorost, paullarionov, preporato, jakekelley, mrkindly). The site does NOT read them — it clones the public upstreams (Vercel cannot clone private repos anonymously). |
+| Private mirrors (GitHub `mkmkmkHL/claude-cert-*`) | each has `sync-upstream.yml` (daily merge from upstream) | Backups/notes workspace (ameythakur, raybeecham, vkorost, paullarionov, preporato, pjsofts-developer-professional, jakekelley, mrkindly). The site does NOT read them — it clones the public upstreams (Vercel cannot clone private repos anonymously). |
 | Superseded repo | `mkmkmkHL/claude-cert-website` | Older copy of this pipeline. Delete when no longer needed. |
 
 ## Content sources (fetched fresh on every build)
@@ -28,10 +28,11 @@ Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATI
 | `/vkorost/…` (26 pages) | `vkorost/claude-certified-developer-guide` | CCDV-F book: `book/chapters/*.md`, sorted by filename. |
 | `/paullarionov/…` (single long guide + TOC) | `paullarionov/claude-certified-architect` | Only `guide_en.md` + `README.md`; translations skipped. |
 | `/preporato/…` (12 pages) | `preporato/claude-certification-guide` | Per-exam dirs `ccao-f, ccdv-f, cca-f (=Architect-F), ccar-p`: guide + practice questions. |
+| `/ccdvp/…` (11 pages) | `pjsofts/claude-certified-developer-guide` | CCDV-P (new track, effective Nov 2026): overview/study-plan/cheatsheet + 8 domain notes. Its `exam/questions.json` (single-answer items only) is converted at build into `/assets/question-bank-ccdvp.json` and merged into the Practice tests page. |
 
-Total ~280 pages. `build/build.py` rewrites all internal links; links to files we don't ship are externalized to GitHub.
+Total ~291 pages. Five certifications now: Associate–F, Developer–F, Developer–P (CCDV-P), Architect–F, Architect–P. `build/build.py` rewrites all internal links; links to files we don't ship are externalized to GitHub.
 
-There is NO "Developer – Professional" exam — the four tracks are Associate-F, Developer-F, Architect-F, Architect-P.
+Amey has not added a `developer-professional` section yet; until he does, the Developer – Professional tab links to the pjsofts guide at `/ccdvp/` (see the shortcut comment in `nav_html`). His pages will fold into the dropdown automatically once upstream gains the directory.
 
 ## Build pipeline (in order)
 

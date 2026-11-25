@@ -18,18 +18,22 @@ RAY = os.path.normpath(os.path.join(REPO, "_ray"))
 PAU = os.path.normpath(os.path.join(REPO, "_pau"))
 VK = os.path.normpath(os.path.join(REPO, "_vk"))
 PRE = os.path.normpath(os.path.join(REPO, "_pre"))
+CCDVP = os.path.normpath(os.path.join(REPO, "_ccdvp"))
 OUT = os.path.normpath(os.path.join(REPO, "_site"))
 RAY_GITHUB = "https://github.com/raybeecham/claude-certified-associate-foundations/blob/main/"
 PAU_GITHUB = "https://github.com/paullarionov/claude-certified-architect/blob/main/"
 VK_GITHUB = "https://github.com/vkorost/claude-certified-developer-guide/blob/main/"
 PRE_GITHUB = "https://github.com/preporato/claude-certification-guide/blob/main/"
+CCDVP_GITHUB = "https://github.com/pjsofts/claude-certified-developer-guide/blob/main/"
 
 EXAMS = [
     ("associate-foundations", "Associate \u2013 Foundations"),
     ("developer-foundations", "Developer \u2013 Foundations"),
+    ("developer-professional", "Developer \u2013 Professional"),
     ("architect-foundations", "Architect \u2013 Foundations"),
     ("architect-professional", "Architect \u2013 Professional"),
 ]
+EXAM_CATEGORIES = ["Associate", "Developer", "Developer", "Architect", "Architect"]
 EXAM_PAGES = [
     ("README", "Study guide"), ("cheat-sheet", "Cheat sheet"),
     ("notes", "Study notes"), ("practice-questions", "Practice questions"),
@@ -288,25 +292,52 @@ def nav_dropdown(items, url, label, pages, active):
     items.append('<div class="nav-sub%s">' % (" open" if active else "") + "".join(
         '<a href="%s">%s</a>' % (u, lbl) for u, lbl in pages) + "</div>")
 
+def ccdvp_groups():
+    if not os.path.isdir(CCDVP):
+        return []
+    groups = []
+    top = [("ccdvp/%s.html" % ("index" if fn == "README.md" else fn[:-3].lower()), label,
+            os.path.join(CCDVP, fn))
+           for fn, label in [("README.md", "Overview & hands-on guide"), ("STUDY-PLAN.md", "Study plan"),
+                             ("CHEATSHEET.md", "Cheat sheet")]
+           if os.path.exists(os.path.join(CCDVP, fn))]
+    if top:
+        groups.append({"label": "CCDV-P overview", "prefix": "ccdvp/index", "pages": top})
+    ddir = os.path.join(CCDVP, "domains")
+    if os.path.isdir(ddir):
+        for d in sorted(os.listdir(ddir)):
+            src = os.path.join(ddir, d, "README.md")
+            if os.path.isdir(os.path.join(ddir, d)) and os.path.exists(src):
+                groups.append({"label": prettify(d), "prefix": "ccdvp/" + d + "/",
+                               "pages": [("ccdvp/%s/index.html" % d, "Domain notes", src)]})
+    return groups
+
 def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, guide_order=None,
-             vk=None, pre=None):
+             vk=None, pre=None, ccdvp=None):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
              % (" nav-active" if current_sec is None else "")]
     for idx, (sec, st) in enumerate(EXAMS):
-        if idx < 3:
-            items.append('<div class="nav-sec">%s</div>' % ["Associate", "Developer", "Architect"][idx])
+        if idx == 0 or EXAM_CATEGORIES[idx] != EXAM_CATEGORIES[idx - 1]:
+            items.append('<div class="nav-sec">%s</div>' % EXAM_CATEGORIES[idx])
         cur = current_sec == sec
-        nav_dropdown(items, "/%s/index.html" % sec, st,
-                     [("/%s/%s.html" % (sec, "index" if f == "README" else f),
-                       dict(EXAM_PAGES).get(f, prettify(f)))
-                      for f in (exam_pages or {}).get(sec, [])], cur)
+        pages = [("/%s/%s.html" % (sec, "index" if f == "README" else f),
+                  dict(EXAM_PAGES).get(f, prettify(f)))
+                 for f in (exam_pages or {}).get(sec, [])]
+        if not pages and sec == "developer-professional":
+            # shortcut: no Amey pages for CCDV-P yet (he has not added the track); point at the pjsofts guide. Switch to dropdown once site-src gains the dir.
+            items.append('<a class="nav-a nav-top%s" href="/ccdvp/index.html"><span>%s</span></a>'
+                         % (" nav-active" if cur else "", st))
+        else:
+            nav_dropdown(items, "/%s/index.html" % sec, st, pages, cur)
         if idx == 0 and ray:
             nav_groups_block(items, ray, current_url, "Associate course \u00b7 Ray Beecham")
         if idx == 1 and vk:
             nav_groups_block(items, vk, current_url, "Developer guide \u00b7 vkorost")
-        if idx == 2 and pau:
+        if idx == 2 and ccdvp:
+            nav_groups_block(items, ccdvp, current_url, "Developer professional \u00b7 pjsofts")
+        if idx == 3 and pau:
             nav_groups_block(items, pau, current_url, "Architect guide \u00b7 paullarionov")
-        if idx == 3 and pre:
+        if idx == 4 and pre:
             nav_groups_block(items, pre, current_url, "Exam guides \u00b7 preporato")
     items.append('<div class="nav-sec">Resources</div>')
     cur = current_sec == "guide"
@@ -428,6 +459,7 @@ def main():
     pau = pau_groups()
     vk = vk_groups()
     pre = pre_groups()
+    ccdvp = ccdvp_groups()
     src_specs = [(ray, RAY_GITHUB, "ray-beecham/", "Ray Beecham course",
                   "/ray-beecham/docs/index.html", "ray-beecham"),
                  (pau, PAU_GITHUB, "paullarionov/", "Architect guide \u00b7 paullarionov",
@@ -435,7 +467,9 @@ def main():
                  (vk, VK_GITHUB, "vkorost/", "Developer guide \u00b7 vkorost",
                   "/vkorost/00-preface.html", "vk"),
                  (pre, PRE_GITHUB, "preporato/", "Exam guides \u00b7 preporato",
-                  "/preporato/ccao-f/index.html", "pre")]
+                  "/preporato/ccao-f/index.html", "pre"),
+                 (ccdvp, CCDVP_GITHUB, "ccdvp/", "Developer professional \u00b7 pjsofts",
+                  "/ccdvp/index.html", "ccdvp")]
     prefix_of = {}
     for groups, gh, prefix, sect, sect_url, sec in src_specs:
         prefix_of[sec] = prefix
@@ -459,7 +493,7 @@ def main():
     for idx, (sect, sect_url, sec, title, html, toc, outrel) in enumerate(built):
         js = "".join('<script src="/javascripts/%s"></script>' % j for j in PAGE_JS.get(outrel, []))
         out = SHELL % dict(title=title,
-                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order, vk, pre),
+                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order, vk, pre, ccdvp),
                            crumb=crumb(sect, sect_url, title),
                            body=html, toc=toc_html(toc), maincls="page-wrap",
                            prevnext=prevnext_html(idx, titles) + js)
@@ -472,7 +506,7 @@ def main():
     body = fix_links(body)
     h2s = re.findall(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)
     toc = [(2, i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in h2s]
-    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre), crumb="",
+    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp), crumb="",
                        body=body, toc=toc_html(toc), maincls="home-wrap",
                        prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)
@@ -495,6 +529,20 @@ def main():
 
     for d in ("assets", "javascripts"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
+    qjp = os.path.join(CCDVP, "exam", "questions.json")
+    if os.path.exists(qjp):
+        import json
+        qs = json.load(open(qjp, encoding="utf-8"))
+        conv = [{"exam": "developer-professional", "question": q["stem"], "options": q["options"],
+                 "answer": q["answer"][0], "rationale": q.get("explanation", ""),
+                 "domain": "Domain %s" % q["domain"]}
+                for q in qs if len(q.get("answer", [])) == 1]
+        # shortcut: pjsofts multi-select items (8) skipped - practice engine is single-answer; add multi support if wanted
+        bank = {"exams": {"developer-professional": {"title": "Claude Certified Developer \u2013 Professional",
+                                                     "count": len(conv)}},
+                "questions": conv}
+        with open(os.path.join(OUT, "assets", "question-bank-ccdvp.json"), "w", encoding="utf-8") as f:
+            json.dump(bank, f, ensure_ascii=False)
     os.makedirs(os.path.join(OUT, "stylesheets"), exist_ok=True)
     shutil.copy(os.path.join(SRC, "stylesheets", "extra.css"), os.path.join(OUT, "stylesheets", "extra.css"))
     os.makedirs(os.path.join(OUT, "site-assets"), exist_ok=True)
@@ -502,6 +550,8 @@ def main():
         shutil.copy(os.path.join(ROOT, fn), os.path.join(OUT, "site-assets", fn))
     for sec in [s for s, _ in EXAMS] + ["guide", "certificates"]:
         sdir, odir = os.path.join(SRC, sec), os.path.join(OUT, sec)
+        if not os.path.isdir(sdir):
+            continue
         for fn in os.listdir(sdir):
             src = os.path.join(sdir, fn)
             if os.path.isdir(src):

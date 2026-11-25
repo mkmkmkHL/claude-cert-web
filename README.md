@@ -1,4 +1,4 @@
-﻿# claude-cert-web
+# claude-cert-web
 
 Private all-in-1 study site for Anthropic Claude certifications. This repo is an **overlay**: it mirrors Amey Thakur's certification site (his repo is his website), wraps it in a custom Stitch-designed shell, and compiles extra course add-ons on top. Nothing is vendored — every build re-clones the public upstreams, so their updates flow in automatically (push or nightly rebuild).
 
@@ -9,10 +9,11 @@ Private all-in-1 study site for Anthropic Claude certifications. This repo is an
 | `/` + `/guide/…` + exam pages | [Amey-Thakur/CLAUDE-CERTIFICATIONS](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS) (base site) | all |
 | `/ray-beecham/` | [raybeecham/claude-certified-associate-foundations](https://github.com/raybeecham/claude-certified-associate-foundations) | Associate – Foundations |
 | `/vkorost/` | [vkorost/claude-certified-developer-guide](https://github.com/vkorost/claude-certified-developer-guide) (23-chapter CCDV-F book) | Developer – Foundations |
+| `/ccdvp/` | [pjsofts/claude-certified-developer-guide](https://github.com/pjsofts/claude-certified-developer-guide) (8-domain CCDV-P notes + 41-question bank) | Developer – Professional |
 | `/paullarionov/` | [paullarionov/claude-certified-architect](https://github.com/paullarionov/claude-certified-architect) | Architect – Foundations |
 | `/preporato/` | [preporato/claude-certification-guide](https://github.com/preporato/claude-certification-guide) (per-exam guide + practice) | all four exams |
 
-Note: there is no "Developer – Professional" exam; the four tracks are Associate-F, Developer-F, Architect-F, Architect-P.
+Note: there are now **five** certifications: Associate–F, Developer–F, Developer–P (CCDV-P, effective Nov 2026), Architect–F, Architect–P. Amey has not added a `developer-professional` section yet — the Developer – Professional tab currently points at the pjsofts guide (`/ccdvp/`); his updates will fold in automatically once he adds it (page lists are scanned).
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)
 

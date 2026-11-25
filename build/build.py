@@ -363,6 +363,9 @@ SHELL = """<!DOCTYPE html><html lang="en"><head>
  tt.onclick=function(){dr.classList.toggle('open');};if(ct)ct.onclick=function(){dr.classList.remove('open');};
  var q=document.getElementById('nav-search');
  if(q)q.oninput=function(){var v=q.value.toLowerCase();
+   document.querySelectorAll('#nav .nav-sub, #nav .nav-sect').forEach(function(s){
+     if(v){if(s.dataset.was===undefined)s.dataset.was=s.classList.contains('open')?'1':'0';s.classList.add('open');}
+     else{if(s.dataset.was==='0')s.classList.remove('open');delete s.dataset.was;}});
    document.querySelectorAll('#nav a').forEach(function(a){
      a.style.display=a.textContent.toLowerCase().indexOf(v)<0?'none':'';});};
  var th=document.getElementById('theme-toggle');

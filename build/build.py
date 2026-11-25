@@ -292,10 +292,9 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
              vk=None, pre=None):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
              % (" nav-active" if current_sec is None else "")]
-    items.append('<div class="nav-sec">Foundations</div>')
     for idx, (sec, st) in enumerate(EXAMS):
-        if idx == 3:
-            items.append('<div class="nav-sec">Professional</div>')
+        if idx < 3:
+            items.append('<div class="nav-sec">%s</div>' % ["Associate", "Developer", "Architect"][idx])
         cur = current_sec == sec
         nav_dropdown(items, "/%s/index.html" % sec, st,
                      [("/%s/%s.html" % (sec, "index" if f == "README" else f),

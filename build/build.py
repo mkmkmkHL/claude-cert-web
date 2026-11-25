@@ -534,7 +534,7 @@ def main():
                                 '<script src="/site-assets/practice.js"></script>')
     open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(out)
 
-    eng_body = ('<div class="flex flex-col gap-2 mb-6">'
+    eng_body = ('<div id="engine-intro" class="flex flex-col gap-2 mb-6">'
                 '<div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-secondary w-fit mb-1">'
                 '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>EXAM SIMULATION WORKSPACE (BETA)</div>'
                 '<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Practice Engine</h1>'

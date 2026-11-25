@@ -71,6 +71,7 @@
   }
 
   function renderStart() {
+    intro(true);
     mount.innerHTML = "";
     var pills = h("div", "flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2");
     pills.appendChild(pill("All Tracks", BANK.questions.length + " Qs", state === null && selSlug === "all", function () { selSlug = "all"; renderStart(); }));
@@ -113,7 +114,13 @@
   }
   var selSlug = "developer-foundations";
 
+  function intro(show) {
+    var n = document.getElementById("engine-intro");
+    if (n) n.style.display = show ? "" : "none";
+  }
+
   function renderResults() {
+    intro(false);
     if (state.tick) clearInterval(state.tick);
     var right = 0, byD = {};
     state.questions.forEach(function (it) {
@@ -205,6 +212,7 @@
   }
 
   function render() {
+    intro(false);
     if (state.review === undefined) state.review = false;
     var item = state.questions[state.index];
     var shownAnswer = state.mode === "answer" || state.review;

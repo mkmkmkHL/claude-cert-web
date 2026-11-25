@@ -315,6 +315,8 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
                  [("/guide/%s.html" % ("index" if f == "README" else f),
                    GUIDE_TITLES.get(f, f.replace("-", " ").title()))
                   for f in (guide_order or GUIDE_ORDER)], cur)
+    items.append('<a class="nav-a%s" href="/practice.html"><span>Practice tests</span></a>'
+                 % (" nav-active" if current_sec == "practice" else ""))
     items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
                  % (" nav-active" if current_sec == "certificates" else ""))
     return "\n".join(items)
@@ -476,12 +478,28 @@ def main():
                        prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)
 
+    prac_body = ('<h1>Practice tests</h1>'
+                 '<p>Pick a certification and a mode. <strong>Answer mode</strong> grades each question '
+                 'instantly and shows the rationale; <strong>practice quiz mode</strong> withholds '
+                 'everything until the end and scores you like the real exam (80% passing standard). '
+                 'Questions come from the community question bank \u2014 80 per exam, with answers and '
+                 'rationales \u2014 and the order and option order are shuffled every session.</p>'
+                 '<div id="practice-app" class="quiz"><noscript>The practice engine needs JavaScript.</noscript></div>')
+    out = SHELL % dict(title="Practice tests",
+                       nav=nav_html("practice", "", ray, pau, exam_pages, guide_order, vk, pre),
+                       crumb=crumb("Resources", "/guide/index.html", "Practice tests"),
+                       body=prac_body, toc="", maincls="page-wrap",
+                       prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur (MIT)</div><span></span></footer>'
+                                '<script src="/site-assets/practice.js"></script>')
+    open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(out)
+
     for d in ("assets", "javascripts"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
     os.makedirs(os.path.join(OUT, "stylesheets"), exist_ok=True)
     shutil.copy(os.path.join(SRC, "stylesheets", "extra.css"), os.path.join(OUT, "stylesheets", "extra.css"))
     os.makedirs(os.path.join(OUT, "site-assets"), exist_ok=True)
-    for fn in ("site.css", "tw.js"):
+    for fn in ("site.css", "tw.js", "practice.js"):
         shutil.copy(os.path.join(ROOT, fn), os.path.join(OUT, "site-assets", fn))
     for sec in [s for s, _ in EXAMS] + ["guide", "certificates"]:
         sdir, odir = os.path.join(SRC, sec), os.path.join(OUT, sec)

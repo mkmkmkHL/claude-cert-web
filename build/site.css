@@ -178,6 +178,17 @@ details.adm .adm-body { border-top: 0; }
   letter-spacing: .02em; color: var(--primary); margin-bottom: .375rem; }
 .adm.success summary, .adm.success .adm-title { color: var(--tertiary); }
 
+/* practice page (practice.js) */
+.prac-modes { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.15rem; }
+.prac-mode { display: flex; align-items: center; gap: .5rem; padding: .6rem .8rem; cursor: pointer;
+  border: 1px solid var(--border-warm); border-radius: .5rem; background: var(--surface-elevated);
+  color: var(--on-surface); font-size: 14px; }
+.prac-mode:has(input:checked) { border-color: var(--primary); }
+.prac-feedback { margin: 1rem 0 0; font-weight: 600; }
+.prac-feedback.is-right { color: var(--tertiary); }
+.prac-feedback.is-wrong { color: var(--error); }
+.quiz__option:disabled { cursor: default; opacity: .95; }
+
 /* mobile */
 @media (max-width: 1023px) {
   .content-wrapper.wide { padding-left: 0; }

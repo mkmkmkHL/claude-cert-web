@@ -72,13 +72,13 @@
 
   function renderStart() {
     mount.innerHTML = "";
-    var pills = h("div", "flex items-center gap-2 min-w-max");
+    var pills = h("div", "flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2");
     pills.appendChild(pill("All Tracks", BANK.questions.length + " Qs", state === null && selSlug === "all", function () { selSlug = "all"; renderStart(); }));
     ORDER.forEach(function (slug) {
       if (!BANK.exams[slug]) return;
       pills.appendChild(pill(BANK.exams[slug].title.replace("Claude Certified ", ""), CODE[slug], selSlug === slug, function () { selSlug = slug; renderStart(); }));
     });
-    var scroller = h("div", "overflow-x-auto pb-1 rounded-xl bg-surface-elevated p-4 shadow-md space-y-4");
+    var scroller = h("div", "rounded-xl bg-surface-elevated p-4 shadow-md space-y-4");
     scroller.appendChild(pills);
 
     var row = h("div", "flex flex-wrap items-end gap-6");

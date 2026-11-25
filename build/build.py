@@ -395,6 +395,8 @@ SHELL = """<!DOCTYPE html><html lang="en"><head>
  tg.onclick=function(){open=!open;apply();};apply();
  sb.addEventListener('click',function(e){  // mobile: tapping a nav link navigates, then closes the drawer
    if(window.innerWidth<1024&&e.target.closest('a')){open=false;apply();}});
+ document.addEventListener('click',function(e){  // mobile: tapping outside the drawer closes it
+   if(open&&window.innerWidth<1024&&!e.target.closest('#left-sidebar')&&!e.target.closest('#toggle-left')){open=false;apply();}});
  var dr=document.getElementById('toc-drawer'),tt=document.getElementById('toggle-toc'),
      ct=document.getElementById('close-toc');
  tt.onclick=function(){dr.classList.toggle('open');};if(ct)ct.onclick=function(){dr.classList.remove('open');};

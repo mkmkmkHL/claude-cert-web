@@ -347,6 +347,8 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
                   for f in (guide_order or GUIDE_ORDER)], cur)
     items.append('<a class="nav-a%s" href="/practice.html"><span>Practice tests</span></a>'
                  % (" nav-active" if current_sec == "practice" else ""))
+    items.append('<a class="nav-a%s" href="/practice-engine.html"><span>Practice engine (beta)</span></a>'
+                 % (" nav-active" if current_sec == "engine" else ""))
     items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
                  % (" nav-active" if current_sec == "certificates" else ""))
     items.append('<a class="nav-a" href="/index.html#sources"><span>Sources &amp; references</span></a>')
@@ -532,6 +534,24 @@ def main():
                                 '<script src="/site-assets/practice.js"></script>')
     open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(out)
 
+    eng_body = ('<div class="flex flex-col gap-2 mb-6">'
+                '<div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-secondary w-fit mb-1">'
+                '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>EXAM SIMULATION WORKSPACE (BETA)</div>'
+                '<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Practice Engine</h1>'
+                '<p class="font-body-md text-body-md text-text-secondary max-w-2xl">The same question bank as '
+                '<a class="text-primary hover:underline" href="practice.html">Practice tests</a>, in a proctored-exam '
+                'workspace: track pills, live timer, flag-for-review, question matrix navigator, and an explanation '
+                'panel. Answer mode marks instantly; exam mode reveals answers only on demand or at the end.</p></div>'
+                '<div id="engine-app"><noscript>The practice engine needs JavaScript.</noscript></div>')
+    out = SHELL % dict(title="Practice Engine",
+                       nav=nav_html("engine", "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp),
+                       crumb=crumb("Resources", "/guide/index.html", "Practice Engine"),
+                       body=eng_body, toc="", maincls="home-wrap",
+                       prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/practice.html">\u2190 Practice tests</a>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur &amp; pjsofts (MIT)</div><span></span></footer>'
+                                '<script src="/site-assets/practice_engine.js"></script>')
+    open(os.path.join(OUT, "practice-engine.html"), "w", encoding="utf-8").write(out)
+
     for d in ("assets", "javascripts"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
     qjp = os.path.join(CCDVP, "exam", "questions.json")
@@ -551,7 +571,7 @@ def main():
     os.makedirs(os.path.join(OUT, "stylesheets"), exist_ok=True)
     shutil.copy(os.path.join(SRC, "stylesheets", "extra.css"), os.path.join(OUT, "stylesheets", "extra.css"))
     os.makedirs(os.path.join(OUT, "site-assets"), exist_ok=True)
-    for fn in ("site.css", "tw.js", "practice.js"):
+    for fn in ("site.css", "tw.js", "practice.js", "practice_engine.js"):
         shutil.copy(os.path.join(ROOT, fn), os.path.join(OUT, "site-assets", fn))
     for sec in [s for s, _ in EXAMS] + ["guide", "certificates"]:
         sdir, odir = os.path.join(SRC, sec), os.path.join(OUT, sec)

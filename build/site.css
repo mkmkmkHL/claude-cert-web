@@ -56,6 +56,14 @@ html[data-theme="dark"] {
 /* Tailwind CDN cannot emit opacity modifiers on var() colors — provide them here */
 .bg-primary-container\/10 { background-color: color-mix(in srgb, var(--primary-container) 10%, transparent); }
 .bg-primary-container\/20 { background-color: color-mix(in srgb, var(--primary-container) 20%, transparent); }
+.bg-primary-container\/30 { background-color: color-mix(in srgb, var(--primary-container) 30%, transparent); }
+.bg-tertiary-container\/15 { background-color: color-mix(in srgb, var(--tertiary-container) 15%, transparent); }
+.bg-tertiary-container\/30 { background-color: color-mix(in srgb, var(--tertiary-container) 30%, transparent); }
+.bg-tertiary-container\/50 { background-color: color-mix(in srgb, var(--tertiary-container) 50%, transparent); }
+.bg-error\/10 { background-color: color-mix(in srgb, var(--error) 10%, transparent); }
+.bg-error\/15 { background-color: color-mix(in srgb, var(--error) 15%, transparent); }
+.bg-error\/30 { background-color: color-mix(in srgb, var(--error) 30%, transparent); }
+.bg-error\/50 { background-color: color-mix(in srgb, var(--error) 50%, transparent); }
 .border-border-warm\/30 { border-color: color-mix(in srgb, var(--border-warm) 30%, transparent); }
 
 body { background: var(--background); }

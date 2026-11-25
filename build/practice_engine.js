@@ -1,0 +1,368 @@
+/* Practice engine (Stitch workspace design): track pills, HUD, question matrix,
+   answer mode = instant marking + explanation panel, exam mode = answers at the end.
+   Mounts on #engine-app; bank = Amey + pjsofts merged. */
+(function () {
+  var mount = document.getElementById("engine-app");
+  if (!mount) return;
+  var BANK = null, state = null;
+  var L = ["A", "B", "C", "D"];
+  var CODE = { "associate-foundations": "CCAO-F", "developer-foundations": "CCDV-F",
+               "developer-professional": "CCDV-P", "architect-foundations": "CCAR-F",
+               "architect-professional": "CCAR-P" };
+  var ORDER = ["associate-foundations", "developer-foundations", "developer-professional",
+               "architect-foundations", "architect-professional"];
+
+  function h(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function icon(name, size) {
+    var s = h("span", "material-symbols-outlined text-[" + (size || 16) + "px]", name);
+    return s;
+  }
+  function btn(cls, label, fn, ic) {
+    var b = h("button", cls);
+    b.type = "button";
+    if (ic) b.appendChild(icon(ic));
+    b.appendChild(document.createTextNode(label));
+    b.addEventListener("click", fn);
+    return b;
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function fmt(s) {
+    var m = Math.floor(s / 60), ss = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (ss < 10 ? "0" : "") + ss;
+  }
+  function counts(slug) {
+    return slug === "all" ? BANK.questions.length
+      : BANK.questions.filter(function (q) { return q.exam === slug; }).length;
+  }
+
+  function start(slug, count, mode) {
+    var pool = slug === "all" ? BANK.questions.slice()
+      : BANK.questions.filter(function (q) { return q.exam === slug; });
+    var picked = shuffle(pool).slice(0, Math.min(count, pool.length));
+    state = { slug: slug, mode: mode, started: Date.now(), index: 0,
+              flags: {}, done: {},
+              questions: picked.map(function (q) {
+                var pairs = shuffle(Object.keys(q.options).sort().map(function (k) {
+                  return { text: q.options[k], correct: k === q.answer };
+                }));
+                return { q: q, pairs: pairs, answer: pairs.findIndex(function (p) { return p.correct; }), given: null };
+              }) };
+    render();
+  }
+
+  function pill(label, badge, active, fn) {
+    var p = btn(active ? "px-3.5 py-1.5 rounded font-label-md text-label-md bg-primary-container text-on-primary-container shadow-sm flex items-center gap-2"
+                       : "px-3.5 py-1.5 rounded font-label-md text-label-md bg-surface-container text-text-secondary hover:text-on-surface hover:bg-surface-interactive transition-all",
+                "", fn);
+    p.appendChild(h("span", "", label));
+    p.appendChild(h("span", "font-label-sm text-label-sm px-1.5 py-0.5 rounded " +
+                    (active ? "bg-black/10 text-on-primary-container font-semibold" : "bg-surface-container-high text-text-secondary"), badge));
+    return p;
+  }
+
+  function renderStart() {
+    mount.innerHTML = "";
+    var pills = h("div", "flex items-center gap-2 min-w-max");
+    pills.appendChild(pill("All Tracks", BANK.questions.length + " Qs", state === null && selSlug === "all", function () { selSlug = "all"; renderStart(); }));
+    ORDER.forEach(function (slug) {
+      if (!BANK.exams[slug]) return;
+      pills.appendChild(pill(BANK.exams[slug].title.replace("Claude Certified ", ""), CODE[slug], selSlug === slug, function () { selSlug = slug; renderStart(); }));
+    });
+    var scroller = h("div", "overflow-x-auto pb-1 rounded-xl bg-surface-elevated p-4 shadow-md space-y-4");
+    scroller.appendChild(pills);
+
+    var row = h("div", "flex flex-wrap items-end gap-6");
+    var cnt = h("div", "space-y-1");
+    cnt.appendChild(h("div", "font-label-sm text-label-sm uppercase text-text-secondary", "Questions"));
+    var count = document.createElement("select");
+    count.className = "bg-surface-interactive text-text-primary font-label-md text-label-md rounded px-3 py-2 border border-border-warm";
+    [10, 15, 25, 50, 80].forEach(function (n) {
+      var o = h("option", null, String(n)); o.value = n; if (n === 15) o.selected = true; count.appendChild(o);
+    });
+    cnt.appendChild(count);
+    var modeBox = h("div", "space-y-1");
+    modeBox.appendChild(h("div", "font-label-sm text-label-sm uppercase text-text-secondary", "Mode"));
+    [["answer", "Answer mode — instant marking + explanation"],
+     ["exam", "Exam mode — scored at the end"]].forEach(function (m, i) {
+      var l = h("label", "flex items-center gap-2 font-body-sm text-body-sm text-on-surface cursor-pointer block");
+      var r = document.createElement("input");
+      r.type = "radio"; r.name = "engine-mode"; r.value = m[0]; r.className = "accent-primary-container";
+      if (i === 0) r.checked = true;
+      l.appendChild(r); l.appendChild(document.createTextNode(m[1]));
+      modeBox.appendChild(l);
+    });
+    row.appendChild(cnt); row.appendChild(modeBox);
+    row.appendChild(btn("px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-semibold hover:opacity-95 transition-opacity flex items-center gap-2",
+      "Start session", function () {
+        start(selSlug, parseInt(count.value, 10), modeBox.querySelector("input:checked").value);
+      }, "play_arrow"));
+    scroller.appendChild(row);
+    scroller.appendChild(h("p", "font-body-sm text-body-sm text-text-secondary",
+      "Shuffled questions and options \u00b7 original community items (Amey Thakur + pjsofts), not live exam content \u00b7 passing standard 80%."));
+    mount.appendChild(scroller);
+  }
+  var selSlug = "developer-foundations";
+
+  function renderResults() {
+    if (state.tick) clearInterval(state.tick);
+    var right = 0, byD = {};
+    state.questions.forEach(function (it) {
+      var ok = it.given === it.answer;
+      if (ok) right++;
+      var key = (CODE[it.q.exam] || "") + " \u00b7 " + it.q.domain;
+      var d = byD[key] || (byD[key] = { got: 0, asked: 0 });
+      d.asked++; if (ok) d.got++;
+    });
+    var total = state.questions.length, pct = Math.round(100 * right / total);
+    var secs = Math.floor((Date.now() - state.started) / 1000);
+
+    mount.innerHTML = "";
+    var wrap = h("div", "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start");
+    var left = h("div", "lg:col-span-8 space-y-6");
+    var card = h("div", "rounded-xl bg-surface-elevated p-6 shadow-md space-y-5");
+    card.appendChild(h("h2", "font-headline-md text-headline-md text-text-primary",
+      right + " of " + total + " correct \u2014 " + pct + "%"));
+    card.appendChild(h("p", "font-body-sm text-body-sm text-text-secondary",
+      "Time " + fmt(secs) + " \u00b7 " + (pct >= 80
+        ? "Above the 80% passing standard \u2014 exam-ready for this mix."
+        : "Below the 80% passing standard \u2014 work the weakest domains below.")));
+    var table = h("table", "w-full text-left font-body-sm text-body-sm");
+    var head = h("tr", "text-text-secondary font-label-sm text-label-sm uppercase");
+    head.appendChild(h("th", "py-2 pr-4", "Domain"));
+    head.appendChild(h("th", "py-2", "Score"));
+    table.appendChild(head);
+    Object.keys(byD).sort(function (a, b) { return byD[a].got / byD[a].asked - byD[b].got / byD[b].asked; })
+      .forEach(function (d) {
+        var tr = h("tr", "border-t border-border-warm");
+        tr.appendChild(h("td", "py-2 pr-4 text-on-surface", d));
+        tr.appendChild(h("td", "py-2 text-text-primary font-semibold", byD[d].got + "/" + byD[d].asked));
+        table.appendChild(tr);
+      });
+    card.appendChild(table);
+    card.appendChild(h("p", "font-label-sm text-label-sm text-text-secondary",
+      "Click any question in the matrix to review it with the answer and explanation."));
+    left.appendChild(card);
+    var controls = h("div", "flex gap-3");
+    controls.appendChild(btn("px-4 py-2 rounded bg-primary-container text-on-primary-container font-semibold hover:opacity-95 flex items-center gap-1.5",
+      "New session", function () { state = null; renderStart(); }, "restart_alt"));
+    controls.appendChild(btn("px-4 py-2 rounded bg-surface-interactive hover:bg-surface-bright text-text-primary flex items-center gap-1.5",
+      "Jump to first wrong", function () {
+        var i = state.questions.findIndex(function (it) { return it.given !== it.answer; });
+        if (i >= 0) { state.index = i; state.review = true; render(); }
+      }, "arrow_forward"));
+    left.appendChild(controls);
+    wrap.appendChild(left);
+    wrap.appendChild(matrix());
+    mount.appendChild(wrap);
+  }
+
+  function matrix() {
+    var box = h("div", "lg:col-span-4 space-y-4 rounded-xl bg-surface-elevated p-4 shadow-md");
+    var headRow = h("div", "flex items-center justify-between pb-2 border-b border-border-warm");
+    var t = h("div", "");
+    t.appendChild(h("h2", "font-headline-sm text-headline-sm text-text-primary", "Question Matrix"));
+    t.appendChild(h("p", "font-label-sm text-label-sm text-text-secondary", state.questions.length + " items"));
+    headRow.appendChild(t);
+    box.appendChild(headRow);
+    var legend = h("div", "flex items-center gap-3 text-text-secondary font-label-sm text-label-sm");
+    [["bg-tertiary", "Answered"], ["bg-primary-container", "Flagged"], ["bg-surface-container-high", "Pending"]].forEach(function (e) {
+      var k = h("span", "flex items-center gap-1.5");
+      k.appendChild(h("span", "w-2.5 h-2.5 rounded " + e[0]));
+      k.appendChild(h("span", "", e[1]));
+      legend.appendChild(k);
+    });
+    box.appendChild(legend);
+    var grid = h("div", "grid grid-cols-7 gap-1.5 pt-1");
+    state.questions.forEach(function (it, i) {
+      var answered = it.given !== null;
+      var correct = answered && it.given === it.answer;
+      var cls = "h-8 rounded font-label-sm text-label-sm font-semibold transition-colors relative";
+      if (i === state.index) cls += " bg-primary-container text-on-primary-container ring-2 ring-primary";
+      else if (state.mode === "answer" && answered) cls += correct ? " bg-tertiary-container/30 text-tertiary hover:bg-tertiary-container/50"
+                                                                   : " bg-error/30 text-[#FFB4AB] hover:bg-error/50";
+      else if (answered) cls += " bg-tertiary-container/30 text-tertiary hover:bg-tertiary-container/50";
+      else cls += " bg-surface-container text-text-secondary hover:bg-surface-interactive";
+      if (state.flags[i] && i !== state.index) cls += " bg-primary-container/30 text-primary";
+      var b = btn(cls, ("0" + (i + 1)).slice(-2), function () { state.index = i; render(); });
+      if (state.flags[i]) {
+        var dot = h("span", "absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-primary-container");
+        b.appendChild(dot);
+      }
+      grid.appendChild(b);
+    });
+    box.appendChild(grid);
+    return box;
+  }
+
+  function render() {
+    if (state.review === undefined) state.review = false;
+    var item = state.questions[state.index];
+    var shownAnswer = state.mode === "answer" || state.review;
+    var secs = Math.floor((Date.now() - state.started) / 1000);
+    var answeredN = state.questions.filter(function (q) { return q.given !== null; }).length;
+    var flaggedN = Object.keys(state.flags).length;
+    var isLast = state.index === state.questions.length - 1;
+
+    mount.innerHTML = "";
+    var wrap = h("div", "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start");
+    var left = h("div", "lg:col-span-8 space-y-6");
+
+    // HUD
+    var hud = h("div", "rounded-xl bg-surface-container-low p-4 flex flex-col gap-4 shadow-sm");
+    var hudTop = h("div", "flex flex-wrap items-center justify-between gap-3");
+    var idblock = h("div", "flex items-center gap-3");
+    idblock.appendChild(h("div", "w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary font-label-lg text-label-lg font-bold", String(state.index + 1)));
+    var idtxt = h("div", "");
+    var line1 = h("div", "flex items-center gap-2");
+    line1.appendChild(h("span", "font-headline-sm text-headline-sm text-text-primary",
+      "Question " + (state.index + 1) + " of " + state.questions.length));
+    line1.appendChild(h("span", "px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary",
+      state.mode === "answer" ? "Answer mode" : "Exam mode"));
+    idtxt.appendChild(line1);
+    idtxt.appendChild(h("p", "font-label-sm text-label-sm text-text-secondary",
+      (BANK.exams[item.q.exam] ? BANK.exams[item.q.exam].title : item.q.exam) + " \u00b7 pass 80%"));
+    idblock.appendChild(idtxt);
+    hudTop.appendChild(idblock);
+    var hudRight = h("div", "flex items-center gap-2");
+    hudRight.appendChild(h("span", "flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container text-primary font-label-md text-label-md", ""));
+    hudRight.lastChild.appendChild(icon("flag"));
+    hudRight.lastChild.appendChild(h("span", "", flaggedN + " flagged"));
+    var timer = h("span", "flex items-center gap-2 px-3.5 py-1.5 rounded bg-surface-interactive text-text-primary font-label-lg text-label-lg", "");
+    timer.appendChild(icon("timer"));
+    var tspan = h("span", "font-semibold tracking-wider", fmt(secs));
+    timer.appendChild(tspan);
+    hudRight.appendChild(timer);
+    hudTop.appendChild(hudRight);
+    hud.appendChild(hudTop);
+    var prog = h("div", "space-y-1.5");
+    var plabels = h("div", "flex justify-between font-label-sm text-label-sm text-text-secondary");
+    plabels.appendChild(h("span", "", "Session progress"));
+    plabels.appendChild(h("span", "text-text-primary font-medium", answeredN + " / " + state.questions.length + " answered"));
+    prog.appendChild(plabels);
+    var bar = h("div", "w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden");
+    var fill = h("div", "h-full bg-primary-container rounded-full transition-all duration-300");
+    fill.style.width = Math.round(100 * answeredN / state.questions.length) + "%";
+    bar.appendChild(fill);
+    prog.appendChild(bar);
+    hud.appendChild(prog);
+    left.appendChild(hud);
+
+    // question card
+    var card = h("div", "rounded-xl bg-surface-elevated p-6 shadow-md flex flex-col gap-6 relative overflow-hidden");
+    card.appendChild(h("div", "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-container via-tertiary to-transparent opacity-40"));
+    var tagRow = h("div", "flex items-center justify-between gap-3 flex-wrap");
+    tagRow.appendChild(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-interactive text-text-secondary tracking-wider uppercase",
+      item.q.domain));
+    tagRow.appendChild(btn("p-1.5 rounded hover:bg-surface-container flex items-center gap-1 font-label-sm text-label-sm " +
+      (state.flags[state.index] ? "text-primary" : "text-text-secondary"),
+      state.flags[state.index] ? "Flagged" : "Flag", function () {
+        if (state.flags[state.index]) delete state.flags[state.index]; else state.flags[state.index] = true;
+        render();
+      }, "flag"));
+    card.appendChild(tagRow);
+    card.appendChild(h("p", "font-headline-sm text-headline-sm text-text-primary leading-snug", item.q.question));
+
+    var opts = h("div", "space-y-3");
+    item.pairs.forEach(function (pair, i) {
+      var isGiven = item.given === i;
+      var cls = "group relative w-full text-left flex items-start gap-4 p-4 rounded-lg transition-all cursor-pointer ";
+      if (shownAnswer && item.given !== null) {
+        if (i === item.answer) cls += "bg-tertiary-container/15 ring-2 ring-tertiary";
+        else if (isGiven) cls += "bg-error/10 ring-2 ring-error";
+        else cls += "bg-surface-interactive opacity-70";
+      } else if (isGiven) cls += "bg-surface-container-high ring-2 ring-primary-container";
+      else cls += "bg-surface-interactive hover:bg-surface-bright";
+      var b = h("button", cls);
+      b.type = "button";
+      var badge = h("span", "font-label-sm text-label-sm px-1.5 py-0.5 rounded shrink-0 " +
+        (isGiven ? "bg-primary-container/20 text-primary font-semibold" : "bg-surface-container text-text-secondary"), "Choice " + L[i]);
+      var body = h("div", "flex-1 min-w-0 space-y-1");
+      var head = h("div", "flex items-center justify-between gap-2");
+      head.appendChild(badge);
+      if (shownAnswer && i === item.answer) {
+        head.appendChild(icon("check_circle", 18));
+        head.lastChild.classList.add("text-tertiary");
+      } else if (shownAnswer && isGiven) {
+        head.appendChild(icon("cancel", 18));
+        head.lastChild.classList.add("text-error");
+      } else if (isGiven) {
+        head.appendChild(h("span", "font-label-sm text-label-sm text-primary font-medium", "Selected"));
+      }
+      body.appendChild(head);
+      body.appendChild(h("p", "font-body-md text-body-md text-on-surface", pair.text));
+      b.appendChild(body);
+      b.addEventListener("click", function () {
+        if (state.mode === "answer" && item.given !== null) return;
+        if (state.review) return;
+        item.given = i;
+        render();
+      });
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+
+    var foot = h("div", "flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-border-warm");
+    var leftB = h("div", "flex items-center gap-2");
+    if (state.index > 0) leftB.appendChild(btn("px-4 py-2 rounded bg-surface-interactive hover:bg-surface-bright text-text-primary font-body-sm text-body-sm flex items-center gap-1.5", "Previous", function () { state.index--; render(); }, "arrow_back"));
+    foot.appendChild(leftB);
+    var rightB = h("div", "flex items-center gap-2");
+    if (state.mode === "exam") {
+      rightB.appendChild(btn("px-4 py-2 rounded bg-surface-container hover:bg-surface-interactive text-text-primary font-body-sm text-body-sm flex items-center gap-1.5",
+        state.review ? "Hide answer" : "Reveal answer", function () { state.review = !state.review; render(); }, "visibility"));
+    }
+    var nextLabel = isLast ? "Finish session" : "Next question";
+    rightB.appendChild(btn("px-5 py-2 rounded bg-primary-container text-on-primary-container font-semibold hover:opacity-95 flex items-center gap-1.5",
+      nextLabel, function () {
+        if (isLast) renderResults(); else { state.review = false; state.index++; render(); }
+      }, isLast ? "done_all" : "arrow_forward"));
+    foot.appendChild(rightB);
+    card.appendChild(foot);
+    left.appendChild(card);
+
+    // explanation panel
+    if (shownAnswer && (item.given !== null || state.review)) {
+      var ok = item.given === item.answer;
+      var panel = h("div", "rounded-xl bg-surface-elevated p-6 shadow-md space-y-4");
+      var pHead = h("div", "flex items-center flex-wrap gap-2");
+      var chipCls = ok ? "bg-tertiary-container/20 text-tertiary" : (item.given === null ? "bg-surface-container text-text-secondary" : "bg-error/15 text-error");
+      var chip = h("span", "px-3 py-1 rounded font-label-md text-label-md font-semibold flex items-center gap-1.5 " + chipCls, "");
+      chip.appendChild(icon(ok ? "check_circle" : item.given === null ? "help" : "cancel"));
+      chip.appendChild(h("span", "", (item.given === null ? "Correct: Option " : (ok ? "Correct \u2014 you picked " : "You picked ")) + L[item.given === null ? item.answer : item.given]));
+      pHead.appendChild(chip);
+      panel.appendChild(pHead);
+      panel.appendChild(h("p", "font-body-md text-body-md text-on-surface leading-relaxed", item.q.rationale || "No rationale in the bank for this item."));
+      left.appendChild(panel);
+    }
+    wrap.appendChild(left);
+    wrap.appendChild(matrix());
+    mount.appendChild(wrap);
+
+    if (state.tick) clearInterval(state.tick);
+    state.tick = setInterval(function () {
+      var s = Math.floor((Date.now() - state.started) / 1000);
+      tspan.textContent = fmt(s);
+    }, 1000);
+  }
+
+  Promise.all([
+    fetch("/assets/question-bank.json").then(function (r) { return r.json(); }),
+    fetch("/assets/question-bank-ccdvp.json").then(function (r) { return r.json(); }).catch(function () { return null; })
+  ]).then(function (both) {
+    var bank = both[0];
+    if (both[1]) { Object.assign(bank.exams, both[1].exams); bank.questions = bank.questions.concat(both[1].questions); }
+    BANK = bank;
+    renderStart();
+  }).catch(function () {
+    mount.appendChild(h("p", "", "The question bank could not be loaded."));
+  });
+})();

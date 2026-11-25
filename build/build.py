@@ -349,6 +349,7 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
                  % (" nav-active" if current_sec == "practice" else ""))
     items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
                  % (" nav-active" if current_sec == "certificates" else ""))
+    items.append('<a class="nav-a" href="/index.html#sources"><span>Sources &amp; references</span></a>')
     return "\n".join(items)
 
 SHELL = """<!DOCTYPE html><html lang="en"><head>

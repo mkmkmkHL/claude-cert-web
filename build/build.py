@@ -393,6 +393,8 @@ SHELL = """<!DOCTYPE html><html lang="en"><head>
      tg=document.getElementById('toggle-left'),open=window.innerWidth>=1024;
  function apply(){sb.classList.toggle('sb-hidden',!open);cw.classList.toggle('wide',open);}
  tg.onclick=function(){open=!open;apply();};apply();
+ sb.addEventListener('click',function(e){  // mobile: tapping a nav link navigates, then closes the drawer
+   if(window.innerWidth<1024&&e.target.closest('a')){open=false;apply();}});
  var dr=document.getElementById('toc-drawer'),tt=document.getElementById('toggle-toc'),
      ct=document.getElementById('close-toc');
  tt.onclick=function(){dr.classList.toggle('open');};if(ct)ct.onclick=function(){dr.classList.remove('open');};

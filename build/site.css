@@ -196,7 +196,8 @@ details.adm .adm-body { border-top: 0; }
   .content-wrapper.wide { padding-left: 0; }
   .content-wrapper.wide > .top-header { left: 0; }
   .left-sidebar { transform: translateX(-100%); box-shadow: 0 0 40px rgba(0,0,0,.15); }
+  .left-sidebar:not(.sb-hidden) { transform: translateX(0); }
   .left-sidebar.sb-hidden { transform: translateX(-100%); }
   body:has(#left-sidebar:not(.sb-hidden))::after { content: ""; position: fixed; inset: 0;
-    background: color-mix(in srgb, var(--background) 70%, transparent); z-index: 45; }
+    background: color-mix(in srgb, var(--background) 70%, transparent); z-index: 30; }
 }

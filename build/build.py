@@ -280,7 +280,7 @@ def pre_groups():
     return groups
 
 def nav_dropdown(items, url, label, pages, active):
-    items.append('<div class="nav-a nav-row%s">'
+    items.append('<div class="nav-a nav-row nav-top%s">'
                  '<a class="nav-a-lbl" href="%s"><span>%s</span></a>'
                  '<button class="nav-x" aria-expanded="%s" title="Expand or collapse">'
                  '<span class="material-symbols-outlined text-[16px]">expand_more</span></button></div>'

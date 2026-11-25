@@ -211,6 +211,49 @@
     return box;
   }
 
+  function domainCard() {
+    var box = h("div", "rounded-xl bg-surface-elevated p-4 shadow-md space-y-3");
+    var head = h("div", "flex items-center justify-between");
+    head.appendChild(h("span", "font-headline-sm text-body-md text-text-primary", "Domain Readiness"));
+    var doms = {}, rightAll = 0, answeredAll = 0;
+    state.questions.forEach(function (it) {
+      var d = doms[it.q.domain] || (doms[it.q.domain] = { total: 0, right: 0, answered: 0 });
+      d.total++;
+      if (it.given !== null) { d.answered++; answeredAll++; if (it.given === it.answer) { d.right++; rightAll++; } }
+    });
+    var est = answeredAll ? Math.round(100 * rightAll / answeredAll) : null;
+    head.appendChild(h("span", "font-label-sm text-label-sm " + (est === null ? "text-text-secondary" : "text-tertiary"),
+      state.mode === "exam" ? (answeredAll ? "answered only" : "unanswered") :
+      (est === null ? "answer to estimate" : "Session est. " + est + "%")));
+    box.appendChild(head);
+    var cur = state.questions[state.index].q.domain;
+    var list = h("div", "space-y-2.5 font-label-sm text-label-sm");
+    Object.keys(doms).forEach(function (name) {
+      var d = doms[name];
+      var isCur = name === cur;
+      var pct = d.answered ? Math.round(100 * d.right / d.answered) : null;
+      var row = h("div", "");
+      var lab = h("div", "flex justify-between text-text-secondary mb-1");
+      lab.appendChild(h("span", "", name));
+      var right = state.mode === "answer"
+        ? (d.answered ? (isCur ? "Current (" + pct + "%)" : pct + "%") : (isCur ? "Current" : "Pending"))
+        : (isCur ? "Current \u00b7 " + d.answered + "/" + d.total : d.answered + "/" + d.total);
+      lab.appendChild(h("span", (isCur ? "text-primary-container font-semibold" : "text-text-primary"), right));
+      row.appendChild(lab);
+      var track = h("div", "w-full h-1 bg-surface-container rounded-full overflow-hidden");
+      var w = state.mode === "answer" ? (pct || 0) : Math.round(100 * d.answered / d.total);
+      if (w > 0) {
+        var fill = h("div", "h-full rounded-full " + (isCur ? "bg-primary-container" : "bg-tertiary"));
+        fill.style.width = w + "%";
+        track.appendChild(fill);
+      }
+      row.appendChild(track);
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    return box;
+  }
+
   function render() {
     intro(false);
     if (state.review === undefined) state.review = false;
@@ -352,7 +395,10 @@
       left.appendChild(panel);
     }
     wrap.appendChild(left);
-    wrap.appendChild(matrix());
+    var aside = h("div", "lg:col-span-4 space-y-4");
+    aside.appendChild(matrix());
+    aside.appendChild(domainCard());
+    wrap.appendChild(aside);
     mount.appendChild(wrap);
 
     if (state.tick) clearInterval(state.tick);

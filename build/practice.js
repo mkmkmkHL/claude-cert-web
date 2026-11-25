@@ -243,6 +243,13 @@
         Object.assign(bank.exams, both[1].exams);
         bank.questions = bank.questions.concat(both[1].questions);
       }
+      var order = ["associate-foundations", "developer-foundations", "developer-professional",
+                   "architect-foundations", "architect-professional"];
+      var ordered = {};
+      order.concat(Object.keys(bank.exams)).forEach(function (k) {
+        if (bank.exams[k]) ordered[k] = bank.exams[k];
+      });
+      bank.exams = ordered;
       BANK = bank;
       renderStart();
     })

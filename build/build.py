@@ -512,7 +512,7 @@ def main():
     toc = [(2, i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in h2s]
     out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp), crumb="",
                        body=body, toc=toc_html(toc), maincls="home-wrap",
-                       prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer>')
+                       prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer><script src="/javascripts/home.js"></script>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)
 
     prac_body = ('<h1>Practice tests</h1>'

@@ -279,6 +279,15 @@ def pre_groups():
             groups.append({"label": label, "prefix": "preporato/" + d + "/", "pages": pages})
     return groups
 
+def nav_dropdown(items, url, label, pages, active):
+    items.append('<div class="nav-a nav-row%s">'
+                 '<a class="nav-a-lbl" href="%s"><span>%s</span></a>'
+                 '<button class="nav-x" aria-expanded="%s" title="Expand or collapse">'
+                 '<span class="material-symbols-outlined text-[16px]">expand_more</span></button></div>'
+                 % (" nav-active" if active else "", url, label, "true" if active else "false"))
+    items.append('<div class="nav-sub%s">' % (" open" if active else "") + "".join(
+        '<a href="%s">%s</a>' % (u, lbl) for u, lbl in pages) + "</div>")
+
 def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, guide_order=None,
              vk=None, pre=None):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
@@ -288,13 +297,10 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
         if idx == 3:
             items.append('<div class="nav-sec">Professional</div>')
         cur = current_sec == sec
-        items.append('<a class="nav-a%s" href="/%s/index.html"><span>%s</span></a>'
-                     % (" nav-active" if cur else "", sec, st))
-        if cur:
-            items.append('<div class="nav-sub open">' + "".join(
-                '<a href="/%s/%s.html">%s</a>' % (sec, "index" if f == "README" else f,
-                                                  dict(EXAM_PAGES).get(f, prettify(f)))
-                for f in (exam_pages or {}).get(sec, [])) + "</div>")
+        nav_dropdown(items, "/%s/index.html" % sec, st,
+                     [("/%s/%s.html" % (sec, "index" if f == "README" else f),
+                       dict(EXAM_PAGES).get(f, prettify(f)))
+                      for f in (exam_pages or {}).get(sec, [])], cur)
         if idx == 0 and ray:
             nav_groups_block(items, ray, current_url, "Associate course \u00b7 Ray Beecham")
         if idx == 1 and vk:
@@ -305,13 +311,10 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
             nav_groups_block(items, pre, current_url, "Exam guides \u00b7 preporato")
     items.append('<div class="nav-sec">Resources</div>')
     cur = current_sec == "guide"
-    items.append('<a class="nav-a%s" href="/guide/index.html"><span>Program guide</span></a>'
-                 % (" nav-active" if cur else ""))
-    if cur:
-        items.append('<div class="nav-sub open">' + "".join(
-            '<a href="/guide/%s.html">%s</a>' % ("index" if f == "README" else f,
-                                                 GUIDE_TITLES.get(f, f.replace("-", " ").title()))
-            for f in (guide_order or GUIDE_ORDER)) + "</div>")
+    nav_dropdown(items, "/guide/index.html", "Program guide",
+                 [("/guide/%s.html" % ("index" if f == "README" else f),
+                   GUIDE_TITLES.get(f, f.replace("-", " ").title()))
+                  for f in (guide_order or GUIDE_ORDER)], cur)
     items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
                  % (" nav-active" if current_sec == "certificates" else ""))
     return "\n".join(items)

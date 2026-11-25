@@ -1,6 +1,6 @@
 # CONTEXT — how this site is built, deployed, and maintained
 
-Audience: a human or AI agent picking this repo up cold. Read README.md first, this file second, `build/DESIGN.md` before touching any UI.
+Audience: a human or AI agent picking this repo up cold. Read README.md first, this file second, `build/DESIGN.md` before touching any UI. `CHANGELOG.md` holds the project timeline — append an entry whenever you ship a notable change.
 
 ## What this is
 

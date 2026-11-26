@@ -340,7 +340,7 @@
       var body = h("div", "flex-1 min-w-0 space-y-1");
       var head = h("div", "flex items-center justify-between gap-2");
       head.appendChild(badge);
-      if (shownAnswer && i === item.answer) {
+      if (shownAnswer && item.given !== null && i === item.answer) {
         head.appendChild(icon("check_circle", 18));
         head.lastChild.classList.add("text-tertiary");
       } else if (shownAnswer && isGiven) {

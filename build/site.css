@@ -198,6 +198,8 @@ details.adm .adm-body { border-top: 0; }
 .prac-feedback.is-right { color: var(--tertiary); }
 .prac-feedback.is-wrong { color: var(--error); }
 .quiz__option:disabled { cursor: default; opacity: .95; }
+@keyframes pefade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.pe-reveal { animation: pefade .35s ease; }
 
 /* mobile */
 @media (max-width: 1023px) {

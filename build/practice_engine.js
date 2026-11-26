@@ -380,23 +380,21 @@
     card.appendChild(foot);
     left.appendChild(card);
 
-    // explanation panel
-    if (shownAnswer && (item.given !== null || state.review)) {
-      var ok = item.given === item.answer;
-      var panel = h("div", "rounded-xl bg-surface-elevated p-6 shadow-md space-y-4");
-      var pHead = h("div", "flex items-center flex-wrap gap-2");
-      var chipCls = ok ? "bg-tertiary-container/20 text-tertiary" : (item.given === null ? "bg-surface-container text-text-secondary" : "bg-error/15 text-error");
-      var chip = h("span", "px-3 py-1 rounded font-label-md text-label-md font-semibold flex items-center gap-1.5 " + chipCls, "");
-      chip.appendChild(icon(ok ? "check_circle" : item.given === null ? "help" : "cancel"));
-      chip.appendChild(h("span", "", (item.given === null ? "Correct: Option " : (ok ? "Correct \u2014 you picked " : "You picked ")) + L[item.given === null ? item.answer : item.given]));
-      pHead.appendChild(chip);
-      panel.appendChild(pHead);
-      panel.appendChild(h("p", "font-body-md text-body-md text-on-surface leading-relaxed", item.q.rationale || "No rationale in the bank for this item."));
-      left.appendChild(panel);
-    }
+    // explanation: fades into the right rail (same footprint as Domain Readiness)
     wrap.appendChild(left);
     var aside = h("div", "lg:col-span-4 space-y-4");
     aside.appendChild(matrix());
+    if (shownAnswer && (item.given !== null || state.review)) {
+      var ok = item.given === item.answer;
+      var panel = h("div", "rounded-xl bg-surface-elevated p-4 shadow-md space-y-3 pe-reveal");
+      var chipCls = ok ? "bg-tertiary-container/20 text-tertiary" : (item.given === null ? "bg-surface-container text-text-secondary" : "bg-error/15 text-error");
+      var chip = h("span", "px-3 py-1 rounded font-label-md text-label-md font-semibold inline-flex items-center gap-1.5 " + chipCls, "");
+      chip.appendChild(icon(ok ? "check_circle" : item.given === null ? "help" : "cancel"));
+      chip.appendChild(h("span", "", (item.given === null ? "Correct: Option " : (ok ? "Correct \u2014 you picked " : "You picked ")) + L[item.given === null ? item.answer : item.given]));
+      panel.appendChild(chip);
+      panel.appendChild(h("p", "font-body-sm text-body-sm text-on-surface leading-relaxed", item.q.rationale || "No rationale in the bank for this item."));
+      aside.appendChild(panel);
+    }
     aside.appendChild(domainCard());
     wrap.appendChild(aside);
     mount.appendChild(wrap);

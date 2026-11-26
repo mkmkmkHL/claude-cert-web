@@ -174,26 +174,26 @@
   }
 
   function matrix() {
-    var box = h("div", "lg:col-span-4 space-y-4 rounded-xl bg-surface-elevated p-4 shadow-md");
-    var headRow = h("div", "flex items-center justify-between pb-2 border-b border-border-warm");
+    var box = h("div", "lg:col-span-4 space-y-3 rounded-xl bg-surface-elevated p-3 shadow-md");
+    var headRow = h("div", "flex items-center justify-between pb-1.5 border-b border-border-warm");
     var t = h("div", "");
-    t.appendChild(h("h2", "font-headline-sm text-headline-sm text-text-primary", "Question Matrix"));
+    t.appendChild(h("h2", "font-label-lg text-label-lg text-text-primary font-semibold", "Question Matrix"));
     t.appendChild(h("p", "font-label-sm text-label-sm text-text-secondary", state.questions.length + " items"));
     headRow.appendChild(t);
     box.appendChild(headRow);
-    var legend = h("div", "flex items-center gap-3 text-text-secondary font-label-sm text-label-sm");
+    var legend = h("div", "flex items-center gap-3 text-text-secondary text-[10px] font-label-sm");
     [["bg-tertiary", "Answered"], ["bg-primary-container", "Flagged"], ["bg-surface-container-high", "Pending"]].forEach(function (e) {
-      var k = h("span", "flex items-center gap-1.5");
-      k.appendChild(h("span", "w-2.5 h-2.5 rounded " + e[0]));
+      var k = h("span", "flex items-center gap-1");
+      k.appendChild(h("span", "w-2 h-2 rounded " + e[0]));
       k.appendChild(h("span", "", e[1]));
       legend.appendChild(k);
     });
     box.appendChild(legend);
-    var grid = h("div", "grid grid-cols-7 gap-1.5 pt-1");
+    var grid = h("div", "grid grid-cols-10 gap-1 pt-0.5");
     state.questions.forEach(function (it, i) {
       var answered = it.given !== null;
       var correct = answered && it.given === it.answer;
-      var cls = "h-8 rounded font-label-sm text-label-sm font-semibold transition-colors relative";
+      var cls = "h-7 rounded text-[10px] leading-none font-semibold transition-colors relative";
       if (i === state.index) cls += " bg-primary-container text-on-primary-container ring-2 ring-primary";
       else if (state.mode === "answer" && answered) cls += correct ? " bg-tertiary-container/30 text-tertiary hover:bg-tertiary-container/50"
                                                                    : " bg-error/30 text-[#FFB4AB] hover:bg-error/50";

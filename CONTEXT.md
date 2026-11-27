@@ -16,7 +16,7 @@ Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATI
 | Vercel project | `claude-cert-mk` (team `mkmkmk3`, user `mkwork1994-8428`, id `prj_vvbqTix9TtvBdO8TRsBf47i04Urb`) | Auto-builds on every push to `main`. |
 | Production URLs | `claude-cert-mk-mkmkmk3.vercel.app`, `claude-cert-theta.vercel.app` | Same deployment. |
 | Content sources (public, cloned at build time) | see table below | Input content. |
-| Private mirrors (GitHub `mkmkmkHL/claude-cert-*`) | each has `sync-upstream.yml` (daily merge from upstream) | Backups/notes workspace (ameythakur, raybeecham, vkorost, paullarionov, preporato, pjsofts-developer-professional, jakekelley, mrkindly). The site does NOT read them — it clones the public upstreams (Vercel cannot clone private repos anonymously). |
+| Private mirrors (GitHub `mkmkmkHL/claude-cert-*`) | each has `sync-upstream.yml` (daily merge from upstream) | Backups/notes workspace (ameythakur, raybeecham, vkorost, paullarionov, preporato, pjsofts-developer-professional, jakekelley, mrkindly, + review-holdings olivieralter-architect-foundations, utkarsh-architect-guide). The site does NOT read them — it clones the public upstreams (Vercel cannot clone private repos anonymously). |
 | Superseded repo | `mkmkmkHL/claude-cert-website` | Older copy of this pipeline. Delete when no longer needed. |
 
 ## Content sources (fetched fresh on every build)

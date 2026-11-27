@@ -49,6 +49,6 @@ Vercel project `claude-cert-mk` ← git integration, production = `main`. Push t
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)
 
-`claude-cert-ameythakur-certifications`, `claude-cert-raybeecham-associate-foundations`, `claude-cert-vkorost-developer-guide`, `claude-cert-paullarionov-architect-foundations`, `claude-cert-preporato-certification-guide`, `claude-cert-pjsofts-developer-professional`, `claude-cert-jakekelley-developer-materials`, `claude-cert-mrkindly-developer`. Backups/notes workspace only — the site build clones the PUBLIC upstreams.
+`claude-cert-ameythakur-certifications`, `claude-cert-raybeecham-associate-foundations`, `claude-cert-vkorost-developer-guide`, `claude-cert-paullarionov-architect-foundations`, `claude-cert-preporato-certification-guide`, `claude-cert-pjsofts-developer-professional`, `claude-cert-jakekelley-developer-materials`, `claude-cert-mrkindly-developer`, plus review-holdings for bank candidates under evaluation: `claude-cert-olivieralter-architect-foundations` (77 CCAR-F Qs), `claude-cert-utkarsh-architect-guide` (570 CCAR-F/P Qs). Backups/notes workspace only — the site build clones the PUBLIC upstreams.
 
 **Agents: read `CONTEXT.md` first — full workflow, gotchas, recipes and the bank-governance rule. Log notable changes in `CHANGELOG.md`.**

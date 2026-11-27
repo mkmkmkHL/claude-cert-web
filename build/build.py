@@ -586,7 +586,7 @@ def main():
                        crumb=crumb("Resources", "/guide/index.html", "Practice tests"),
                        body=prac_body, toc="", maincls="page-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'
-                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur (MIT)</div><span></span></footer>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham &amp; preporato (MIT)</div><span></span></footer>'
                                 '<script src="/site-assets/practice.js"></script>')
     open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(out)
 
@@ -604,7 +604,7 @@ def main():
                        crumb=crumb("Resources", "/guide/index.html", "Practice Engine"),
                        body=eng_body, toc="", maincls="home-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/practice.html">\u2190 Practice tests</a>'
-                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur &amp; pjsofts (MIT)</div><span></span></footer>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham &amp; preporato (MIT)</div><span></span></footer>'
                                 '<script src="/site-assets/practice_engine.js"></script>')
     open(os.path.join(OUT, "practice-engine.html"), "w", encoding="utf-8").write(out)
 

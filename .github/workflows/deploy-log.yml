@@ -23,15 +23,17 @@ jobs:
         run: |
           sleep 60
           curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v6/deployments?teamId=mkmkmk3&projectId=prj_vvbqTix9TtvBdO8TRsBf47i04Urb&limit=25" \
+            "https://api.vercel.com/v13/deployments?teamId=mkmkmk3&projectId=prj_vvbqTix9TtvBdO8TRsBf47i04Urb&limit=25" \
             > deploys.json
           python3 - <<'EOF'
-          import json, subprocess, datetime
+          import json, re, subprocess, datetime
           deps = json.load(open("deploys.json"))["deployments"]
           rows = []
           for d in deps:
               when = datetime.datetime.fromtimestamp(d.get("createdAt", d.get("createdat", 0)) / 1000, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
               sha = (d.get("meta") or {}).get("githubCommitRef", "")
+              if not re.fullmatch("[0-9a-f]{40}", sha or ""):
+                  sha = ""
               if sha:
                   out = subprocess.run(["gh", "api", "repos/mkmkmkHL/claude-cert-web/commits/" + sha, "--jq", ".commit.message"], capture_output=True, text=True).stdout.splitlines()
                   cell = "[%s](https://github.com/mkmkmkHL/claude-cert-web/commit/%s) \u2014 %s" % (sha[:7], sha, out[0] if out else "")
@@ -48,5 +50,6 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add DEPLOYS.md
             git commit -m "deploy log update [skip ci]"
+            git -c pull.rebase=true pull --quiet || true
             git push
           fi

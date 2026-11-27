@@ -189,7 +189,7 @@
       legend.appendChild(k);
     });
     box.appendChild(legend);
-    var grid = h("div", "grid grid-cols-10 gap-1 pt-0.5");
+    var grid = h("div", "grid grid-cols-12 gap-1 pt-0.5 max-h-56 overflow-y-auto");
     state.questions.forEach(function (it, i) {
       var answered = it.given !== null;
       var correct = answered && it.given === it.answer;
@@ -266,24 +266,28 @@
 
     mount.innerHTML = "";
     var wrap = h("div", "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start");
-    var left = h("div", "lg:col-span-8 space-y-6");
+    var left = h("div", "lg:col-span-8 space-y-4");
 
     // HUD
-    var hud = h("div", "rounded-xl bg-surface-container-low p-4 flex flex-col gap-4 shadow-sm");
-    var hudTop = h("div", "flex flex-wrap items-center justify-between gap-3");
-    var idblock = h("div", "flex items-center gap-3");
-    idblock.appendChild(h("div", "w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary font-label-lg text-label-lg font-bold", String(state.index + 1)));
-    var idtxt = h("div", "");
+    // one-line HUD: keeps question + options + buttons in view without scrolling
+    var hud = h("div", "rounded-xl bg-surface-container-low px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm");
+    var idblock = h("div", "flex items-center gap-2.5");
+    idblock.appendChild(h("div", "w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary font-label-md text-label-md font-bold", String(state.index + 1)));
     var line1 = h("div", "flex items-center gap-2");
     line1.appendChild(h("span", "font-headline-sm text-headline-sm text-text-primary",
-      "Question " + (state.index + 1) + " of " + state.questions.length));
+      "Question " + (state.index + 1) + " / " + state.questions.length));
     line1.appendChild(h("span", "px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary",
       state.mode === "answer" ? "Answer mode" : "Exam mode"));
-    idtxt.appendChild(line1);
-    idtxt.appendChild(h("p", "font-label-sm text-label-sm text-text-secondary",
-      (BANK.exams[item.q.exam] ? BANK.exams[item.q.exam].title : item.q.exam) + " \u00b7 pass 80%"));
-    idblock.appendChild(idtxt);
-    hudTop.appendChild(idblock);
+    var pbar = h("div", "hidden md:flex items-center gap-2 w-44");
+    var bar = h("div", "flex-1 h-1 rounded-full bg-surface-container-high overflow-hidden");
+    var fill = h("div", "h-full bg-primary-container rounded-full transition-all duration-300");
+    fill.style.width = Math.round(100 * answeredN / state.questions.length) + "%";
+    bar.appendChild(fill);
+    pbar.appendChild(bar);
+    pbar.appendChild(h("span", "font-label-sm text-label-sm text-text-secondary", answeredN + "/" + state.questions.length));
+    line1.appendChild(pbar);
+    idblock.appendChild(line1);
+    hud.appendChild(idblock);
     var hudRight = h("div", "flex items-center gap-2");
     hudRight.appendChild(h("span", "flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container text-primary font-label-md text-label-md", ""));
     hudRight.lastChild.appendChild(icon("flag"));
@@ -293,23 +297,11 @@
     var tspan = h("span", "font-semibold tracking-wider", fmt(secs));
     timer.appendChild(tspan);
     hudRight.appendChild(timer);
-    hudTop.appendChild(hudRight);
-    hud.appendChild(hudTop);
-    var prog = h("div", "space-y-1.5");
-    var plabels = h("div", "flex justify-between font-label-sm text-label-sm text-text-secondary");
-    plabels.appendChild(h("span", "", "Session progress"));
-    plabels.appendChild(h("span", "text-text-primary font-medium", answeredN + " / " + state.questions.length + " answered"));
-    prog.appendChild(plabels);
-    var bar = h("div", "w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden");
-    var fill = h("div", "h-full bg-primary-container rounded-full transition-all duration-300");
-    fill.style.width = Math.round(100 * answeredN / state.questions.length) + "%";
-    bar.appendChild(fill);
-    prog.appendChild(bar);
-    hud.appendChild(prog);
+    hud.appendChild(hudRight);
     left.appendChild(hud);
 
     // question card
-    var card = h("div", "rounded-xl bg-surface-elevated p-6 shadow-md flex flex-col gap-6 relative overflow-hidden");
+    var card = h("div", "rounded-xl bg-surface-elevated p-5 shadow-md flex flex-col gap-4 relative overflow-hidden");
     card.appendChild(h("div", "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-container via-tertiary to-transparent opacity-40"));
     var tagRow = h("div", "flex items-center justify-between gap-3 flex-wrap");
     tagRow.appendChild(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-interactive text-text-secondary tracking-wider uppercase",
@@ -323,10 +315,10 @@
     card.appendChild(tagRow);
     card.appendChild(h("p", "font-headline-sm text-headline-sm text-text-primary leading-snug", item.q.question));
 
-    var opts = h("div", "space-y-3");
+    var opts = h("div", "space-y-2.5");
     item.pairs.forEach(function (pair, i) {
       var isGiven = item.given === i;
-      var cls = "group relative w-full text-left flex items-start gap-4 p-4 rounded-lg transition-all cursor-pointer ";
+      var cls = "group relative w-full text-left flex items-start gap-4 p-3.5 rounded-lg transition-all cursor-pointer ";
       if (shownAnswer && item.given !== null) {
         if (i === item.answer) cls += "bg-tertiary-container/15 ring-2 ring-tertiary";
         else if (isGiven) cls += "bg-error/10 ring-2 ring-error";

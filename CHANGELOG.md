@@ -2,6 +2,11 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-11-27 — Practice Engine beta polish + multi-select
+
+- Practice Engine (`/practice-engine.html`): one-line HUD + tighter question card so question, options and buttons fit without scrolling; question matrix compacted (12-col cells, capped height with inner scroll for big sessions).
+- **Multi-select support**: pjsofts' 8 multi-answer CCDV-P items now ship — bank has all 41 CCDV-P questions (was 33). Engine: multi questions get a "Multi-select · all that apply" tag, tap-to-toggle choices + **Check answer** button (exam mode keeps end-scoring); correct set must match exactly. Legacy `/practice.html` stays single-answer and filters multi items out.
+
 ## 2026-11-25 — Developer – Professional (CCDV-P) + polish
 
 - **CCDV-P track added** (new Anthropic cert, effective Nov 2026): `pjsofts/claude-certified-developer-guide` wired in as `/ccdvp/` (overview, study plan, cheat sheet, 8 domain notes). Tab appears under **Developer** in the sidebar; will fold in Amey's own pages automatically if/when he adds the track.

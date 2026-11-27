@@ -36,6 +36,8 @@
     }
     return a;
   }
+  function key(a) { return a ? a.slice().sort().join(",") : ""; }
+  function isRight(it) { return it.given !== null && key(it.given) === key(it.answer); }
   function fmt(s) {
     var m = Math.floor(s / 60), ss = s % 60;
     return (m < 10 ? "0" : "") + m + ":" + (ss < 10 ? "0" : "") + ss;
@@ -52,10 +54,13 @@
     state = { slug: slug, mode: mode, started: Date.now(), index: 0,
               flags: {}, done: {},
               questions: picked.map(function (q) {
+                var ans = q.answers || [q.answer];
                 var pairs = shuffle(Object.keys(q.options).sort().map(function (k) {
-                  return { text: q.options[k], correct: k === q.answer };
+                  return { text: q.options[k], correct: ans.indexOf(k) >= 0 };
                 }));
-                return { q: q, pairs: pairs, answer: pairs.findIndex(function (p) { return p.correct; }), given: null };
+                var correct = [];
+                pairs.forEach(function (p, i) { if (p.correct) correct.push(i); });
+                return { q: q, pairs: pairs, answer: correct, multi: correct.length > 1, given: null, sel: [] };
               }) };
     render();
   }
@@ -124,7 +129,7 @@
     if (state.tick) clearInterval(state.tick);
     var right = 0, byD = {};
     state.questions.forEach(function (it) {
-      var ok = it.given === it.answer;
+      var ok = isRight(it);
       if (ok) right++;
       var key = (CODE[it.q.exam] || "") + " \u00b7 " + it.q.domain;
       var d = byD[key] || (byD[key] = { got: 0, asked: 0 });
@@ -164,7 +169,7 @@
       "New session", function () { state = null; renderStart(); }, "restart_alt"));
     controls.appendChild(btn("px-4 py-2 rounded bg-surface-interactive hover:bg-surface-bright text-text-primary flex items-center gap-1.5",
       "Jump to first wrong", function () {
-        var i = state.questions.findIndex(function (it) { return it.given !== it.answer; });
+        var i = state.questions.findIndex(function (it) { return !isRight(it); });
         if (i >= 0) { state.index = i; state.review = true; render(); }
       }, "arrow_forward"));
     left.appendChild(controls);
@@ -192,7 +197,7 @@
     var grid = h("div", "grid grid-cols-12 gap-1 pt-0.5 max-h-56 overflow-y-auto");
     state.questions.forEach(function (it, i) {
       var answered = it.given !== null;
-      var correct = answered && it.given === it.answer;
+      var correct = answered && isRight(it);
       var cls = "h-7 rounded text-[10px] leading-none font-semibold transition-colors relative";
       if (i === state.index) cls += " bg-primary-container text-on-primary-container ring-2 ring-primary";
       else if (state.mode === "answer" && answered) cls += correct ? " bg-tertiary-container/30 text-tertiary hover:bg-tertiary-container/50"
@@ -219,7 +224,7 @@
     state.questions.forEach(function (it) {
       var d = doms[it.q.domain] || (doms[it.q.domain] = { total: 0, right: 0, answered: 0 });
       d.total++;
-      if (it.given !== null) { d.answered++; answeredAll++; if (it.given === it.answer) { d.right++; rightAll++; } }
+      if (it.given !== null) { d.answered++; answeredAll++; if (isRight(it)) { d.right++; rightAll++; } }
     });
     var est = answeredAll ? Math.round(100 * rightAll / answeredAll) : null;
     head.appendChild(h("span", "font-label-sm text-label-sm " + (est === null ? "text-text-secondary" : "text-tertiary"),
@@ -306,6 +311,8 @@
     var tagRow = h("div", "flex items-center justify-between gap-3 flex-wrap");
     tagRow.appendChild(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-interactive text-text-secondary tracking-wider uppercase",
       item.q.domain));
+    if (item.multi) tagRow.insertBefore(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-primary-container/15 text-primary tracking-wider uppercase",
+      "Multi-select \u00b7 all that apply"), tagRow.lastChild);
     tagRow.appendChild(btn("p-1.5 rounded hover:bg-surface-container flex items-center gap-1 font-label-sm text-label-sm " +
       (state.flags[state.index] ? "text-primary" : "text-text-secondary"),
       state.flags[state.index] ? "Flagged" : "Flag", function () {
@@ -317,37 +324,45 @@
 
     var opts = h("div", "space-y-2.5");
     item.pairs.forEach(function (pair, i) {
-      var isGiven = item.given === i;
+      var isAns = item.answer.indexOf(i) >= 0;
+      var isPicked = item.given ? item.given.indexOf(i) >= 0 : item.sel.indexOf(i) >= 0;
       var cls = "group relative w-full text-left flex items-start gap-4 p-3.5 rounded-lg transition-all cursor-pointer ";
       if (shownAnswer && item.given !== null) {
-        if (i === item.answer) cls += "bg-tertiary-container/15 ring-2 ring-tertiary";
-        else if (isGiven) cls += "bg-error/10 ring-2 ring-error";
+        if (isAns) cls += "bg-tertiary-container/15 ring-2 ring-tertiary";
+        else if (isPicked) cls += "bg-error/10 ring-2 ring-error";
         else cls += "bg-surface-interactive opacity-70";
-      } else if (isGiven) cls += "bg-surface-container-high ring-2 ring-primary-container";
+      } else if (isPicked) cls += "bg-surface-container-high ring-2 ring-primary-container";
       else cls += "bg-surface-interactive hover:bg-surface-bright";
       var b = h("button", cls);
       b.type = "button";
       var badge = h("span", "font-label-sm text-label-sm px-1.5 py-0.5 rounded shrink-0 " +
-        (isGiven ? "bg-primary-container/20 text-primary font-semibold" : "bg-surface-container text-text-secondary"), "Choice " + L[i]);
+        (isPicked ? "bg-primary-container/20 text-primary font-semibold" : "bg-surface-container text-text-secondary"), "Choice " + L[i]);
       var body = h("div", "flex-1 min-w-0 space-y-1");
       var head = h("div", "flex items-center justify-between gap-2");
       head.appendChild(badge);
-      if (shownAnswer && item.given !== null && i === item.answer) {
+      if (shownAnswer && item.given !== null && isAns) {
         head.appendChild(icon("check_circle", 18));
         head.lastChild.classList.add("text-tertiary");
-      } else if (shownAnswer && isGiven) {
+      } else if (shownAnswer && item.given !== null && isPicked) {
         head.appendChild(icon("cancel", 18));
         head.lastChild.classList.add("text-error");
-      } else if (isGiven) {
-        head.appendChild(h("span", "font-label-sm text-label-sm text-primary font-medium", "Selected"));
+      } else if (isPicked) {
+        head.appendChild(h("span", "font-label-sm text-label-sm text-primary font-medium", item.multi ? "Selected " + item.sel.length : "Selected"));
       }
       body.appendChild(head);
       body.appendChild(h("p", "font-body-md text-body-md text-on-surface", pair.text));
       b.appendChild(body);
       b.addEventListener("click", function () {
-        if (state.mode === "answer" && item.given !== null) return;
         if (state.review) return;
-        item.given = i;
+        if (item.multi) {
+          if (state.mode === "answer" && item.given !== null) return;
+          var k = item.sel.indexOf(i);
+          if (k >= 0) item.sel.splice(k, 1); else item.sel.push(i);
+          if (state.mode === "exam") item.given = item.sel.slice();
+        } else {
+          if (state.mode === "answer" && item.given !== null) return;
+          item.given = [i];
+        }
         render();
       });
       opts.appendChild(b);
@@ -363,6 +378,12 @@
       rightB.appendChild(btn("px-4 py-2 rounded bg-surface-container hover:bg-surface-interactive text-text-primary font-body-sm text-body-sm flex items-center gap-1.5",
         state.review ? "Hide answer" : "Reveal answer", function () { state.review = !state.review; render(); }, "visibility"));
     }
+    if (item.multi && state.mode === "answer" && item.given === null) {
+      rightB.appendChild(btn("px-4 py-2 rounded bg-surface-container hover:bg-surface-interactive text-text-primary font-body-sm text-body-sm flex items-center gap-1.5",
+        "Check answer" + (item.sel.length ? " (" + item.sel.length + ")" : ""), function () {
+          if (item.sel.length) { item.given = item.sel.slice(); render(); }
+        }, "done"));
+    }
     var nextLabel = isLast ? "Finish session" : "Next question";
     rightB.appendChild(btn("px-5 py-2 rounded bg-primary-container text-on-primary-container font-semibold hover:opacity-95 flex items-center gap-1.5",
       nextLabel, function () {
@@ -377,12 +398,14 @@
     var aside = h("div", "lg:col-span-4 space-y-4");
     aside.appendChild(matrix());
     if (shownAnswer && (item.given !== null || state.review)) {
-      var ok = item.given === item.answer;
+      var ok = isRight(item);
+      var letters = function (a) { return a.map(function (i2) { return L[i2]; }).join(" + "); };
       var panel = h("div", "rounded-xl bg-surface-elevated p-4 shadow-md space-y-3 pe-reveal");
       var chipCls = ok ? "bg-tertiary-container/20 text-tertiary" : (item.given === null ? "bg-surface-container text-text-secondary" : "bg-error/15 text-error");
       var chip = h("span", "px-3 py-1 rounded font-label-md text-label-md font-semibold inline-flex items-center gap-1.5 " + chipCls, "");
       chip.appendChild(icon(ok ? "check_circle" : item.given === null ? "help" : "cancel"));
-      chip.appendChild(h("span", "", (item.given === null ? "Correct: Option " : (ok ? "Correct \u2014 you picked " : "You picked ")) + L[item.given === null ? item.answer : item.given]));
+      chip.appendChild(h("span", "", (item.given === null ? "Correct: " + letters(item.answer)
+        : (ok ? "Correct \u2014 you picked " : "You picked ") + letters(item.given))));
       panel.appendChild(chip);
       panel.appendChild(h("p", "font-body-sm text-body-sm text-on-surface leading-relaxed", item.q.rationale || "No rationale in the bank for this item."));
       aside.appendChild(panel);

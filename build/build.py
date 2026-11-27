@@ -559,10 +559,11 @@ def main():
         import json
         qs = json.load(open(qjp, encoding="utf-8"))
         conv = [{"exam": "developer-professional", "question": q["stem"], "options": q["options"],
-                 "answer": q["answer"][0], "rationale": q.get("explanation", ""),
+                 "answer": q["answer"][0], "answers": q["answer"], "multi": len(q["answer"]) > 1,
+                 "rationale": q.get("explanation", ""),
                  "domain": "Domain %s" % q["domain"]}
-                for q in qs if len(q.get("answer", [])) == 1]
-        # shortcut: pjsofts multi-select items (8) skipped - practice engine is single-answer; add multi support if wanted
+                for q in qs if q.get("answer")]
+        # multi items also carry single "answer" (first letter) - practice.js filters them out, engine uses "answers"
         bank = {"exams": {"developer-professional": {"title": "Claude Certified Developer \u2013 Professional",
                                                      "count": len(conv)}},
                 "questions": conv}

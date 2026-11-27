@@ -28,7 +28,7 @@ Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATI
 | `/vkorost/…` (26 pages) | `vkorost/claude-certified-developer-guide` | CCDV-F book: `book/chapters/*.md`, sorted by filename. |
 | `/paullarionov/…` (single long guide + TOC) | `paullarionov/claude-certified-architect` | Only `guide_en.md` + `README.md`; translations skipped. |
 | `/preporato/…` (12 pages) | `preporato/claude-certification-guide` | Per-exam dirs `ccao-f, ccdv-f, cca-f (=Architect-F), ccar-p`: guide + practice questions. |
-| `/ccdvp/…` (11 pages) | `pjsofts/claude-certified-developer-guide` | CCDV-P (new track, effective Nov 2026): overview/study-plan/cheatsheet + 8 domain notes. Its `exam/questions.json` (single-answer items only) is converted at build into `/assets/question-bank-ccdvp.json` and merged into the Practice tests page. |
+| `/ccdvp/…` (11 pages) | `pjsofts/claude-certified-developer-guide` | CCDV-P (new track, effective Nov 2026): overview/study-plan/cheatsheet + 8 domain notes. Its `exam/questions.json` (all 41 items, incl. 8 multi-select flagged `multi` + `answers`) is converted at build into `/assets/question-bank-ccdvp.json`; Practice Engine handles multi-select, legacy Practice tests page filters multi items out. |
 
 Total ~291 pages. Five certifications now: Associate–F, Developer–F, Developer–P (CCDV-P), Architect–F, Architect–P. `build/build.py` rewrites all internal links; links to files we don't ship are externalized to GitHub.
 

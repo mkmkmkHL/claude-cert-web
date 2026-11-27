@@ -241,7 +241,7 @@
       var bank = both[0];
       if (both[1]) {
         Object.assign(bank.exams, both[1].exams);
-        bank.questions = bank.questions.concat(both[1].questions);
+        bank.questions = bank.questions.concat(both[1].questions.filter(function (q) { return !q.multi; }));
       }
       var order = ["associate-foundations", "developer-foundations", "developer-professional",
                    "architect-foundations", "architect-professional"];

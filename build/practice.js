@@ -5,7 +5,7 @@
   var mount = document.getElementById("practice-app");
   if (!mount) return;
   var BANK = null, state = null;
-  var LETTERS = ["A", "B", "C", "D"];
+  var LETTERS = ["A", "B", "C", "D", "E", "F"];
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -235,14 +235,17 @@
 
   Promise.all([
     fetch("/assets/question-bank.json").then(function (r) { return r.json(); }),
-    fetch("/assets/question-bank-ccdvp.json").then(function (r) { return r.json(); }).catch(function () { return null; })
+    fetch("/assets/question-bank-ccdvp.json").then(function (r) { return r.json(); }).catch(function () { return null; }),
+    fetch("/assets/question-bank-extra.json").then(function (r) { return r.json(); }).catch(function () { return null; })
   ])
     .then(function (both) {
       var bank = both[0];
-      if (both[1]) {
-        Object.assign(bank.exams, both[1].exams);
-        bank.questions = bank.questions.concat(both[1].questions.filter(function (q) { return !q.multi; }));
-      }
+      [both[1], both[2]].forEach(function (x) {
+        if (x) {
+          Object.assign(bank.exams, x.exams);
+          bank.questions = bank.questions.concat(x.questions.filter(function (q) { return !q.multi; }));
+        }
+      });
       var order = ["associate-foundations", "developer-foundations", "developer-professional",
                    "architect-foundations", "architect-professional"];
       var ordered = {};

@@ -292,6 +292,62 @@ def nav_dropdown(items, url, label, pages, active):
     items.append('<div class="nav-sub%s">' % (" open" if active else "") + "".join(
         '<a href="%s">%s</a>' % (u, lbl) for u, lbl in pages) + "</div>")
 
+def _normq(s):
+    return re.sub(r"[^a-z0-9]+", "", s.lower())
+
+def dedup_list(items, seen):
+    keep = []
+    for q in items:
+        k = _normq(q["question"])
+        if k in seen:
+            continue
+        seen.add(k)
+        keep.append(q)
+    return keep
+
+def bank_extra():
+    """Extra practice-bank questions: raybeecham module bank (JSON) + preporato practice questions (md)."""
+    import json as _json, re as _re
+    out = []
+    rayjp = os.path.join(RAY, "data", "questions.json")
+    if os.path.exists(rayjp):
+        mods = {}
+        for mname in sorted(os.listdir(os.path.join(RAY, "modules"))):
+            mm = _re.match(r"(\d+)-(.+)", mname)
+            if mm:
+                mods[int(mm.group(1))] = "M%s \u00b7 %s" % (mm.group(1), prettify(mm.group(2)))
+        for q in _json.load(open(rayjp, encoding="utf-8")):
+            out.append({"exam": "associate-foundations", "question": q["scenario"],
+                        "options": q["options"], "answer": q["answer"],
+                        "rationale": q.get("rationale", ""),
+                        "domain": mods.get(q.get("domain"), "General")})
+    prem = {"ccao-f": "associate-foundations", "ccdv-f": "developer-foundations",
+            "ccdv-p": "developer-professional", "cca-f": "architect-foundations",
+            "ccar-p": "architect-professional"}
+    for d, exam in prem.items():
+        fp = os.path.join(PRE, d, "practice-questions.md")
+        if not os.path.exists(fp):
+            continue
+        txt = open(fp, encoding="utf-8").read().replace("\r\n", "\n")
+        for bq in _re.finditer(r"### Question \d+\s*\n(.*?)(?=\n### |\n## |\Z)", txt, _re.S):
+            blk = bq.group(1)
+            opts = dict(_re.findall(r"^- \*\*([A-E])\.\*\*\s*(.*)$", blk, _re.M))
+            ans = _re.search(r"<summary>Answer</summary>\s*\n\n?(.*)", blk, _re.S)
+            if not opts or not ans:
+                continue
+            body = ans.group(1).split("</details>")[0].strip()
+            mb = _re.match(r"\*\*([^*]+?)\.?\*\*", body)
+            letters = _re.findall(r"\b[A-E]\b", mb.group(1)) if mb else []
+            if not letters or not set(letters) <= set(opts):
+                continue
+            dm = _re.search(r"\n?\*([^*\n]+)\*\n", blk)
+            qtext = _re.sub(r"^\*[^*\n]+\*\s*\n+", "", blk.split("\n- **A.**")[0]).strip()
+            out.append({"exam": exam, "question": qtext, "options": opts,
+                        "answer": letters[0], "answers": letters, "multi": len(letters) > 1,
+                        "rationale": _re.sub(r"^\*\*[^*]+\.\*\*\s*", "", body).replace("\n", " ").strip(),
+                        "domain": dm.group(1) if dm else "General"})
+    return out
+
 def ccdvp_groups():
     if not os.path.isdir(CCDVP):
         return []
@@ -554,21 +610,36 @@ def main():
 
     for d in ("assets", "javascripts"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
+    import json as _json
+    seenq = set()
+    abjp = os.path.join(SRC, "assets", "question-bank.json")
+    if os.path.exists(abjp):
+        seenq = {_normq(q["question"]) for q in _json.load(open(abjp, encoding="utf-8"))["questions"]}
+    n_amey = len(seenq)
+    conv0, ccdvp = 0, []
     qjp = os.path.join(CCDVP, "exam", "questions.json")
     if os.path.exists(qjp):
-        import json
-        qs = json.load(open(qjp, encoding="utf-8"))
-        conv = [{"exam": "developer-professional", "question": q["stem"], "options": q["options"],
-                 "answer": q["answer"][0], "answers": q["answer"], "multi": len(q["answer"]) > 1,
-                 "rationale": q.get("explanation", ""),
-                 "domain": "Domain %s" % q["domain"]}
-                for q in qs if q.get("answer")]
+        qs = _json.load(open(qjp, encoding="utf-8"))
+        conv0 = [{"exam": "developer-professional", "question": q["stem"], "options": q["options"],
+                  "answer": q["answer"][0], "answers": q["answer"], "multi": len(q["answer"]) > 1,
+                  "rationale": q.get("explanation", ""),
+                  "domain": "Domain %s" % q["domain"]}
+                 for q in qs if q.get("answer")]
         # multi items also carry single "answer" (first letter) - practice.js filters them out, engine uses "answers"
+    ccdvp = dedup_list(conv0, seenq)
+    extra0 = bank_extra()
+    extra = dedup_list(extra0, seenq)
+    print("question bank: %d unique (amey %d + ccdvp %d/%d + extra %d/%d; %d duplicate(s) dropped)"
+          % (n_amey + len(ccdvp) + len(extra), n_amey, len(ccdvp), len(conv0), len(extra), len(extra0),
+             len(conv0) + len(extra0) - len(ccdvp) - len(extra)))
+    if ccdvp:
         bank = {"exams": {"developer-professional": {"title": "Claude Certified Developer \u2013 Professional",
-                                                     "count": len(conv)}},
-                "questions": conv}
+                                                     "count": len(ccdvp)}},
+                "questions": ccdvp}
         with open(os.path.join(OUT, "assets", "question-bank-ccdvp.json"), "w", encoding="utf-8") as f:
-            json.dump(bank, f, ensure_ascii=False)
+            _json.dump(bank, f, ensure_ascii=False)
+    with open(os.path.join(OUT, "assets", "question-bank-extra.json"), "w", encoding="utf-8") as f:
+        _json.dump({"exams": {}, "questions": extra}, f, ensure_ascii=False)
     os.makedirs(os.path.join(OUT, "stylesheets"), exist_ok=True)
     shutil.copy(os.path.join(SRC, "stylesheets", "extra.css"), os.path.join(OUT, "stylesheets", "extra.css"))
     os.makedirs(os.path.join(OUT, "site-assets"), exist_ok=True)

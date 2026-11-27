@@ -24,10 +24,10 @@ Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATI
 | Site path | Upstream repo | Notes |
 |---|---|---|
 | `/guide/…` (53 pages + quiz/flashcard/tracker widgets) | `Amey-Thakur/CLAUDE-CERTIFICATIONS` | Base site. Assembled via upstream's own `.github/pages/assemble.sh` into `site-src/`, then converted. Exam + guide page lists are SCANNED dynamically — new upstream .md files appear automatically. |
-| `/ray-beecham/…` (189 pages, 13 nav groups) | `raybeecham/claude-certified-associate-foundations` | MkDocs-materials style markdown, converted directly. |
+| `/ray-beecham/…` (189 pages, 13 nav groups) | `raybeecham/claude-certified-associate-foundations` | MkDocs-materials style markdown, converted directly. Its `data/questions.json` (56 scenario questions, CCAO-F, per-module domains) → practice bank via `bank_extra()`. |
 | `/vkorost/…` (26 pages) | `vkorost/claude-certified-developer-guide` | CCDV-F book: `book/chapters/*.md`, sorted by filename. |
 | `/paullarionov/…` (single long guide + TOC) | `paullarionov/claude-certified-architect` | Only `guide_en.md` + `README.md`; translations skipped. |
-| `/preporato/…` (12 pages) | `preporato/claude-certification-guide` | Per-exam dirs `ccao-f, ccdv-f, cca-f (=Architect-F), ccar-p`: guide + practice questions. |
+| `/preporato/…` (12 pages) | `preporato/claude-certification-guide` | Per-exam dirs `ccao-f, ccdv-f, cca-f (=Architect-F), ccar-p`: guide + practice questions. The five `practice-questions.md` files (150 Qs, incl. multi-select, exam-weighted domains) are parsed by `bank_extra()` into the practice bank. |
 | `/ccdvp/…` (11 pages) | `pjsofts/claude-certified-developer-guide` | CCDV-P (new track, effective Nov 2026): overview/study-plan/cheatsheet + 8 domain notes. Its `exam/questions.json` (all 41 items, incl. 8 multi-select flagged `multi` + `answers`) is converted at build into `/assets/question-bank-ccdvp.json`; Practice Engine handles multi-select, legacy Practice tests page filters multi items out. |
 
 Total ~291 pages. Five certifications now: Associate–F, Developer–F, Developer–P (CCDV-P), Architect–F, Architect–P. `build/build.py` rewrites all internal links; links to files we don't ship are externalized to GitHub.
@@ -47,6 +47,12 @@ Amey has not added a `developer-professional` section yet; until he does, the De
 4. Vercel serves `_site/`.
 
 Frontend = Tailwind CDN + `build/tw.js` token config + `build/site.css` (hand-written shell/prose CSS). Design tokens and component rules: `build/DESIGN.md`.
+
+## Question bank governance
+
+Merged practice bank (regenerated every build → always current with upstreams): Amey 320 (4 certs × 80) + pjsofts CCDV-P 41 (33 single + 8 multi) + raybeecham 56 + preporato 150 = **567 Qs** across the five exams. Files: `question-bank.json` (Amey, copied as-is), `question-bank-ccdvp.json` and `question-bank-extra.json` (both converted by `build.py`). `build.py` dedupes everything against the Amey bank first (`_normq`/`dedup_list`: case/punctuation-insensitive stem match, first source wins) and logs `question bank: N unique … dropped` each build — never add a source that duplicates existing items without expecting the duplicate to be dropped.
+
+**Rule: any addition to the question bank ships only via a pull request that the owner reviews and merges manually.** Quality gates before proposing: exam-domain aligned, rationale per question, plausible distractors, no exam dumps (paraphrased community items only), no duplicate-of-duplicate padding. Candidate repos awaiting review (not yet wired): `OlivierAlter/Claude-Certified-Architect-Foundations-Certification-Exam` (77 CCAR-F scenario Qs), `utkarsh1agarwal/claude-architect-exam-guide` (570 CCAR-F/P Qs across 9 mocks) — biggest gap remains Architect-F/P depth.
 
 ## Refresh / deploy triggers
 

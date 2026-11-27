@@ -2,6 +2,11 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-11-27 — deploy log + question bank 361 → 567 (PR)
+
+- **`deploy-log` workflow**: mirrors Vercel deployments into `DEPLOYS.md` (time · commit link + heading · URL), runs on push + hourly; `vercel.json ignoreCommand` skips rebuilds for log commits.
+- **Question bank expansion** (PR, owner-review gate — new rule in CONTEXT.md): `bank_extra()` adds raybeecham's 56 CCAO-F scenario questions and preporato's 150 exam-weighted questions (incl. 32 multi-select) as `question-bank-extra.json`, fetched by both practice pages (5-choice support A–F). Bank per exam now: CCAO-F 166, CCDV-F 110, CCDV-P 71, CCAR-F 110, CCAR-P 110. Home tagline 360+ → 560+.
+
 ## 2026-11-27 — Practice Engine beta polish + multi-select
 
 - Practice Engine (`/practice-engine.html`): one-line HUD + tighter question card so question, options and buttons fit without scrolling; question matrix compacted (12-col cells, capped height with inner scroll for big sessions).

@@ -1,33 +1,54 @@
 # claude-cert-web
 
-Private all-in-1 study site for Anthropic Claude certifications. This repo is an **overlay**: it mirrors Amey Thakur's certification site (his repo is his website), wraps it in a custom Stitch-designed shell, and compiles extra course add-ons on top. Nothing is vendored — every build re-clones the public upstreams, so their updates flow in automatically (push or nightly rebuild).
+Private all-in-1 study site for Anthropic Claude certifications. This repo is an **overlay**: it mirrors Amey Thakur's certification site (his repo is his website), wraps it in a custom Stitch-designed shell (dark/light theme, collapsible nav, search), and compiles extra course add-ons on top. Nothing is vendored — every build re-clones the public upstreams, so their updates flow in automatically (push or nightly rebuild).
+
+Five certifications: Associate–F, Developer–F, Developer–P (CCDV-P, effective Nov 2026), Architect–F, Architect–P. Amey has not added a `developer-professional` section yet — that tab points at the pjsofts guide (`/ccdvp/`) and his pages will fold in automatically once he adds it.
 
 ## Content sources (cloned at build time)
 
 | Site path | Source | Track |
 |---|---|---|
-| `/` + `/guide/…` + exam pages | [Amey-Thakur/CLAUDE-CERTIFICATIONS](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS) (base site) | all |
-| `/ray-beecham/` | [raybeecham/claude-certified-associate-foundations](https://github.com/raybeecham/claude-certified-associate-foundations) | Associate – Foundations |
-| `/vkorost/` | [vkorost/claude-certified-developer-guide](https://github.com/vkorost/claude-certified-developer-guide) (23-chapter CCDV-F book) | Developer – Foundations |
-| `/ccdvp/` | [pjsofts/claude-certified-developer-guide](https://github.com/pjsofts/claude-certified-developer-guide) (8-domain CCDV-P notes + 41-question bank) | Developer – Professional |
+| `/` + `/guide/` + exam pages + 320-Q bank | [Amey-Thakur/CLAUDE-CERTIFICATIONS](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS) (base site) | all |
+| `/ray-beecham/` + 56 bank Qs | [raybeecham/claude-certified-associate-foundations](https://github.com/raybeecham/claude-certified-associate-foundations) | Associate – Foundations |
+| `/vkorost/` | [vkorost/claude-certified-developer-guide](https://github.com/vkorost/claude-certified-developer-guide) (26-chapter CCDV-F book) | Developer – Foundations |
+| `/ccdvp/` + 41 bank Qs | [pjsofts/claude-certified-developer-guide](https://github.com/pjsofts/claude-certified-developer-guide) (8-domain CCDV-P notes + bank) | Developer – Professional |
 | `/paullarionov/` | [paullarionov/claude-certified-architect](https://github.com/paullarionov/claude-certified-architect) | Architect – Foundations |
-| `/preporato/` | [preporato/claude-certification-guide](https://github.com/preporato/claude-certification-guide) (per-exam guide + practice) | all four exams |
+| `/preporato/` + 150 bank Qs | [preporato/claude-certification-guide](https://github.com/preporato/claude-certification-guide) (per-exam guide + practice questions) | all five exams |
 
-Note: there are now **five** certifications: Associate–F, Developer–F, Developer–P (CCDV-P, effective Nov 2026), Architect–F, Architect–P. Amey has not added a `developer-professional` section yet — the Developer – Professional tab currently points at the pjsofts guide (`/ccdvp/`); his updates will fold in automatically once he adds it (page lists are scanned).
+## Practice question bank — 567 unique questions
 
-## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)
+Regenerated from the fresh clones on **every build** (push + nightly), so it always matches upstream. Questions are **shuffled per session** (order + answer options), and the build **dedupes across all sources** (case/punctuation-insensitive; Amey wins ties), so the same question is never served twice.
 
-`claude-cert-ameythakur-certifications`, `claude-cert-raybeecham-associate-foundations`, `claude-cert-vkorost-developer-guide`, `claude-cert-paullarionov-architect-foundations`, `claude-cert-preporato-certification-guide`, `claude-cert-jakekelley-developer-materials`, `claude-cert-mrkindly-developer`. Backups/notes workspace only — the site build clones the PUBLIC upstreams.
+| Exam | Qs | Sources |
+|---|---|---|
+| Associate – Foundations | 166 | Amey 3 mocks + raybeecham + preporato |
+| Developer – Foundations | 110 | Amey 3 mocks + preporato |
+| Developer – Professional | 71 | pjsofts (33 single + 8 multi) + preporato |
+| Architect – Foundations | 110 | Amey 3 mocks + preporato |
+| Architect – Professional | 110 | Amey 3 mocks + preporato |
+
+Assets: `question-bank.json` (Amey, as-is) + `question-bank-ccdvp.json` + `question-bank-extra.json` (converted by `build.py`). Both practice pages merge them.
+
+**Governance: any bank addition ships only via a pull request the owner reviews and merges manually** (quality gates in `CONTEXT.md`: exam-domain aligned, rationale per question, no dumps).
+
+## Practice pages
+
+- `/practice.html` — exam + count + mode picker; Answer mode (instant marking + rationale) or quiz mode (scored at the end, per-domain breakdown, 80% pass line). Single-answer items only.
+- `/practice-engine.html` (beta) — exam-workstation UI: one-line HUD, timer, flags, question matrix (capped height), Domain Readiness meters, explanations panel; supports **multi-select** items (toggle choices + Check answer; exact-set grading).
 
 ## How it works
 
-- `build/build.sh` — venv, clone upstreams (`_amey/_ray/_vk/_pau/_pre`), run Amey's `assemble.sh`, run `build/build.py`.
-- `build/build.py` — converts every .md to HTML in the shared shell (`build.py` SHELL), builds nav/sidebar (collapsible sections), home page from `build/home_body.html`. Exam/guide page lists are scanned dynamically: new upstream pages appear with no code change.
-- Theming: design tokens as CSS variables in `build/site.css` (`:root` light, `html[data-theme=dark]` warm charcoal); toggle button in the top bar; `build/tw.js` maps Tailwind colors to the tokens. Design spec: `build/DESIGN.md`.
-- `vercel.json` — `bash build/build.sh`, output `_site/`.
+- `build/build.sh` — venv, clone upstreams (`_amey/_ray/_vk/_pau/_pre/_ccdvp`), run Amey's `assemble.sh`, run `build/build.py`.
+- `build/build.py` — converts every .md to HTML in the shared shell, builds nav/sidebar (collapsible sections), home page from `build/home_body.html`, converts the extra question banks + dedupes. Exam/guide page lists are scanned dynamically: new upstream pages appear with no code change.
+- Theming: design tokens as CSS variables in `build/site.css` (`:root` light, `html[data-theme=dark]` warm charcoal); toggle in the top bar; `build/tw.js` maps Tailwind colors to the tokens. Design spec: `build/DESIGN.md`.
+- `vercel.json` — `bash build/build.sh`, output `_site/`; `ignoreCommand` skips rebuilds for deploy-log commits.
 
-## Deploy
+## Deploy & tracking
 
-Vercel project `claude-cert-mk` ← git integration on this repo, production = `main`. Push to main → live. Nightly `.github/workflows/daily-rebuild.yml` fires the Vercel deploy hook (secret `VERCEL_DEPLOY_HOOK`) to refresh upstream content.
+Vercel project `claude-cert-mk` ← git integration, production = `main`. Push to main → live in ~1 min. Nightly `.github/workflows/daily-rebuild.yml` fires the Vercel deploy hook to refresh upstream content. `.github/workflows/deploy-log.yml` mirrors every Vercel deployment (commit heading + URL) into **`DEPLOYS.md`** (needs repo secret `DEPLOYLOG` = Vercel API token).
 
-**Agents: read `CONTEXT.md` first — full workflow, gotchas and recipes.**
+## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)
+
+`claude-cert-ameythakur-certifications`, `claude-cert-raybeecham-associate-foundations`, `claude-cert-vkorost-developer-guide`, `claude-cert-paullarionov-architect-foundations`, `claude-cert-preporato-certification-guide`, `claude-cert-pjsofts-developer-professional`, `claude-cert-jakekelley-developer-materials`, `claude-cert-mrkindly-developer`. Backups/notes workspace only — the site build clones the PUBLIC upstreams.
+
+**Agents: read `CONTEXT.md` first — full workflow, gotchas, recipes and the bank-governance rule. Log notable changes in `CHANGELOG.md`.**

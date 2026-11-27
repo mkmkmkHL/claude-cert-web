@@ -1,1 +1,1 @@
-{"installCommand":"","buildCommand":"bash build/build.sh","outputDirectory":"_site"}
+{"installCommand":"","buildCommand":"bash build/build.sh","outputDirectory":"_site","ignoreCommand":"git log -1 --pretty=%s | grep -qF '[skip ci]'"}

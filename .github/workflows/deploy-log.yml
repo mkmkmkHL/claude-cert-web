@@ -23,7 +23,7 @@ jobs:
         run: |
           sleep 60
           curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v6/deployments?teamId=team_njY9UQQxjJJ6NUyShBzsNEBC&projectId=prj_vvbqTix9TtvBdO8TRsBf47i04Urb&limit=25" \
+            "https://api.vercel.com/v6/deployments?teamId=mkmkmk3&projectId=prj_vvbqTix9TtvBdO8TRsBf47i04Urb&limit=25" \
             > deploys.json
           python3 - <<'EOF'
           import json, subprocess, datetime

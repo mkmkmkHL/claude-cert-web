@@ -30,7 +30,7 @@ jobs:
           deps = json.load(open("deploys.json"))["deployments"]
           rows = []
           for d in deps:
-              when = datetime.datetime.fromtimestamp(d["createdat"] / 1000, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+              when = datetime.datetime.fromtimestamp(d.get("createdAt", d.get("createdat", 0)) / 1000, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
               sha = (d.get("meta") or {}).get("githubCommitRef", "")
               if sha:
                   out = subprocess.run(["gh", "api", "repos/mkmkmkHL/claude-cert-web/commits/" + sha, "--jq", ".commit.message"], capture_output=True, text=True).stdout.splitlines()

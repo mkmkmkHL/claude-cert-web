@@ -114,7 +114,7 @@
       }, "play_arrow"));
     scroller.appendChild(row);
     scroller.appendChild(h("p", "font-body-sm text-body-sm text-text-secondary",
-      "Shuffled questions and options \u00b7 original community items (Amey Thakur, pjsofts, raybeecham, preporato, gwythyr), not live exam content \u00b7 passing standard 80%."));
+      "Shuffled questions and options \u00b7 original community items (Amey Thakur, pjsofts, raybeecham, preporato, utkarsh1agarwal; CCDV-F set by Matthew Purcell), not live exam content \u00b7 passing standard 80%."));
     mount.appendChild(scroller);
   }
   var selSlug = "developer-foundations";

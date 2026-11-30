@@ -10,4 +10,5 @@ git clone --depth 1 https://github.com/vkorost/claude-certified-developer-guide.
 git clone --depth 1 https://github.com/preporato/claude-certification-guide.git _pre
 git clone --depth 1 https://github.com/pjsofts/claude-certified-developer-guide.git _ccdvp
 git clone --depth 1 https://github.com/gwythyr/ccdv-practice-exam.git _gw
+git clone --depth 1 https://github.com/utkarsh1agarwal/claude-architect-exam-guide.git _ut
 .venv/bin/python build/build.py

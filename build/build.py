@@ -20,6 +20,7 @@ VK = os.path.normpath(os.path.join(REPO, "_vk"))
 PRE = os.path.normpath(os.path.join(REPO, "_pre"))
 CCDVP = os.path.normpath(os.path.join(REPO, "_ccdvp"))
 GW = os.path.normpath(os.path.join(REPO, "_gw"))
+UT = os.path.normpath(os.path.join(REPO, "_ut"))
 OUT = os.path.normpath(os.path.join(REPO, "_site"))
 RAY_GITHUB = "https://github.com/raybeecham/claude-certified-associate-foundations/blob/main/"
 PAU_GITHUB = "https://github.com/paullarionov/claude-certified-architect/blob/main/"
@@ -371,6 +372,81 @@ def bank_extra():
                         "answer": letters[idx[0]], "answers": [letters[i] for i in idx],
                         "multi": len(idx) > 1, "rationale": _jsstr("rationale", blk),
                         "domain": gwdom.get((_re.search(r"domain: (\d+)", blk) or ["", ""])[1], "General")})
+    out += ut_items()
+    return out
+
+def ut_items():
+    """utkarsh1agarwal architect mock exams (MIT): 6x60 CCAR-F + 3x70 CCAR-P, questions/answers md pairs."""
+    out = []
+    for ddir, exam in ((os.path.join(UT, "mock-exam"), "architect-foundations"),
+                       (os.path.join(UT, "professional", "mock-exam"), "architect-professional")):
+        if not os.path.isdir(ddir):
+            continue
+        import glob as _glob
+        for qp in sorted(_glob.glob(os.path.join(ddir, "exam-*-questions.md"))):
+            ap = qp.replace("-questions.md", "-answers.md")
+            if not os.path.exists(ap):
+                continue
+            def rd(p):
+                raw = open(p, "rb").read()
+                try:
+                    t = raw.decode("utf-8")
+                except UnicodeDecodeError:
+                    t = raw.decode("cp1252")
+                return t.replace("\r\n", "\n").replace("\ufffd", "\u2014")
+            qt, at = rd(qp), rd(ap)
+            hdr = next((l for l in at.split("\n")[:10] if "Domain tags" in l), "")
+            dmap = dict((t, n.strip()) for t, n in re.findall(r"\*\*(D\d)\*\*\s*([A-Za-z][A-Za-z ,&]+?)\s*(?=[—*]|\n|$)", hdr))
+            qs, scen, lines, i = {}, "General", qt.split("\n"), 0
+            while i < len(lines):
+                m = re.match(r"## (?!How|Scoring|Answer)(.*)", lines[i])
+                if m:
+                    scen = m.group(1).strip()
+                m = re.match(r"\*\*(?:Q)?(\d+)[.\s(]", lines[i])
+                if m:
+                    n = int(m.group(1))
+                    text = re.sub(r"^\*\*(?:Q)?\d+\.?\s*(\([^)]*\))?\s*\*\*\s*", "", lines[i]).strip()
+                    i += 1
+                    opts = {}
+                    while i < len(lines):
+                        om = re.match(r"- ([A-Z])\) (.*)", lines[i])
+                        if om:
+                            opts[om.group(1)] = om.group(2).strip()
+                        elif opts and lines[i].strip() == "":
+                            break
+                        elif not opts:
+                            text += " " + lines[i].strip()
+                        else:
+                            break
+                        i += 1
+                    qs[(scen, n)] = (text, opts)
+                    continue
+                i += 1
+            ans, scen = {}, "General"
+            for line in at.split("\n"):
+                m = re.match(r"## (?!How|Scoring|Answer)(.*)", line)
+                if m:
+                    scen = m.group(1).strip()
+                    continue
+                m = re.match(r"\*\*(?:Q)?(\d+)\.?\s*Answer:\s*([^*]+)\*\*(?:\s*\*\((D\d)\)\*)?(?:\s*[—–-]+\s*(.*))?", line)
+                if m:
+                    ans[(scen, int(m.group(1)))] = (re.findall(r"[A-E]", m.group(2).replace("and", "")),
+                                                    (m.group(4) or "").strip().replace(" ? ", " \u2014 "),
+                                                    dmap.get(m.group(3), "General"))
+            for key, (text, opts) in qs.items():
+                if key not in ans or not text or len(opts) < 3 or len(text) < 20:
+                    continue
+                letters, rat, dom = ans[key]
+                if not letters or len(rat) < 10 or not set(letters) <= set(opts):
+                    continue
+                if dom == "General":
+                    d0 = re.sub(r"^(Scenario \d+|Part \d+): ", "", key[0])
+                    d0 = re.sub(r" \(Items? .*\)$", "", d0)
+                    d0 = re.sub(r"Questions? \d+.*$", "", d0).strip()
+                    dom = d0 if len(d0) > 3 and not d0[0].isdigit() else "Core topics"
+                out.append({"exam": exam, "question": text, "options": opts,
+                            "answer": letters[0], "answers": letters, "multi": len(letters) > 1,
+                            "rationale": rat, "domain": dom})
     return out
 
 def ccdvp_groups():
@@ -612,7 +688,7 @@ def main():
                        crumb=crumb("Resources", "/guide/index.html", "Practice tests"),
                        body=prac_body, toc="", maincls="page-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'
-                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato &amp; gwythyr (MIT)</div><span></span></footer>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato &amp; utkarsh1agarwal (MIT) \u00b7 CCDV-F set \u00a9 Matthew Purcell, used with attribution</div><span></span></footer>'
                                 '<script src="/site-assets/practice.js"></script>')
     open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(out)
 
@@ -630,7 +706,7 @@ def main():
                        crumb=crumb("Resources", "/guide/index.html", "Practice Engine"),
                        body=eng_body, toc="", maincls="home-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/practice.html">\u2190 Practice tests</a>'
-                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato &amp; gwythyr (MIT)</div><span></span></footer>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato &amp; utkarsh1agarwal (MIT) \u00b7 CCDV-F set \u00a9 Matthew Purcell, used with attribution</div><span></span></footer>'
                                 '<script src="/site-assets/practice_engine.js"></script>')
     open(os.path.join(OUT, "practice-engine.html"), "w", encoding="utf-8").write(out)
 

@@ -2,6 +2,12 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-11-30 — bank 690 → 1,228: Architect deep-dive (PR)
+
+- **New source wired: utkarsh1agarwal/claude-architect-exam-guide** (MIT) — 9 original mock exams parsed by `ut_items()`: 6×60 CCAR-F + 3×70 CCAR-P. Pairs `exam-N-questions.md` with `exam-N-answers.md` (scenario/Q-number join, *(Dn)* domain tags, multi-answer "select two" support). Bank now: CCAR-F 110 → **438**, CCAR-P 110 → **320**; build reports 1,228 unique, 0 cross-source duplicates. Mirror `claude-cert-utkarsh-architect-guide` (private, daily sync) upgraded from review-holding to wired.
+- Re-landed the gwythyr credit refinement orphaned by PR #3's merge timing: footers now read "© Amey Thakur, pjsofts, raybeecham, preporato & utkarsh1agarwal (MIT) · CCDV-F set © Matthew Purcell, used with attribution" (no per-question suffix).
+- Engine verified against local build: 1,228-Q pill, multi-select grading, 0 JS errors.
+
 ## 2026-11-30 — bank 567 → 690 + Amey's CCDV-P track (PR)
 
 - **Amey upstream update (Nov 29)** added the full `developer-professional` track: guide/cheat-sheet/notes/practice-questions + 3 mock exams + 70 bank Qs. Our dynamic scan folded it in automatically — the Developer – Professional nav tab is now Amey's dropdown (old pjsofts shortcut self-disables); pjsofts stays wired as `/ccdvp/`. Bank `question-bank.json` 320 → 390 with no code change.

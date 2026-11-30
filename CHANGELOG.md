@@ -2,6 +2,13 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-11-30 — bank 567 → 690 + Amey's CCDV-P track (PR)
+
+- **Amey upstream update (Nov 29)** added the full `developer-professional` track: guide/cheat-sheet/notes/practice-questions + 3 mock exams + 70 bank Qs. Our dynamic scan folded it in automatically — the Developer – Professional nav tab is now Amey's dropdown (old pjsofts shortcut self-disables); pjsofts stays wired as `/ccdvp/`. Bank `question-bank.json` 320 → 390 with no code change.
+- **New source wired: gwythyr/ccdv-practice-exam** — 53 domain-weighted CCDV-F questions (45 single + 8 multi, by Matthew Purcell; no LICENSE → credited, private use). `build.sh` clones `_gw`; `bank_extra()` parses `questions.js`. New private mirror `claude-cert-gwythyr-ccdv-practice` (daily sync).
+- Bank per exam now: CCAO-F 166, CCDV-F 163, CCDV-P 141, CCAR-F 110, CCAR-P 110 = **690 unique** (build dedupe: 0 cross-source duplicates). Practice-page copy + footers updated to credit all five sources.
+- Reviewed but not wired: `EnkrateiaLucca/claude-dev-cert-prep` (13 Qs), `nanp/claude-certification-mock-exams` (HTML only), kuljotSB/mrKindly (no structured items). Still queued for review: OlivierAlter (77 CCAR-F), utkarsh1agarwal (570 CCAR-F/P).
+
 ## 2026-11-27 — deploy log + question bank 361 → 567 (PR)
 
 - **`deploy-log` workflow**: mirrors Vercel deployments into `DEPLOYS.md` (time · commit link + heading · URL), runs on push + hourly; `vercel.json ignoreCommand` skips rebuilds for log commits.

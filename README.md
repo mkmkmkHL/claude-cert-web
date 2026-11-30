@@ -2,7 +2,7 @@
 
 Private all-in-1 study site for Anthropic Claude certifications. This repo is an **overlay**: it mirrors Amey Thakur's certification site (his repo is his website), wraps it in a custom Stitch-designed shell (dark/light theme, collapsible nav, search), and compiles extra course add-ons on top. Nothing is vendored — every build re-clones the public upstreams, so their updates flow in automatically (push or nightly rebuild).
 
-Five certifications: Associate–F, Developer–F, Developer–P (CCDV-P, effective Nov 2026), Architect–F, Architect–P. Amey has not added a `developer-professional` section yet — that tab points at the pjsofts guide (`/ccdvp/`) and his pages will fold in automatically once he adds it.
+Five certifications: Associate–F, Developer–F, Developer–P (CCDV-P, effective Nov 2026), Architect–F, Architect–P. Amey added his `developer-professional` track on Nov 29 — that tab is now his full section (guide, cheat sheet, notes, 3 mock exams); the pjsofts guide still ships underneath it at `/ccdvp/`.
 
 ## Content sources (cloned at build time)
 
@@ -14,16 +14,17 @@ Five certifications: Associate–F, Developer–F, Developer–P (CCDV-P, effect
 | `/ccdvp/` + 41 bank Qs | [pjsofts/claude-certified-developer-guide](https://github.com/pjsofts/claude-certified-developer-guide) (8-domain CCDV-P notes + bank) | Developer – Professional |
 | `/paullarionov/` | [paullarionov/claude-certified-architect](https://github.com/paullarionov/claude-certified-architect) | Architect – Foundations |
 | `/preporato/` + 150 bank Qs | [preporato/claude-certification-guide](https://github.com/preporato/claude-certification-guide) (per-exam guide + practice questions) | all five exams |
+| — + 53 bank Qs | [gwythyr/ccdv-practice-exam](https://github.com/gwythyr/ccdv-practice-exam) (questions by Matthew Purcell, domain-weighted CCDV-F set) | Developer – Foundations |
 
-## Practice question bank — 567 unique questions
+## Practice question bank — 690 unique questions
 
-Regenerated from the fresh clones on **every build** (push + nightly), so it always matches upstream. Questions are **shuffled per session** (order + answer options), and the build **dedupes across all sources** (case/punctuation-insensitive; Amey wins ties), so the same question is never served twice.
+Regenerated from the fresh clones on **every build** (push + nightly), so it always matches upstream. Questions are **shuffled per session** (order + answer options), and the build **dedupes across all sources** (case/punctuation-insensitive; first source wins), so the same question is never served twice.
 
 | Exam | Qs | Sources |
 |---|---|---|
 | Associate – Foundations | 166 | Amey 3 mocks + raybeecham + preporato |
-| Developer – Foundations | 110 | Amey 3 mocks + preporato |
-| Developer – Professional | 71 | pjsofts (33 single + 8 multi) + preporato |
+| Developer – Foundations | 163 | Amey 3 mocks + gwythyr (M. Purcell) + preporato |
+| Developer – Professional | 141 | Amey 3 mocks + pjsofts + preporato |
 | Architect – Foundations | 110 | Amey 3 mocks + preporato |
 | Architect – Professional | 110 | Amey 3 mocks + preporato |
 
@@ -49,6 +50,6 @@ Vercel project `claude-cert-mk` ← git integration, production = `main`. Push t
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)
 
-`claude-cert-ameythakur-certifications`, `claude-cert-raybeecham-associate-foundations`, `claude-cert-vkorost-developer-guide`, `claude-cert-paullarionov-architect-foundations`, `claude-cert-preporato-certification-guide`, `claude-cert-pjsofts-developer-professional`, `claude-cert-jakekelley-developer-materials`, `claude-cert-mrkindly-developer`, plus review-holdings for bank candidates under evaluation: `claude-cert-olivieralter-architect-foundations` (77 CCAR-F Qs), `claude-cert-utkarsh-architect-guide` (570 CCAR-F/P Qs). Backups/notes workspace only — the site build clones the PUBLIC upstreams.
+`claude-cert-ameythakur-certifications`, `claude-cert-raybeecham-associate-foundations`, `claude-cert-vkorost-developer-guide`, `claude-cert-paullarionov-architect-foundations`, `claude-cert-preporato-certification-guide`, `claude-cert-pjsofts-developer-professional`, `claude-cert-jakekelley-developer-materials`, `claude-cert-mrkindly-developer`, plus review-holdings for bank candidates under evaluation: `claude-cert-olivieralter-architect-foundations` (77 CCAR-F Qs), `claude-cert-utkarsh-architect-guide` (570 CCAR-F/P Qs); wired sources: `claude-cert-gwythyr-ccdv-practice`. Backups/notes workspace only — the site build clones the PUBLIC upstreams.
 
 **Agents: read `CONTEXT.md` first — full workflow, gotchas, recipes and the bank-governance rule. Log notable changes in `CHANGELOG.md`.**

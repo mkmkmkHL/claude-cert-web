@@ -19,6 +19,7 @@ PAU = os.path.normpath(os.path.join(REPO, "_pau"))
 VK = os.path.normpath(os.path.join(REPO, "_vk"))
 PRE = os.path.normpath(os.path.join(REPO, "_pre"))
 CCDVP = os.path.normpath(os.path.join(REPO, "_ccdvp"))
+GW = os.path.normpath(os.path.join(REPO, "_gw"))
 OUT = os.path.normpath(os.path.join(REPO, "_site"))
 RAY_GITHUB = "https://github.com/raybeecham/claude-certified-associate-foundations/blob/main/"
 PAU_GITHUB = "https://github.com/paullarionov/claude-certified-architect/blob/main/"
@@ -346,6 +347,30 @@ def bank_extra():
                         "answer": letters[0], "answers": letters, "multi": len(letters) > 1,
                         "rationale": _re.sub(r"^\*\*[^*]+\.\*\*\s*", "", body).replace("\n", " ").strip(),
                         "domain": dm.group(1) if dm else "General"})
+    gwp = os.path.join(GW, "questions.js")
+    if os.path.exists(gwp):
+        import ast as _ast
+        x = open(gwp, encoding="utf-8", errors="replace").read()
+        gwdom = dict((i, n) for i, n in _re.findall(r"\{ id: (\d+), name: \"([^\"]+)\"", x))
+        letters = "ABCDEFG"
+        def _jsstr(p, blk):
+            m = _re.search(p + r':\s*"((?:[^"\\]|\\.)*)"', blk, _re.S)
+            return _ast.literal_eval('"' + m.group(1) + '"') if m else ""
+        for blk in _re.split(r"\n  \{", x)[1:]:
+            q = _jsstr("question", blk)
+            om = _re.search(r"options:\s*\[(.*?)\]", blk, _re.S)
+            cor = _re.search(r"correct:\s*\[([\d,\s]+)\]", blk)
+            if not q or not om or not cor:
+                continue
+            opts = [_ast.literal_eval('"' + o + '"') for o in _re.findall(r'"((?:[^"\\]|\\.)*)"', om.group(1), _re.S)]
+            idx = [int(i) for i in cor.group(1).split(",") if i.strip()]
+            if not idx or max(idx) >= len(opts):
+                continue
+            out.append({"exam": "developer-foundations", "question": q,
+                        "options": {letters[i]: o for i, o in enumerate(opts)},
+                        "answer": letters[idx[0]], "answers": [letters[i] for i in idx],
+                        "multi": len(idx) > 1, "rationale": _jsstr("rationale", blk),
+                        "domain": gwdom.get((_re.search(r"domain: (\d+)", blk) or ["", ""])[1], "General")})
     return out
 
 def ccdvp_groups():
@@ -578,7 +603,8 @@ def main():
                  '<p>Pick a certification and a mode. <strong>Answer mode</strong> grades each question '
                  'instantly and shows the rationale; <strong>practice quiz mode</strong> withholds '
                  'everything until the end and scores you like the real exam (80% passing standard). '
-                 'Questions come from the community question bank \u2014 80 per exam, with answers and '
+                 'Questions come from the community question bank \u2014 several hundred items per exam '
+                  '(unique across sources, deduped at build), with answers and '
                  'rationales \u2014 and the order and option order are shuffled every session.</p>'
                  '<div id="practice-app" class="quiz"><noscript>The practice engine needs JavaScript.</noscript></div>')
     out = SHELL % dict(title="Practice tests",
@@ -586,7 +612,7 @@ def main():
                        crumb=crumb("Resources", "/guide/index.html", "Practice tests"),
                        body=prac_body, toc="", maincls="page-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'
-                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham &amp; preporato (MIT)</div><span></span></footer>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato &amp; gwythyr (MIT)</div><span></span></footer>'
                                 '<script src="/site-assets/practice.js"></script>')
     open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(out)
 
@@ -604,7 +630,7 @@ def main():
                        crumb=crumb("Resources", "/guide/index.html", "Practice Engine"),
                        body=eng_body, toc="", maincls="home-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/practice.html">\u2190 Practice tests</a>'
-                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham &amp; preporato (MIT)</div><span></span></footer>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato &amp; gwythyr (MIT)</div><span></span></footer>'
                                 '<script src="/site-assets/practice_engine.js"></script>')
     open(os.path.join(OUT, "practice-engine.html"), "w", encoding="utf-8").write(out)
 

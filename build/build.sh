@@ -9,4 +9,5 @@ git clone --depth 1 https://github.com/paullarionov/claude-certified-architect.g
 git clone --depth 1 https://github.com/vkorost/claude-certified-developer-guide.git _vk
 git clone --depth 1 https://github.com/preporato/claude-certification-guide.git _pre
 git clone --depth 1 https://github.com/pjsofts/claude-certified-developer-guide.git _ccdvp
+git clone --depth 1 https://github.com/gwythyr/ccdv-practice-exam.git _gw
 .venv/bin/python build/build.py

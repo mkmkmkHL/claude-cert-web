@@ -1,4 +1,4 @@
-﻿/* Practice engine (Stitch workspace design): track pills, HUD, question matrix,
+/* Practice engine (Stitch workspace design): track pills, HUD, question matrix,
    answer mode = instant marking + explanation panel, exam mode = answers at the end.
    Mounts on #engine-app; bank = Amey + pjsofts merged. */
 (function () {
@@ -98,8 +98,8 @@
     cnt.appendChild(count);
     var modeBox = h("div", "space-y-1");
     modeBox.appendChild(h("div", "font-label-sm text-label-sm uppercase text-text-secondary", "Mode"));
-    [["answer", "Answer mode â€” instant marking + explanation"],
-     ["exam", "Exam mode â€” scored at the end"]].forEach(function (m, i) {
+    [["answer", "Answer mode \u2014 instant marking + explanation"],
+     ["exam", "Exam mode \u2014 scored at the end"]].forEach(function (m, i) {
       var l = h("label", "flex items-center gap-2 font-body-sm text-body-sm text-on-surface cursor-pointer block");
       var r = document.createElement("input");
       r.type = "radio"; r.name = "engine-mode"; r.value = m[0]; r.className = "accent-primary-container";

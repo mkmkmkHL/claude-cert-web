@@ -526,9 +526,7 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
                  [("/guide/%s.html" % ("index" if f == "README" else f),
                    GUIDE_TITLES.get(f, f.replace("-", " ").title()))
                   for f in (guide_order or GUIDE_ORDER)], cur)
-    items.append('<a class="nav-a%s" href="/practice.html"><span>Practice tests</span></a>'
-                 % (" nav-active" if current_sec == "practice" else ""))
-    items.append('<a class="nav-a%s" href="/practice-engine.html"><span>Practice engine (beta)</span></a>'
+    items.append('<a class="nav-a%s" href="/practice-engine.html"><span>Practice engine</span></a>'
                  % (" nav-active" if current_sec == "engine" else ""))
     items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
                  % (" nav-active" if current_sec == "certificates" else ""))
@@ -537,9 +535,6 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
         cheat.append(("/evg/index.html", "CCAO-F 7-domain guide \u00b7 evggzzz"))
     if hamza:
         cheat += [("/" + u, lbl) for u, lbl, _ in hamza[0]["pages"]]
-    for sec, st in EXAMS:
-        if "cheat-sheet" in (exam_pages or {}).get(sec, []):
-            cheat.append(("/%s/cheat-sheet.html" % sec, "Amey cheat sheet \u00b7 " + st))
     if ccdvp:
         cheat.append(("/ccdvp/cheatsheet.html", "CCDV-P cheat sheet \u00b7 pjsofts"))
     nav_dropdown(items, "/evg/index.html", "Cheat sheets & study", cheat,
@@ -718,29 +713,18 @@ def main():
                        prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer><script src="/javascripts/home.js"></script>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)
 
-    prac_body = ('<h1>Practice tests</h1>'
-                 '<p>Pick a certification and a mode. <strong>Answer mode</strong> grades each question '
-                 'instantly and shows the rationale; <strong>practice quiz mode</strong> withholds '
-                 'everything until the end and scores you like the real exam (80% passing standard). '
-                 'Questions come from the community question bank \u2014 several hundred items per exam '
-                  '(unique across sources, deduped at build), with answers and '
-                 'rationales \u2014 and the order and option order are shuffled every session.</p>'
-                 '<div id="practice-app" class="quiz"><noscript>The practice engine needs JavaScript.</noscript></div>')
-    out = SHELL % dict(title="Practice tests",
-                       nav=nav_html("practice", "", ray, pau, exam_pages, guide_order, vk, pre, None, evg, hamza),
-                       crumb=crumb("Resources", "/guide/index.html", "Practice tests"),
-                       body=prac_body, toc="", maincls="page-wrap",
-                       prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'
-                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato &amp; utkarsh1agarwal (MIT) \u00b7 CCDV-F set \u00a9 Matthew Purcell, used with attribution</div><span></span></footer>'
-                                '<script src="/site-assets/practice.js"></script>')
-    open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(out)
+    open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        '<meta http-equiv="refresh" content="0; url=/practice-engine.html">'
+        '<script>location.replace("/practice-engine.html")</script></head>'
+        '<body>Practice tests moved to the <a href="/practice-engine.html">practice engine</a>.</body></html>')
 
     eng_body = ('<div id="engine-intro" class="flex flex-col gap-2 mb-6">'
                 '<div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-text-secondary w-fit mb-1">'
-                '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>EXAM SIMULATION WORKSPACE (BETA)</div>'
+                '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>EXAM SIMULATION WORKSPACE</div>'
                 '<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Practice Engine</h1>'
-                '<p class="font-body-md text-body-md text-text-secondary max-w-2xl">The same question bank as '
-                '<a class="text-primary hover:underline" href="practice.html">Practice tests</a>, in a proctored-exam '
+                '<p class="font-body-md text-body-md text-text-secondary max-w-2xl">The full community question bank '
+                '(unique across sources, deduped at build, multi-select included) in a proctored-exam '
                 'workspace: track pills, live timer, flag-for-review, question matrix navigator, and an explanation '
                 'panel. Answer mode marks instantly; exam mode reveals answers only on demand or at the end.</p></div>'
                 '<div id="engine-app"><noscript>The practice engine needs JavaScript.</noscript></div>')
@@ -748,7 +732,7 @@ def main():
                        nav=nav_html("engine", "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza),
                        crumb=crumb("Resources", "/guide/index.html", "Practice Engine"),
                        body=eng_body, toc="", maincls="home-wrap",
-                       prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/practice.html">\u2190 Practice tests</a>'
+                       prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'
                                 '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato &amp; utkarsh1agarwal (MIT) \u00b7 CCDV-F set \u00a9 Matthew Purcell, used with attribution</div><span></span></footer>'
                                 '<script src="/site-assets/practice_engine.js"></script>')
     open(os.path.join(OUT, "practice-engine.html"), "w", encoding="utf-8").write(out)
@@ -788,7 +772,7 @@ def main():
     os.makedirs(os.path.join(OUT, "stylesheets"), exist_ok=True)
     shutil.copy(os.path.join(SRC, "stylesheets", "extra.css"), os.path.join(OUT, "stylesheets", "extra.css"))
     os.makedirs(os.path.join(OUT, "site-assets"), exist_ok=True)
-    for fn in ("site.css", "tw.js", "practice.js", "practice_engine.js"):
+    for fn in ("site.css", "tw.js", "practice_engine.js"):
         shutil.copy(os.path.join(ROOT, fn), os.path.join(OUT, "site-assets", fn))
     for sec in [s for s, _ in EXAMS] + ["guide", "certificates"]:
         sdir, odir = os.path.join(SRC, sec), os.path.join(OUT, sec)

@@ -2,6 +2,12 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-01 — Practice Engine is primary (PR)
+
+- **Deprecated `/practice.html`** (legacy page + `practice.js` deleted; the URL is now a meta-refresh redirect to the engine for old bookmarks). Nav shows a single **"Practice engine"** entry; the "(beta)" badge is gone everywhere.
+- Engine intro rewritten (no link to the retired page); home page links (noscript sample, cert table "Questions") point at `/practice-engine.html`.
+- "Cheat sheets & study" tab: dropped the 5 Amey cheat-sheet links (those pages are already listed inside each exam's own nav group — no need to duplicate). Tab now = evggzzz guide + hamzafarooq ×5 + pjsofts CCDV-P cheatsheet.
+
 ## 2026-12-01 — "Cheat sheets & study" nav tab + upstream refresh (PR)
 
 - **New single nav tab under Resources** aggregating all free skim material: evggzzz CCAO-F 7-domain guide, hamzafarooq CCAR-F per-domain cheat sheets ×5, Amey's 5 per-exam cheat sheets, pjsofts CCDV-P cheat sheet. No paywalled/external content — every item is a converted repo page.

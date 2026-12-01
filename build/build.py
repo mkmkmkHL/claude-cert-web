@@ -309,14 +309,15 @@ def pre_groups():
             groups.append({"label": label, "prefix": "preporato/" + d + "/", "pages": pages})
     return groups
 
-def nav_dropdown(items, url, label, pages, active):
+def nav_dropdown(items, url, label, pages, active, raw=None):
     items.append('<div class="nav-a nav-row nav-top%s">'
                  '<a class="nav-a-lbl" href="%s"><span>%s</span></a>'
                  '<button class="nav-x" aria-expanded="%s" title="Expand or collapse">'
                  '<span class="material-symbols-outlined text-[16px]">expand_more</span></button></div>'
                  % (" nav-active" if active else "", url, label, "true" if active else "false"))
-    items.append('<div class="nav-sub%s">' % (" open" if active else "") + "".join(
-        '<a href="%s">%s</a>' % (u, lbl) for u, lbl in pages) + "</div>")
+    items.append('<div class="nav-sub%s">' % (" open" if active else "")
+                 + (raw if raw is not None else "".join('<a href="%s">%s</a>' % (u, lbl) for u, lbl in pages))
+                 + "</div>")
 
 def _normq(s):
     return re.sub(r"[^a-z0-9]+", "", s.lower())
@@ -530,16 +531,24 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
                  % (" nav-active" if current_sec == "engine" else ""))
     items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
                  % (" nav-active" if current_sec == "certificates" else ""))
-    cheat = []
+    cheat = ""
     if evg:
-        cheat.append(("/evg/index.html", "CCAO-F 7-domain guide \u00b7 evggzzz"))
+        cheat += '<a href="/evg/index.html">CCAO-F 7-domain guide \u00b7 evggzzz</a>'
     if hamza:
-        cheat += [("/" + u, lbl) for u, lbl, _ in hamza[0]["pages"]]
+        g = hamza[0]
+        sub_open = (current_url or "").startswith("hamza/")
+        cheat += ('<div class="nav-a nav-row"><a class="nav-a-lbl" href="/%s"><span>%s</span></a>'
+                  '<button class="nav-x" aria-expanded="%s" title="Expand or collapse">'
+                  '<span class="material-symbols-outlined text-[16px]">expand_more</span></button></div>'
+                  '<div class="nav-sub%s">%s</div>'
+                  % (g["pages"][0][0], g["label"], "true" if sub_open else "false",
+                     " open" if sub_open else "",
+                     "".join('<a href="/%s">%s</a>' % (u, lbl) for u, lbl, _ in g["pages"])))
     if ccdvp:
-        cheat.append(("/ccdvp/cheatsheet.html", "CCDV-P cheat sheet \u00b7 pjsofts"))
-    nav_dropdown(items, "/evg/index.html", "Cheat sheets & study", cheat,
+        cheat += '<a href="/ccdvp/cheatsheet.html">CCDV-P cheat sheet \u00b7 pjsofts</a>'
+    nav_dropdown(items, "/evg/index.html", "Cheat sheets & study", None,
                  (current_url or "").startswith(("evg/", "hamza/"))
-                 or (current_url or "").endswith(("cheat-sheet.html", "cheatsheet.html")))
+                 or (current_url or "").endswith(("cheat-sheet.html", "cheatsheet.html")), raw=cheat)
     items.append('<a class="nav-a" href="/index.html#sources"><span>Sources &amp; references</span></a>')
     return "\n".join(items)
 

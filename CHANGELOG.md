@@ -2,6 +2,12 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-01 — "Cheat sheets & study" nav tab + upstream refresh (PR)
+
+- **New single nav tab under Resources** aggregating all free skim material: evggzzz CCAO-F 7-domain guide, hamzafarooq CCAR-F per-domain cheat sheets ×5, Amey's 5 per-exam cheat sheets, pjsofts CCDV-P cheat sheet. No paywalled/external content — every item is a converted repo page.
+- **New sources wired** (pages only, no bank change): `evggzzz/ccao-f-guide` (CC BY 4.0 → `/evg/`, `evg_groups()`) and `hamzafarooq/claude-certified-architect` (MIT → `/hamza/`, `hamza_groups()`, labels parsed from H1). Private mirrors `claude-cert-evggzzz-ccao-f-guide` (upstream default branch is `master`) and `claude-cert-hamza-architect-cheats` with daily sync.
+- Upstream pulls: Amey +5 commits, vkorost +3 (incl. revision for the CCDV-F exam guide effective 7 Dec 2026) — flows to production automatically on next build; no code change needed.
+
 ## 2026-11-30 — bank 690 → 1,228: Architect deep-dive (PR)
 
 - **New source wired: utkarsh1agarwal/claude-architect-exam-guide** (MIT) — 9 original mock exams parsed by `ut_items()`: 6×60 CCAR-F + 3×70 CCAR-P. Pairs `exam-N-questions.md` with `exam-N-answers.md` (scenario/Q-number join, *(Dn)* domain tags, multi-answer "select two" support). Bank now: CCAR-F 110 → **438**, CCAR-P 110 → **320**; build reports 1,228 unique, 0 cross-source duplicates. Mirror `claude-cert-utkarsh-architect-guide` (private, daily sync) upgraded from review-holding to wired.

@@ -2,6 +2,13 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-01 — Practice Engine review mode (PR)
+
+- After exam-mode scoring, the question view no longer looks "still in the quiz": results button **"Review mistakes (N)"** enters an explicit **Review mode** (HUD badge, frozen timer, Reveal/Finish buttons replaced by **Next wrong** — cycles through *every* wrong/skipped item, wrapping — and **Back to results**; option clicks are inert).
+- Question matrix now flags outcomes after scoring in both modes: green = correct, red = wrong, amber = skipped (counts as wrong), with matching legend.
+- Gotcha fixed along the way: `start()` already had a legacy `state.done = {}` field (truthy from session start); the new flag was named `state.finished` to avoid collision — a same-name clash silently blocked all option clicks during development.
+- Verified end-to-end on a local build (puppeteer): results → review → wrong-matrix counts → 4× Next-wrong cycle → timer frozen → back to results, 0 JS errors.
+
 ## 2026-12-01 — Practice Engine is primary (PR)
 
 - **Deprecated `/practice.html`** (legacy page + `practice.js` deleted; the URL is now a meta-refresh redirect to the engine for old bookmarks). Nav shows a single **"Practice engine"** entry; the "(beta)" badge is gone everywhere.

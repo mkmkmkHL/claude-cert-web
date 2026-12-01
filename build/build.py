@@ -21,12 +21,16 @@ PRE = os.path.normpath(os.path.join(REPO, "_pre"))
 CCDVP = os.path.normpath(os.path.join(REPO, "_ccdvp"))
 GW = os.path.normpath(os.path.join(REPO, "_gw"))
 UT = os.path.normpath(os.path.join(REPO, "_ut"))
+EVG = os.path.normpath(os.path.join(REPO, "_evg"))
+HAMZA = os.path.normpath(os.path.join(REPO, "_hamza"))
 OUT = os.path.normpath(os.path.join(REPO, "_site"))
 RAY_GITHUB = "https://github.com/raybeecham/claude-certified-associate-foundations/blob/main/"
 PAU_GITHUB = "https://github.com/paullarionov/claude-certified-architect/blob/main/"
 VK_GITHUB = "https://github.com/vkorost/claude-certified-developer-guide/blob/main/"
 PRE_GITHUB = "https://github.com/preporato/claude-certification-guide/blob/main/"
 CCDVP_GITHUB = "https://github.com/pjsofts/claude-certified-developer-guide/blob/main/"
+EVG_GITHUB = "https://github.com/evggzzz/ccao-f-guide/blob/main/"
+HAMZA_GITHUB = "https://github.com/hamzafarooq/claude-certified-architect/blob/main/"
 
 EXAMS = [
     ("associate-foundations", "Associate \u2013 Foundations"),
@@ -253,6 +257,26 @@ def scan_pages(sec_dir, preferred):
     order += [f for f in files if f not in order]
     return order
 
+def evg_groups():
+    if not os.path.exists(os.path.join(EVG, "guide.md")):
+        return []
+    return [{"label": "CCAO-F study guide \u00b7 evggzzz", "prefix": "evg/",
+             "pages": [("evg/index.html", "7-domain guide (EN)", os.path.join(EVG, "guide.md"))]}]
+
+def hamza_groups():
+    d = os.path.join(HAMZA, "cheat-sheet")
+    if not os.path.isdir(d):
+        return []
+    pages = []
+    for f in sorted(os.listdir(d)):
+        if not f.startswith("domain") or not f.endswith(".md"):
+            continue
+        head = open(os.path.join(d, f), encoding="utf-8", errors="replace").readline().strip()
+        m = re.match(r"#\s*(Domain \d+)\s*[-\u2013\u2014]\s*([^:\u2013\u2014]+?)\s*:", head)
+        label = "%s \u00b7 %s" % (m.group(1), m.group(2)) if m else prettify(f[:-3])
+        pages.append(("hamza/%s.html" % f[:-3], label, os.path.join(d, f)))
+    return [{"label": "CCAR-F domain cheats \u00b7 hamzafarooq", "prefix": "hamza/", "pages": pages}]
+
 def vk_groups():
     if not os.path.isdir(VK):
         return []
@@ -470,7 +494,7 @@ def ccdvp_groups():
     return groups
 
 def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, guide_order=None,
-             vk=None, pre=None, ccdvp=None):
+             vk=None, pre=None, ccdvp=None, evg=None, hamza=None):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
              % (" nav-active" if current_sec is None else "")]
     for idx, (sec, st) in enumerate(EXAMS):
@@ -508,6 +532,19 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
                  % (" nav-active" if current_sec == "engine" else ""))
     items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
                  % (" nav-active" if current_sec == "certificates" else ""))
+    cheat = []
+    if evg:
+        cheat.append(("/evg/index.html", "CCAO-F 7-domain guide \u00b7 evggzzz"))
+    if hamza:
+        cheat += [("/" + u, lbl) for u, lbl, _ in hamza[0]["pages"]]
+    for sec, st in EXAMS:
+        if "cheat-sheet" in (exam_pages or {}).get(sec, []):
+            cheat.append(("/%s/cheat-sheet.html" % sec, "Amey cheat sheet \u00b7 " + st))
+    if ccdvp:
+        cheat.append(("/ccdvp/cheatsheet.html", "CCDV-P cheat sheet \u00b7 pjsofts"))
+    nav_dropdown(items, "/evg/index.html", "Cheat sheets & study", cheat,
+                 (current_url or "").startswith(("evg/", "hamza/"))
+                 or (current_url or "").endswith(("cheat-sheet.html", "cheatsheet.html")))
     items.append('<a class="nav-a" href="/index.html#sources"><span>Sources &amp; references</span></a>')
     return "\n".join(items)
 
@@ -624,6 +661,8 @@ def main():
     vk = vk_groups()
     pre = pre_groups()
     ccdvp = ccdvp_groups()
+    evg = evg_groups()
+    hamza = hamza_groups()
     src_specs = [(ray, RAY_GITHUB, "ray-beecham/", "Ray Beecham course",
                   "/ray-beecham/docs/index.html", "ray-beecham"),
                  (pau, PAU_GITHUB, "paullarionov/", "Architect guide \u00b7 paullarionov",
@@ -633,7 +672,11 @@ def main():
                  (pre, PRE_GITHUB, "preporato/", "Exam guides \u00b7 preporato",
                   "/preporato/ccao-f/index.html", "pre"),
                  (ccdvp, CCDVP_GITHUB, "ccdvp/", "Developer professional \u00b7 pjsofts",
-                  "/ccdvp/index.html", "ccdvp")]
+                  "/ccdvp/index.html", "ccdvp"),
+                 (evg, EVG_GITHUB, "evg/", "CCAO-F study guide \u00b7 evggzzz",
+                  "/evg/index.html", "evg"),
+                 (hamza, HAMZA_GITHUB, "hamza/", "CCAR-F domain cheats \u00b7 hamzafarooq",
+                  "/hamza/domain1.html", "hamza")]
     prefix_of = {}
     for groups, gh, prefix, sect, sect_url, sec in src_specs:
         prefix_of[sec] = prefix
@@ -657,7 +700,7 @@ def main():
     for idx, (sect, sect_url, sec, title, html, toc, outrel) in enumerate(built):
         js = "".join('<script src="/javascripts/%s"></script>' % j for j in PAGE_JS.get(outrel, []))
         out = SHELL % dict(title=title,
-                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order, vk, pre, ccdvp),
+                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza),
                            crumb=crumb(sect, sect_url, title),
                            body=html, toc=toc_html(toc), maincls="page-wrap",
                            prevnext=prevnext_html(idx, titles) + js)
@@ -670,7 +713,7 @@ def main():
     body = fix_links(body)
     h2s = re.findall(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)
     toc = [(2, i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in h2s]
-    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp), crumb="",
+    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza), crumb="",
                        body=body, toc=toc_html(toc), maincls="home-wrap",
                        prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer><script src="/javascripts/home.js"></script>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)
@@ -684,7 +727,7 @@ def main():
                  'rationales \u2014 and the order and option order are shuffled every session.</p>'
                  '<div id="practice-app" class="quiz"><noscript>The practice engine needs JavaScript.</noscript></div>')
     out = SHELL % dict(title="Practice tests",
-                       nav=nav_html("practice", "", ray, pau, exam_pages, guide_order, vk, pre),
+                       nav=nav_html("practice", "", ray, pau, exam_pages, guide_order, vk, pre, None, evg, hamza),
                        crumb=crumb("Resources", "/guide/index.html", "Practice tests"),
                        body=prac_body, toc="", maincls="page-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'
@@ -702,7 +745,7 @@ def main():
                 'panel. Answer mode marks instantly; exam mode reveals answers only on demand or at the end.</p></div>'
                 '<div id="engine-app"><noscript>The practice engine needs JavaScript.</noscript></div>')
     out = SHELL % dict(title="Practice Engine",
-                       nav=nav_html("engine", "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp),
+                       nav=nav_html("engine", "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza),
                        crumb=crumb("Resources", "/guide/index.html", "Practice Engine"),
                        body=eng_body, toc="", maincls="home-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/practice.html">\u2190 Practice tests</a>'

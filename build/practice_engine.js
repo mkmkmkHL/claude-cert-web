@@ -1,4 +1,4 @@
-/* Practice engine (Stitch workspace design): track pills, HUD, question matrix,
+﻿/* Practice engine (Stitch workspace design): track pills, HUD, question matrix,
    answer mode = instant marking + explanation panel, exam mode = answers at the end.
    Mounts on #engine-app; bank = Amey + pjsofts merged. */
 (function () {
@@ -98,8 +98,8 @@
     cnt.appendChild(count);
     var modeBox = h("div", "space-y-1");
     modeBox.appendChild(h("div", "font-label-sm text-label-sm uppercase text-text-secondary", "Mode"));
-    [["answer", "Answer mode — instant marking + explanation"],
-     ["exam", "Exam mode — scored at the end"]].forEach(function (m, i) {
+    [["answer", "Answer mode â€” instant marking + explanation"],
+     ["exam", "Exam mode â€” scored at the end"]].forEach(function (m, i) {
       var l = h("label", "flex items-center gap-2 font-body-sm text-body-sm text-on-surface cursor-pointer block");
       var r = document.createElement("input");
       r.type = "radio"; r.name = "engine-mode"; r.value = m[0]; r.className = "accent-primary-container";
@@ -127,6 +127,8 @@
   function renderResults() {
     intro(false);
     if (state.tick) clearInterval(state.tick);
+    state.finished = true;
+    state.secs = Math.floor((Date.now() - state.started) / 1000);
     var right = 0, byD = {};
     state.questions.forEach(function (it) {
       var ok = isRight(it);
@@ -167,11 +169,13 @@
     var controls = h("div", "flex gap-3");
     controls.appendChild(btn("px-4 py-2 rounded bg-primary-container text-on-primary-container font-semibold hover:opacity-95 flex items-center gap-1.5",
       "New session", function () { state = null; renderStart(); }, "restart_alt"));
-    controls.appendChild(btn("px-4 py-2 rounded bg-surface-interactive hover:bg-surface-bright text-text-primary flex items-center gap-1.5",
-      "Jump to first wrong", function () {
-        var i = state.questions.findIndex(function (it) { return !isRight(it); });
-        if (i >= 0) { state.index = i; state.review = true; render(); }
-      }, "arrow_forward"));
+    var wrongN = state.questions.filter(function (it) { return !isRight(it); }).length;
+    if (wrongN) controls.appendChild(btn("px-4 py-2 rounded bg-surface-interactive hover:bg-surface-bright text-text-primary flex items-center gap-1.5",
+      "Review mistakes (" + wrongN + ")", function () {
+        state.review = true;
+        state.index = state.questions.findIndex(function (it) { return !isRight(it); });
+        render();
+      }, "rule"));
     left.appendChild(controls);
     wrap.appendChild(left);
     wrap.appendChild(matrix());
@@ -187,7 +191,10 @@
     headRow.appendChild(t);
     box.appendChild(headRow);
     var legend = h("div", "flex items-center gap-3 text-text-secondary text-[10px] font-label-sm");
-    [["bg-tertiary", "Answered"], ["bg-primary-container", "Flagged"], ["bg-surface-container-high", "Pending"]].forEach(function (e) {
+    var graded = state.mode === "answer" || state.finished;
+    [["bg-tertiary", "Correct"], ["bg-error", "Wrong"]].concat(state.finished ? [["bg-error/40", "Skipped"]] : [])
+      .concat([["bg-primary-container", "Flagged"], ["bg-surface-container-high", "Pending"]])
+      .slice(graded ? 0 : 2).forEach(function (e) {
       var k = h("span", "flex items-center gap-1");
       k.appendChild(h("span", "w-2 h-2 rounded " + e[0]));
       k.appendChild(h("span", "", e[1]));
@@ -200,8 +207,9 @@
       var correct = answered && isRight(it);
       var cls = "h-7 rounded text-[10px] leading-none font-semibold transition-colors relative";
       if (i === state.index) cls += " bg-primary-container text-on-primary-container ring-2 ring-primary";
-      else if (state.mode === "answer" && answered) cls += correct ? " bg-tertiary-container/30 text-tertiary hover:bg-tertiary-container/50"
-                                                                   : " bg-error/30 text-[#FFB4AB] hover:bg-error/50";
+      else if (graded && answered) cls += correct ? " bg-tertiary-container/30 text-tertiary hover:bg-tertiary-container/50"
+                                                  : " bg-error/30 text-[#FFB4AB] hover:bg-error/50";
+      else if (state.finished) cls += " bg-error/15 text-[#FFB4AB]/80 hover:bg-error/30";
       else if (answered) cls += " bg-tertiary-container/30 text-tertiary hover:bg-tertiary-container/50";
       else cls += " bg-surface-container text-text-secondary hover:bg-surface-interactive";
       if (state.flags[i] && i !== state.index) cls += " bg-primary-container/30 text-primary";
@@ -263,8 +271,10 @@
     intro(false);
     if (state.review === undefined) state.review = false;
     var item = state.questions[state.index];
-    var shownAnswer = state.mode === "answer" || state.review;
-    var secs = Math.floor((Date.now() - state.started) / 1000);
+    var done = !!state.finished;
+    if (done) state.review = true;
+    var shownAnswer = state.mode === "answer" || state.review || done;
+    var secs = state.secs !== undefined ? state.secs : Math.floor((Date.now() - state.started) / 1000);
     var answeredN = state.questions.filter(function (q) { return q.given !== null; }).length;
     var flaggedN = Object.keys(state.flags).length;
     var isLast = state.index === state.questions.length - 1;
@@ -281,8 +291,9 @@
     var line1 = h("div", "flex items-center gap-2");
     line1.appendChild(h("span", "font-headline-sm text-headline-sm text-text-primary",
       "Question " + (state.index + 1) + " / " + state.questions.length));
-    line1.appendChild(h("span", "px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-text-secondary",
-      state.mode === "answer" ? "Answer mode" : "Exam mode"));
+    line1.appendChild(h("span", "px-2 py-0.5 rounded font-label-sm text-label-sm " +
+      (done ? "bg-primary-container/15 text-primary" : "bg-surface-container text-text-secondary"),
+      done ? "Review mode" : state.mode === "answer" ? "Answer mode" : "Exam mode"));
     var pbar = h("div", "hidden md:flex items-center gap-2 w-44");
     var bar = h("div", "flex-1 h-1 rounded-full bg-surface-container-high overflow-hidden");
     var fill = h("div", "h-full bg-primary-container rounded-full transition-all duration-300");
@@ -353,7 +364,7 @@
       body.appendChild(h("p", "font-body-md text-body-md text-on-surface", pair.text));
       b.appendChild(body);
       b.addEventListener("click", function () {
-        if (state.review) return;
+        if (state.review || state.finished) return;  // finished: session scored (done: {} is a legacy field)
         if (item.multi) {
           if (state.mode === "answer" && item.given !== null) return;
           var k = item.sel.indexOf(i);
@@ -374,6 +385,17 @@
     if (state.index > 0) leftB.appendChild(btn("px-4 py-2 rounded bg-surface-interactive hover:bg-surface-bright text-text-primary font-body-sm text-body-sm flex items-center gap-1.5", "Previous", function () { state.index--; render(); }, "arrow_back"));
     foot.appendChild(leftB);
     var rightB = h("div", "flex items-center gap-2");
+    if (done) {
+      rightB.appendChild(btn("px-4 py-2 rounded bg-surface-interactive hover:bg-surface-bright text-text-primary font-body-sm text-body-sm flex items-center gap-1.5",
+        "Next wrong", function () {
+          var w = [], n = state.questions.length;
+          for (var k = 1; k <= n; k++) { var j = (state.index + k) % n; if (!isRight(state.questions[j])) { w.push(j); break; } }
+          if (w.length) state.index = w[0]; else renderResults();
+          render();
+        }, "arrow_forward"));
+      rightB.appendChild(btn("px-5 py-2 rounded bg-primary-container text-on-primary-container font-semibold hover:opacity-95 flex items-center gap-1.5 font-body-sm text-body-sm",
+        "Back to results", function () { renderResults(); }, "analytics"));
+    } else {
     if (state.mode === "exam") {
       rightB.appendChild(btn("px-4 py-2 rounded bg-surface-container hover:bg-surface-interactive text-text-primary font-body-sm text-body-sm flex items-center gap-1.5",
         state.review ? "Hide answer" : "Reveal answer", function () { state.review = !state.review; render(); }, "visibility"));
@@ -389,6 +411,7 @@
       nextLabel, function () {
         if (isLast) renderResults(); else { state.review = false; state.index++; render(); }
       }, isLast ? "done_all" : "arrow_forward"));
+    }
     foot.appendChild(rightB);
     card.appendChild(foot);
     left.appendChild(card);
@@ -415,7 +438,7 @@
     mount.appendChild(wrap);
 
     if (state.tick) clearInterval(state.tick);
-    state.tick = setInterval(function () {
+    if (!done) state.tick = setInterval(function () {
       var s = Math.floor((Date.now() - state.started) / 1000);
       tspan.textContent = fmt(s);
     }, 1000);

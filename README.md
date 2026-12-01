@@ -35,10 +35,10 @@ Assets: `question-bank.json` (Amey, as-is) + `question-bank-ccdvp.json` + `quest
 
 **Governance: any bank addition ships only via a pull request the owner reviews and merges manually** (quality gates in `CONTEXT.md`: exam-domain aligned, rationale per question, no dumps).
 
-## Practice pages
+## Practice
 
-- `/practice.html` — exam + count + mode picker; Answer mode (instant marking + rationale) or quiz mode (scored at the end, per-domain breakdown, 80% pass line). Single-answer items only.
-- `/practice-engine.html` (beta) — exam-workstation UI: one-line HUD, timer, flags, question matrix (capped height), Domain Readiness meters, explanations panel; supports **multi-select** items (toggle choices + Check answer; exact-set grading).
+- `/practice-engine.html` — the practice page: exam-workstation UI with one-line HUD, timer, flags, question matrix (capped height), Domain Readiness meters, explanations panel; supports **multi-select** items (toggle choices + Check answer; exact-set grading); Answer mode marks instantly, exam mode scores at the end (80% pass line, per-domain breakdown).
+- `/practice.html` — deprecated 2026-12-01, redirects to the engine (kept for old bookmarks).
 
 ## How it works
 

@@ -130,6 +130,8 @@ def read_md(path):
             title = t.group(1).strip()
         text = text[m.end():]
     html = fix_links(render_blocks(text.splitlines()))
+    # companion-PDF links are dropped site-wide (asset is not shipped)
+    html = re.sub(r'<a[^>]*href="[^"]*companion[^"]*\.pdf"[^>]*>(.*?)</a>', r'\1', html, flags=re.S)
     html = re.sub(r'<a class="headerlink"[^>]*>.*?</a>', "", html, flags=re.S)
     if not title:
         t = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
@@ -804,6 +806,9 @@ def main():
 
     for d in ("assets", "javascripts"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
+    pdf = os.path.join(OUT, "assets", "claude-certifications-companion.pdf")
+    if os.path.exists(pdf):
+        os.remove(pdf)
     import json as _json
     seenq = set()
     abjp = os.path.join(SRC, "assets", "question-bank.json")
@@ -826,6 +831,14 @@ def main():
     print("question bank: %d unique (amey %d + ccdvp %d/%d + extra %d/%d; %d duplicate(s) dropped)"
           % (n_amey + len(ccdvp) + len(extra), n_amey, len(ccdvp), len(conv0), len(extra), len(extra0),
              len(conv0) + len(extra0) - len(ccdvp) - len(extra)))
+    hjs = os.path.join(OUT, "javascripts", "home.js")
+    if os.path.exists(hjs):  # upstream widget: point its CTA at our engine, refresh stale count
+        h = open(hjs, encoding="utf-8").read()
+        h = h.replace('more.href = "guide/quiz.html"', 'more.href = "https://claude-cert-888.vercel.app/practice-engine.html"')
+        h = re.sub(r"\d[\d,]* questions across the five certifications",
+                   "{:,} questions across the five certifications".format(n_amey + len(ccdvp) + len(extra)), h)
+        open(hjs, "w", encoding="utf-8").write(h)
+
     if ccdvp:
         bank = {"exams": {"developer-professional": {"title": "Claude Certified Developer \u2013 Professional",
                                                      "count": len(ccdvp)}},

@@ -13,4 +13,5 @@ git clone --depth 1 https://github.com/gwythyr/ccdv-practice-exam.git _gw
 git clone --depth 1 https://github.com/utkarsh1agarwal/claude-architect-exam-guide.git _ut
 git clone --depth 1 https://github.com/evggzzz/ccao-f-guide.git _evg
 git clone --depth 1 https://github.com/hamzafarooq/claude-certified-architect.git _hamza
+git clone --depth 1 --branch gh-pages https://github.com/Laverde97/claude-certification-hub.git _hub
 .venv/bin/python build/build.py

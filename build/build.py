@@ -826,6 +826,14 @@ def main():
     print("question bank: %d unique (amey %d + ccdvp %d/%d + extra %d/%d; %d duplicate(s) dropped)"
           % (n_amey + len(ccdvp) + len(extra), n_amey, len(ccdvp), len(conv0), len(extra), len(extra0),
              len(conv0) + len(extra0) - len(ccdvp) - len(extra)))
+    hjs = os.path.join(OUT, "javascripts", "home.js")
+    if os.path.exists(hjs):  # upstream widget: point its CTA at our engine, refresh stale count
+        h = open(hjs, encoding="utf-8").read()
+        h = h.replace('more.href = "guide/quiz.html"', 'more.href = "/practice-engine.html"')
+        h = re.sub(r"\d[\d,]* questions across the five certifications",
+                   "{:,} questions across the five certifications".format(n_amey + len(ccdvp) + len(extra)), h)
+        open(hjs, "w", encoding="utf-8").write(h)
+
     if ccdvp:
         bank = {"exams": {"developer-professional": {"title": "Claude Certified Developer \u2013 Professional",
                                                      "count": len(ccdvp)}},

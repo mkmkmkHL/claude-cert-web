@@ -16,7 +16,7 @@ Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATI
 | Vercel project | `claude-cert-mk` (team `mkmkmk3`, user `mkwork1994-8428`, id `prj_vvbqTix9TtvBdO8TRsBf47i04Urb`) | Auto-builds on every push to `main`. |
 | Production URLs | `claude-cert-mk-mkmkmk3.vercel.app`, `claude-cert-theta.vercel.app` | Same deployment. |
 | Content sources (public, cloned at build time) | see table below | Input content. |
-| Private mirrors (GitHub `mkmkmkHL/claude-cert-*`) | each has `sync-upstream.yml` (daily merge from upstream) | Backups/notes workspace (ameythakur, raybeecham, vkorost, paullarionov, preporato, pjsofts-developer-professional, jakekelley, mrkindly, gwythyr-ccdv-practice, utkarsh-architect-guide, evggzzz-ccao-f-guide, hamza-architect-cheats, + review-holding olivieralter-architect-foundations). The site does NOT read them — it clones the public upstreams (Vercel cannot clone private repos anonymously). |
+| Private mirrors (GitHub `mkmkmkHL/claude-cert-*`) | each has `sync-upstream.yml` (daily merge from upstream) | Backups/notes workspace (ameythakur, raybeecham, vkorost, paullarionov, preporato, pjsofts-developer-professional, jakekelley, mrkindly, gwythyr-ccdv-practice, utkarsh-architect-guide, evggzzz-ccao-f-guide, hamza-architect-cheats, laverde97-cert-hub, + review-holding olivieralter-architect-foundations). The site does NOT read them — it clones the public upstreams (Vercel cannot clone private repos anonymously). |
 | Superseded repo | `mkmkmkHL/claude-cert-website` | Older copy of this pipeline. Delete when no longer needed. |
 
 ## Content sources (fetched fresh on every build)
@@ -31,8 +31,9 @@ Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATI
 | `/ccdvp/…` (11 pages) | `pjsofts/claude-certified-developer-guide` | CCDV-P (new track, effective Nov 2026): overview/study-plan/cheatsheet + 8 domain notes. Its `exam/questions.json` (all 41 items, incl. 8 multi-select flagged `multi` + `answers`) is converted at build into `/assets/question-bank-ccdvp.json`; Practice Engine is the single practice page (multi-select supported) — deprecated 2026-12-01: `/practice.html` is now a redirect stub; engine is primary, no longer beta. |
 | `/evg/…` (1 page) | `evggzzz/ccao-f-guide` | CCAO-F 7-domain study guide (CC BY 4.0), `guide.md` only (skip `.ja` translations). Shown under the "Cheat sheets & study" nav tab. |
 | `/hamza/…` (5 pages) | `hamzafarooq/claude-certified-architect` | CCAR-F per-domain cheat sheets (MIT), `cheat-sheet/domain1-5.md`, labels parsed from H1. Shown under the "Cheat sheets & study" nav tab. |
+| `/hub/…` (160 pages) | `Laverde97/claude-certification-hub` | CCAR-F lesson library, no license → attribution only. Consumed as the BUILT `gh-pages` branch (`git clone --branch gh-pages`): source .qmd files pull 400+ code includes from a `_generated/` tree that is not committed, so only the rendered pages are complete. `read_hub()` extracts `<main class="content">`, strips quarto chrome/scripts, rewrites `/…` links under `/hub/`; `hub_groups()` = one nav group per exam domain. Upstream regenerates gh-pages on their side → nightly picks changes up. |
 
-Total ~291 pages. Five certifications now: Associate–F, Developer–F, Developer–P (CCDV-P), Architect–F, Architect–P. `build/build.py` rewrites all internal links; links to files we don't ship are externalized to GitHub.
+Total ~469 pages. Five certifications now: Associate–F, Developer–F, Developer–P (CCDV-P), Architect–F, Architect–P. `build/build.py` rewrites all internal links; links to files we don't ship are externalized to GitHub.
 
 Amey added the `developer-professional` track 2026-11-29 (README/cheat-sheet/notes/practice-questions/3 mock exams + 70 bank Qs). His pages appear automatically (dynamic scan); the old CCDV-P nav shortcut in `nav_html` self-disables when his pages exist. pjsofts remains wired below his section as `/ccdvp/`.
 

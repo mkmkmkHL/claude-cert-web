@@ -2,6 +2,14 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-08 — CCAR-F lesson library wired: Laverde97 hub (PR)
+
+- **New source: Laverde97/claude-certification-hub** (no license → attribution only, owner-approved). 160 pages: a complete CCAR-F lesson library (5 domain groups × task-statement units × lessons with exercises/solutions/flashcards). Shown in a new nav block **"CCAR-F lesson library · Laverde97"** inside Architect – Foundations + Sources card on home.
+- Consumed as the **built `gh-pages` branch** (`build.sh` clones `--branch gh-pages`): the repo's `.qmd` sources `{{< include >}}` ~420 code/scenario snippets from a `_generated/` tree that the author never commits, so raw sources render with holes; the rendered pages are the complete artifact. `read_hub()` extracts `<main class="content">` into our shell (title-block, quarto scripts/styles, back-to-top stripped; absolute links remapped under `/hub/`); relative page links resolve 1:1 because the output mirrors the branch layout.
+- Verified: full build green (bank still 1,228), 0 broken absolute AND relative links across all 160 hub pages, quarto chrome gone, nav block + home card render.
+- Private mirror `claude-cert-laverde97-cert-hub` created (upstream copies of main + gh-pages). Its `sync-upstream.yml` is staged locally but not pushed — current gh token lacks the `workflow` scope (needs `gh auth refresh-s -s workflow`).
+- Park list updated by sweep: dangeabunea (GPL), dwarakaprasad + dnettleship (no license, unreviewed), Magrathea (third-party commercial funnel content), gcjk768 (no study content).
+
 ## 2026-12-01 — Practice Engine review mode (PR)
 
 - After exam-mode scoring, the question view no longer looks "still in the quiz": results button **"Review mistakes (N)"** enters an explicit **Review mode** (HUD badge, frozen timer, Reveal/Finish buttons replaced by **Next wrong** — cycles through *every* wrong/skipped item, wrapping — and **Back to results**; option clicks are inert).

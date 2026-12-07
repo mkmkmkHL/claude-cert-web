@@ -23,6 +23,7 @@ GW = os.path.normpath(os.path.join(REPO, "_gw"))
 UT = os.path.normpath(os.path.join(REPO, "_ut"))
 EVG = os.path.normpath(os.path.join(REPO, "_evg"))
 HAMZA = os.path.normpath(os.path.join(REPO, "_hamza"))
+HUB = os.path.normpath(os.path.join(REPO, "_hub"))
 OUT = os.path.normpath(os.path.join(REPO, "_site"))
 RAY_GITHUB = "https://github.com/raybeecham/claude-certified-associate-foundations/blob/main/"
 PAU_GITHUB = "https://github.com/paullarionov/claude-certified-architect/blob/main/"
@@ -31,6 +32,7 @@ PRE_GITHUB = "https://github.com/preporato/claude-certification-guide/blob/main/
 CCDVP_GITHUB = "https://github.com/pjsofts/claude-certified-developer-guide/blob/main/"
 EVG_GITHUB = "https://github.com/evggzzz/ccao-f-guide/blob/main/"
 HAMZA_GITHUB = "https://github.com/hamzafarooq/claude-certified-architect/blob/main/"
+HUB_GITHUB = "https://github.com/Laverde97/claude-certification-hub/blob/gh-pages/"
 
 EXAMS = [
     ("associate-foundations", "Associate \u2013 Foundations"),
@@ -256,6 +258,55 @@ def scan_pages(sec_dir, preferred):
     order = [f for f in preferred if f in files]
     order += [f for f in files if f not in order]
     return order
+
+def read_hub(path):
+    # Laverde97 hub: extract the built Quarto page (gh-pages branch) into our shell.
+    raw = open(path, encoding="utf-8").read()
+    m = re.search(r'<div class="quarto-title"[^>]*>(.*?)</div>', raw, re.S)
+    title = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else os.path.basename(path)
+    mm = re.search(r'<main class="content"[^>]*>(.*?)</main>', raw, re.S)
+    body = mm.group(1) if mm else raw
+    body = re.sub(r'<header id="title-block-header".*?</header>', "", body, flags=re.S)
+    body = re.sub(r"<(script|style)\b.*?</\1>", "", body, flags=re.S)
+    body = re.sub(r'<a[^>]*quarto-back-to-top[^>]*>.*?</a>', "", body, flags=re.S)
+    body = body.replace('href="/', 'href="/hub/')
+    toc = re.findall(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', body, re.S)
+    return title, body, toc
+
+def hub_groups():
+    base = os.path.join(HUB, "en", "certifications", "ccar-f")
+    if not os.path.isdir(base):
+        return []
+    groups = []
+    for dd in sorted(os.listdir(os.path.join(base, "domains"))):
+        dpath = os.path.join(base, "domains", dd)
+        if not os.path.isdir(dpath):
+            continue
+        num, _, rest = dd.partition("-")
+        pages = []
+        dindex = os.path.join(dpath, "index.html")
+        if os.path.exists(dindex):
+            pages.append(("hub/en/certifications/ccar-f/domains/%s/index.html" % dd,
+                          "D%s \u00b7 Domain overview" % num.lstrip("0"), dindex))
+        for t in sorted(os.listdir(dpath)):
+            tpath = os.path.join(dpath, t)
+            if not os.path.isdir(tpath):
+                continue
+            tm = re.match(r"ts-(\d+)-(\d+)-(.*)", t)
+            tno = "%s.%s" % (tm.group(1), tm.group(2)) if tm else ""
+            for f in sorted(os.listdir(tpath)):
+                if not f.endswith(".html"):
+                    continue
+                stem = f[:-5]
+                label = "%s \u00b7 %s" % (tno, "Unit overview" if stem == "index"
+                                         else prettify(re.sub(r"^\d+-", "", stem)))
+                pages.append(("hub/en/certifications/ccar-f/domains/%s/%s/%s.html" % (dd, t, stem),
+                              label, os.path.join(tpath, f)))
+        if pages:
+            groups.append({"label": "D%s \u00b7 %s" % (num.lstrip("0"), prettify(rest)),
+                           "prefix": "hub/en/certifications/ccar-f/domains/" + dd + "/",
+                           "pages": pages})
+    return groups
 
 def evg_groups():
     if not os.path.exists(os.path.join(EVG, "guide.md")):
@@ -495,7 +546,7 @@ def ccdvp_groups():
     return groups
 
 def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, guide_order=None,
-             vk=None, pre=None, ccdvp=None, evg=None, hamza=None):
+             vk=None, pre=None, ccdvp=None, evg=None, hamza=None, hub=None):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
              % (" nav-active" if current_sec is None else "")]
     for idx, (sec, st) in enumerate(EXAMS):
@@ -519,6 +570,8 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
             nav_groups_block(items, ccdvp, current_url, "Developer professional \u00b7 pjsofts")
         if idx == 3 and pau:
             nav_groups_block(items, pau, current_url, "Architect guide \u00b7 paullarionov")
+        if idx == 3 and hub:
+            nav_groups_block(items, hub, current_url, "CCAR-F lesson library \u00b7 Laverde97")
         if idx == 4 and pre:
             nav_groups_block(items, pre, current_url, "Exam guides \u00b7 preporato")
     items.append('<div class="nav-sec">Resources</div>')
@@ -667,6 +720,7 @@ def main():
     ccdvp = ccdvp_groups()
     evg = evg_groups()
     hamza = hamza_groups()
+    hub = hub_groups()
     src_specs = [(ray, RAY_GITHUB, "ray-beecham/", "Ray Beecham course",
                   "/ray-beecham/docs/index.html", "ray-beecham"),
                  (pau, PAU_GITHUB, "paullarionov/", "Architect guide \u00b7 paullarionov",
@@ -680,7 +734,9 @@ def main():
                  (evg, EVG_GITHUB, "evg/", "CCAO-F study guide \u00b7 evggzzz",
                   "/evg/index.html", "evg"),
                  (hamza, HAMZA_GITHUB, "hamza/", "CCAR-F domain cheats \u00b7 hamzafarooq",
-                  "/hamza/domain1.html", "hamza")]
+                  "/hamza/domain1.html", "hamza"),
+                 (hub, HUB_GITHUB, "hub/", "CCAR-F lesson library \u00b7 Laverde97 (attribution)",
+                  "/hub/en/certifications/ccar-f/domains/01-agentic-architecture/index.html", "hub")]
     prefix_of = {}
     for groups, gh, prefix, sect, sect_url, sec in src_specs:
         prefix_of[sec] = prefix
@@ -695,7 +751,7 @@ def main():
 
     built = []
     for src, outrel, sect, sect_url, sec, grp, gh in pages:
-        title, html, toc = read_md(src)
+        title, html, toc = read_hub(src) if sec == "hub" else read_md(src)
         if grp:
             html = externalize(html, outrel, included, gh, prefix_of[sec])
         built.append((sect, sect_url, sec, title, html, toc, outrel))
@@ -704,7 +760,7 @@ def main():
     for idx, (sect, sect_url, sec, title, html, toc, outrel) in enumerate(built):
         js = "".join('<script src="/javascripts/%s"></script>' % j for j in PAGE_JS.get(outrel, []))
         out = SHELL % dict(title=title,
-                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza),
+                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza, hub),
                            crumb=crumb(sect, sect_url, title),
                            body=html, toc=toc_html(toc), maincls="page-wrap",
                            prevnext=prevnext_html(idx, titles) + js)
@@ -717,7 +773,7 @@ def main():
     body = fix_links(body)
     h2s = re.findall(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)
     toc = [(2, i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in h2s]
-    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza), crumb="",
+    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza, hub), crumb="",
                        body=body, toc=toc_html(toc), maincls="home-wrap",
                        prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer><script src="/javascripts/home.js"></script>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)
@@ -738,7 +794,7 @@ def main():
                 'panel. Answer mode marks instantly; exam mode reveals answers only on demand or at the end.</p></div>'
                 '<div id="engine-app"><noscript>The practice engine needs JavaScript.</noscript></div>')
     out = SHELL % dict(title="Practice Engine",
-                       nav=nav_html("engine", "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza),
+                       nav=nav_html("engine", "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza, hub),
                        crumb=crumb("Resources", "/guide/index.html", "Practice Engine"),
                        body=eng_body, toc="", maincls="home-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'

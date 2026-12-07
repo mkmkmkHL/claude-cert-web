@@ -633,7 +633,7 @@ SHELL = """<!DOCTYPE html><html lang="en"><head>
 <input id="nav-search" class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder-text-secondary focus:outline-none w-full" placeholder="Filter pages" type="text"></div>
 <button id="theme-toggle" class="hbtn" title="Toggle dark / light theme" aria-label="Toggle dark or light theme"><span class="material-symbols-outlined text-[18px]">dark_mode</span></button>
 <button id="toggle-toc" class="hbtn"><span class="material-symbols-outlined text-[18px] text-primary">toc</span><span class="hidden sm:inline">Contents</span></button>
-<a class="hbtn" href="https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS" rel="noopener" target="_blank"><span class="material-symbols-outlined text-[18px]">code</span><span class="hidden sm:inline">GitHub</span></a></div></header>
+<a class="hbtn" href="https://github.com/mkmkmkHL/claude-cert-web" rel="noopener" target="_blank"><span class="material-symbols-outlined text-[18px]">code</span><span class="hidden sm:inline">GitHub</span></a></div></header>
 <main class="pt-16 min-h-screen" id="main-content"><div class="%(maincls)s">
 %(crumb)s<article class="prose">%(body)s</article></div>
 %(prevnext)s</main></div>
@@ -693,7 +693,7 @@ def prevnext_html(idx, titles):
         if 0 <= i < len(titles):
             return '<a class="pn-link %s" href="/%s">%s</a>' % (cls, titles[i][1], txt % titles[i][0])
         return "<span></span>"
-    return ('<footer class="pn">%s<div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div>%s</footer>'
+    return ('<footer class="pn">%s<div class="pn-mid">Unofficial study hub \u00b7 content \u00a9 its authors (see Sources)</div>%s</footer>'
             % (side(idx - 1, "\u2190 %s", "pn-prev"), side(idx + 1, "%s \u2192", "pn-next")))
 
 def main():
@@ -775,7 +775,7 @@ def main():
     toc = [(2, i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in h2s]
     out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza, hub), crumb="",
                        body=body, toc=toc_html(toc), maincls="home-wrap",
-                       prevnext='<footer class="pn"><span></span><div class="pn-mid">Private study mirror \u00b7 content \u00a9 Amey Thakur &amp; Ray Beecham (MIT)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer><script src="/javascripts/home.js"></script>')
+                       prevnext='<footer class="pn"><span></span><div class="pn-mid">Unofficial study hub \u00b7 content \u00a9 its authors (see Sources)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer><script src="/javascripts/home.js"></script>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)
 
     open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(

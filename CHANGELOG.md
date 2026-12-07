@@ -2,6 +2,12 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-08 — Site goes public: landing revamp + curator README (PR)
+
+- Repo `mkmkmkHL/claude-cert-web` is now **PUBLIC**. The hub presents itself as a curator, not an author: hero rewritten (stats badge 1,228 questions / 12 sources / refreshed nightly, new "How this hub works" panel), Amey-note callout removed from the hero, and Amey links there/quick-jump/feedback now point at **this** repo (header GitHub button too). Original authors keep full credit on the Sources section + per-page footers ("Unofficial study hub · content © its authors").
+- README: curator statement (personal study repack, no commercial agenda, all rights with the named authors, takedown-request note) + explicit clone list with links + a deploy-history snapshot block (markers `<!-- deploys:begin/end -->`) that `deploy-log.yml` now refreshes along with DEPLOYS.md.
+- CONTEXT: repo marked PUBLIC; gwythyr + Laverde97 (no-license sources) accepted by owner for the public site, honour takedowns immediately.
+
 ## 2026-12-08 — CCAR-F lesson library wired: Laverde97 hub (PR)
 
 - **New source: Laverde97/claude-certification-hub** (no license → attribution only, owner-approved). 160 pages: a complete CCAR-F lesson library (5 domain groups × task-statement units × lessons with exercises/solutions/flashcards). Shown in a new nav block **"CCAR-F lesson library · Laverde97"** inside Architect – Foundations + Sources card on home.

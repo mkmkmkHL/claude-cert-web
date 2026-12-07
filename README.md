@@ -1,8 +1,10 @@
 # claude-cert-web
 
-Private all-in-1 study site for Anthropic Claude certifications. This repo is an **overlay**: it mirrors Amey Thakur's certification site (his repo is his website), wraps it in a custom Stitch-designed shell (dark/light theme, collapsible nav, search), and compiles extra course add-ons on top. Nothing is vendored — every build re-clones the public upstreams, so their updates flow in automatically (push or nightly rebuild).
+Public all-in-1 study site for Anthropic Claude certifications. **I (mkmkmkHL) did not write the study content** — this repo only *repacks* it: it mirrors [Amey Thakur's certification site](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS) (his repo is his website), wraps everything in a custom Stitch-designed shell (dark/light theme, collapsible nav, search, practice engine), and compiles community add-ons on top. Nothing is vendored — every build re-clones the public upstreams listed below, so the original creators' updates flow in automatically (push or nightly rebuild). Run purely for personal study: no ads, no paywall, no commercial or profit agenda. All content and trademarks belong to their respective authors and Anthropic.
 
-Five certifications: Associate–F, Developer–F, Developer–P (CCDV-P, effective Nov 2026), Architect–F, Architect–P. Amey added his `developer-professional` track on Nov 29 — that tab is now his full section (guide, cheat sheet, notes, 3 mock exams); the pjsofts guide still ships underneath it at `/ccdvp/`.
+Cloned at build time — the original content creators, each credited on the site's Sources page: [Amey-Thakur/CLAUDE-CERTIFICATIONS](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS) · [raybeecham/claude-certified-associate-foundations](https://github.com/raybeecham/claude-certified-associate-foundations) · [vkorost/claude-certified-developer-guide](https://github.com/vkorost/claude-certified-developer-guide) · [pjsofts/claude-certified-developer-guide](https://github.com/pjsofts/claude-certified-developer-guide) · [paullarionov/claude-certified-architect](https://github.com/paullarionov/claude-certified-architect) · [preporato/claude-certification-guide](https://github.com/preporato/claude-certification-guide) · [gwythyr/ccdv-practice-exam](https://github.com/gwythyr/ccdv-practice-exam) · [utkarsh1agarwal/claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide) · [evggzzz/ccao-f-guide](https://github.com/evggzzz/ccao-f-guide) · [hamzafarooq/claude-certified-architect](https://github.com/hamzafarooq/claude-certified-architect) · [Laverde97/claude-certification-hub](https://github.com/Laverde97/claude-certification-hub). If you are one of these authors and would prefer different attribution or removal here, please open an issue.
+
+Five certifications: Associate–F, Developer–F, Developer–P (CCDV-P, effective Nov 2026), Architect–F, Architect–P.
 
 ## Content sources (cloned at build time)
 
@@ -48,9 +50,15 @@ Assets: `question-bank.json` (Amey, as-is) + `question-bank-ccdvp.json` + `quest
 - Theming: design tokens as CSS variables in `build/site.css` (`:root` light, `html[data-theme=dark]` warm charcoal); toggle in the top bar; `build/tw.js` maps Tailwind colors to the tokens. Design spec: `build/DESIGN.md`.
 - `vercel.json` — `bash build/build.sh`, output `_site/`; `ignoreCommand` skips rebuilds for deploy-log commits.
 
-## Deploy & tracking
+## Deploy & history log
 
-Vercel project `claude-cert-mk` ← git integration, production = `main`. Push to main → live in ~1 min. Nightly `.github/workflows/daily-rebuild.yml` fires the Vercel deploy hook to refresh upstream content. `.github/workflows/deploy-log.yml` mirrors every Vercel deployment (commit heading + URL) into **`DEPLOYS.md`** (needs repo secret `DEPLOYLOG` = Vercel API token).
+Vercel project `claude-cert-mk` ← git integration, production = `main`. Push to main → live in ~1 min. Nightly `.github/workflows/daily-rebuild.yml` fires the Vercel deploy hook to refresh upstream content. `.github/workflows/deploy-log.yml` mirrors every Vercel deployment into [DEPLOYS.md](DEPLOYS.md) and refreshes the snapshot below (needs repo secret `DEPLOYLOG` = Vercel API token).
+
+<!-- deploys:begin -->
+| When | Commit | Target / URL |
+|---|---|---|
+| _(auto-generated snapshot of the latest deployments — see DEPLOYS.md for the full list)_ |
+<!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)
 

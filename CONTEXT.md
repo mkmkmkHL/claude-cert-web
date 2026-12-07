@@ -12,7 +12,7 @@ Design philosophy: **overlay over Amey's site**. `Amey-Thakur/CLAUDE-CERTIFICATI
 
 | Thing | Where | Role |
 |---|---|---|
-| This repo | `mkmkmkHL/claude-cert-web` (private, branch `main`) | Frontend + build pipeline. Connected to Vercel. |
+| This repo | `mkmkmkHL/claude-cert-web` (PUBLIC since 2026-12-08, branch `main`) | Frontend + build pipeline. Connected to Vercel. |
 | Vercel project | `claude-cert-mk` (team `mkmkmk3`, user `mkwork1994-8428`, id `prj_vvbqTix9TtvBdO8TRsBf47i04Urb`) | Auto-builds on every push to `main`. |
 | Production URLs | `claude-cert-mk-mkmkmk3.vercel.app`, `claude-cert-theta.vercel.app` | Same deployment. |
 | Content sources (public, cloned at build time) | see table below | Input content. |
@@ -55,7 +55,7 @@ Frontend = Tailwind CDN + `build/tw.js` token config + `build/site.css` (hand-wr
 
 Merged practice bank (regenerated every build → always current with upstreams): Amey 390 (5 certs) + pjsofts CCDV-P 41 (33 single + 8 multi) + raybeecham 56 + preporato 150 + gwythyr 53 (CCDV-F, questions by Matthew Purcell) + utkarsh1agarwal 570 (MIT, 9 architect mock exams parsed by `ut_items()`) = **1,228 Qs** across the five exams (build-dedupe may drop overlaps; current drop: 0). Files: `question-bank.json` (Amey, copied as-is), `question-bank-ccdvp.json` and `question-bank-extra.json` (both converted by `build.py`). `build.py` dedupes everything against the Amey bank first (`_normq`/`dedup_list`: case/punctuation-insensitive stem match, first source wins) and logs `question bank: N unique … dropped` each build — never add a source that duplicates existing items without expecting the duplicate to be dropped.
 
-**Rule: any addition to the question bank ships only via a pull request that the owner reviews and merges manually.** Quality gates before proposing: exam-domain aligned, rationale per question, plausible distractors, no exam dumps (paraphrased community items only), no duplicate-of-duplicate padding. Candidate repos awaiting review (not yet wired): `OlivierAlter/Claude-Certified-Architect-Foundations-Certification-Exam` (77 CCAR-F scenario Qs, single md, no license), `EnkrateiaLucca/claude-dev-cert-prep` (13 original CCDV-F). `gwythyr/ccdv-practice-exam` has no LICENSE file: private-site use with author credit only.
+**Rule: any addition to the question bank ships only via a pull request that the owner reviews and merges manually.** Quality gates before proposing: exam-domain aligned, rationale per question, plausible distractors, no exam dumps (paraphrased community items only), no duplicate-of-duplicate padding. Candidate repos awaiting review (not yet wired): `OlivierAlter/Claude-Certified-Architect-Foundations-Certification-Exam` (77 CCAR-F scenario Qs, single md, no license), `EnkrateiaLucca/claude-dev-cert-prep` (13 original CCDV-F). `gwythyr/ccdv-practice-exam` has no LICENSE file: author credit only — same for Laverde97 hub. Owner accepted both for this site even after it went public (2026-12-08); honour any takedown request immediately.
 
 ## Refresh / deploy triggers
 

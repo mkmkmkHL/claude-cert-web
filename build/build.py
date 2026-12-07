@@ -130,6 +130,8 @@ def read_md(path):
             title = t.group(1).strip()
         text = text[m.end():]
     html = fix_links(render_blocks(text.splitlines()))
+    # companion-PDF links are dropped site-wide (asset is not shipped)
+    html = re.sub(r'<a[^>]*href="[^"]*companion[^"]*\.pdf"[^>]*>(.*?)</a>', r'\1', html, flags=re.S)
     html = re.sub(r'<a class="headerlink"[^>]*>.*?</a>', "", html, flags=re.S)
     if not title:
         t = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
@@ -804,6 +806,9 @@ def main():
 
     for d in ("assets", "javascripts"):
         shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d))
+    pdf = os.path.join(OUT, "assets", "claude-certifications-companion.pdf")
+    if os.path.exists(pdf):
+        os.remove(pdf)
     import json as _json
     seenq = set()
     abjp = os.path.join(SRC, "assets", "question-bank.json")

@@ -829,7 +829,7 @@ def main():
     hjs = os.path.join(OUT, "javascripts", "home.js")
     if os.path.exists(hjs):  # upstream widget: point its CTA at our engine, refresh stale count
         h = open(hjs, encoding="utf-8").read()
-        h = h.replace('more.href = "guide/quiz.html"', 'more.href = "/practice-engine.html"')
+        h = h.replace('more.href = "guide/quiz.html"', 'more.href = "https://claude-cert-888.vercel.app/practice-engine.html"')
         h = re.sub(r"\d[\d,]* questions across the five certifications",
                    "{:,} questions across the five certifications".format(n_amey + len(ccdvp) + len(extra)), h)
         open(hjs, "w", encoding="utf-8").write(h)

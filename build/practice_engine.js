@@ -12,6 +12,38 @@
   var ORDER = ["associate-foundations", "developer-foundations", "developer-professional",
                "architect-foundations", "architect-professional"];
 
+  var CASES = {
+    "associate-foundations": [
+      { when: /prompt|task execution/i, who: "You are Maya, an insurance claims processor who has just been given Claude to draft claim-status emails.", kit: "Your toolkit: Claude chat in the browser, your company email template library, and a manager who checks every word.", where: "Week one of the pilot. Your team lead asked you to make the claim-status emails faster without changing their legal wording." },
+      { when: /prompt|task execution/i, who: "You are Diego, a high-school history teacher preparing weekly document-based questions.", kit: "Your toolkit: Claude, Google Docs, and a class roster you must never paste into any tool.", where: "The exam board flagged last week's materials for unclear sourcing. This week every generated item must be checkable." },
+      { when: /output|valid|quality/i, who: "You are Lena, a paralegal reviewing contracts.", kit: "Your toolkit: Claude, a clause checklist spreadsheet, and a firm policy that AI drafts are never filed unreviewed.", where: "A partner asked for a first-pass summary of forty lease clauses by Friday. Speed is tempting; mistakes are not." },
+      { when: /output|valid|quality/i, who: "You are Omar, a content QA reviewer for an online retailer.", kit: "Your toolkit: Claude, the product-catalog export, and a style guide with a strict claims policy.", where: "Claude rewrote two hundred product descriptions. Marketing wants them live tomorrow; QA signs off first." },
+      { when: /product|model|capability|selection/i, who: "You are Priya, an IT coordinator choosing an AI setup for a 30-person accounting firm.", kit: "Your toolkit: laptops, a shared Excel workbook, and a security review that has veto power.", where: "The firm wants AI help with client summaries, but client ledgers never leave the tenant boundary." },
+      { when: /product|model|capability|selection/i, who: "You are Sam, a freelance consultant helping a dental clinic go digital.", kit: "Your toolkit: your own Claude subscription, the clinic's aging Windows PCs, and a very small budget.", where: "The clinic asked whether \\u201cthe cheapest AI\\u201d can do everything the vendor demo showed. You have to answer honestly." },
+      { when: /workflow|integration/i, who: "You are Chen, a customer-support team lead of eight agents.", kit: "Your toolkit: a ticketing system with CSV export, shared Claude access, and an SLA dashboard.", where: "Half your agents paste tickets into chat manually. You must design a repeatable workflow before volume doubles." },
+      { when: /workflow|integration/i, who: "You are Aisha, an operations analyst at a logistics company.", kit: "Your toolkit: spreadsheets, a shared drive of SOPs, and Claude for drafting the weekly exception report.", where: "The report exists in three people's heads. You are documenting the workflow so Claude can run it without them." },
+      { who: "You are Alex, a project coordinator at a mid-size marketing agency, newly designated as your team's Claude champion.", kit: "Your toolkit: Claude chat, shared drives, and colleagues who ask you everything.", where: "Today is an audit of how you actually work with Claude across one of your recurring tasks." }
+    ],
+    "developer-foundations": [
+      { who: "You are Jon, a backend developer adding Claude to an internal inventory service.", kit: "Your toolkit: Python, FastAPI, a Postgres DB, and a staging environment that breaks on Fridays.", where: "Your tech lead asked for a tool-using agent prototype behind an existing REST endpoint." }
+    ],
+    "developer-professional": [
+      { who: "You are Rae, a senior platform engineer owning the Claude rollout for a fintech's internal tools.", kit: "Your toolkit: Kubernetes, feature flags, OpenTelemetry traces, and a compliance reviewer on every change.", where: "The agent fleet is live; this quarter's mandate is reliability, guardrails, and keeping the cost curve flat." }
+    ],
+    "architect-foundations": [
+      { who: "You are Dana, a solutions architect designing an agentic support assistant for an e-commerce client.", kit: "Your toolkit: Claude API, MCP servers for orders and refunds, Claude Code, and a client CTO who wants determinism.", where: "The design review is this afternoon. Every decision must trace to the client's requirements." }
+    ],
+    "architect-professional": [
+      { who: "You are Ines, a principal architect accountable for a production multi-agent platform at a healthcare vendor.", kit: "Your toolkit: model gateways, eval harnesses, audit logs, and a regulator who reads your threat model.", where: "Q1 launch: scale the pilot to five hospitals without breaking governance or budgets." }
+    ]
+  };
+  function pickCase(slug, domain) {
+    var pool = CASES[slug] || CASES["associate-foundations"].slice(-1);
+    for (var i = 0; i < pool.length; i++)
+      if (!pool[i].when || pool[i].when.test(domain || "")) return pool[i];
+    return pool[pool.length - 1];
+  }
+
   function h(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -47,11 +79,11 @@
       : BANK.questions.filter(function (q) { return q.exam === slug; }).length;
   }
 
-  function start(slug, count, mode) {
+  function start(slug, count, mode, scen) {
     var pool = slug === "all" ? BANK.questions.slice()
       : BANK.questions.filter(function (q) { return q.exam === slug; });
     var picked = shuffle(pool).slice(0, Math.min(count, pool.length));
-    state = { slug: slug, mode: mode, started: Date.now(), index: 0,
+    state = { slug: slug, mode: mode, scen: !!scen, started: Date.now(), index: 0,
               flags: {}, done: {},
               questions: picked.map(function (q) {
                 var ans = q.answers || [q.answer];
@@ -60,7 +92,7 @@
                 }));
                 var correct = [];
                 pairs.forEach(function (p, i) { if (p.correct) correct.push(i); });
-                return { q: q, pairs: pairs, answer: correct, multi: correct.length > 1, given: null, sel: [] };
+                return { q: q, pairs: pairs, answer: correct, multi: correct.length > 1, given: null, sel: [], cs: scen ? pickCase(slug, q.domain) : null };
               }) };
     render();
   }
@@ -99,7 +131,9 @@
     var modeBox = h("div", "space-y-1");
     modeBox.appendChild(h("div", "font-label-sm text-label-sm uppercase text-text-secondary", "Mode"));
     [["answer", "Answer mode \u2014 instant marking + explanation"],
-     ["exam", "Exam mode \u2014 scored at the end"]].forEach(function (m, i) {
+     
+      ["exam", "Exam mode \u2014 scored at the end"],
+      ["engine", "Engine mode (beta) \u2014 same bank, each question wrapped in a roleplay scenario"]].forEach(function (m, i) {
       var l = h("label", "flex items-center gap-2 font-body-sm text-body-sm text-on-surface cursor-pointer block");
       var r = document.createElement("input");
       r.type = "radio"; r.name = "engine-mode"; r.value = m[0]; r.className = "accent-primary-container";
@@ -110,7 +144,7 @@
     row.appendChild(cnt); row.appendChild(modeBox);
     row.appendChild(btn("px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-semibold hover:opacity-95 transition-opacity flex items-center gap-2",
       "Start session", function () {
-        start(selSlug, parseInt(count.value, 10), modeBox.querySelector("input:checked").value);
+        var mv = modeBox.querySelector("input:checked").value; start(selSlug, parseInt(count.value, 10), mv === "engine" ? "exam" : mv, mv === "engine");
       }, "play_arrow"));
     scroller.appendChild(row);
     scroller.appendChild(h("p", "font-body-sm text-body-sm text-text-secondary",
@@ -293,7 +327,7 @@
       "Question " + (state.index + 1) + " / " + state.questions.length));
     line1.appendChild(h("span", "px-2 py-0.5 rounded font-label-sm text-label-sm " +
       (done ? "bg-primary-container/15 text-primary" : "bg-surface-container text-text-secondary"),
-      done ? "Review mode" : state.mode === "answer" ? "Answer mode" : "Exam mode"));
+      done ? "Review mode" : state.scen ? "Engine mode" : state.mode === "answer" ? "Answer mode" : "Exam mode"));
     var pbar = h("div", "hidden md:flex items-center gap-2 w-44");
     var bar = h("div", "flex-1 h-1 rounded-full bg-surface-container-high overflow-hidden");
     var fill = h("div", "h-full bg-primary-container rounded-full transition-all duration-300");
@@ -331,6 +365,15 @@
         render();
       }, "flag"));
     card.appendChild(tagRow);
+    if (item.cs) {
+      var c = item.cs;
+      var cp = h("div", "mb-4 rounded-lg border border-primary/30 bg-primary-container/10 p-4");
+      cp.appendChild(h("div", "font-label-sm text-label-sm uppercase text-primary mb-1", "Scenario " + String.fromCharCode(8212) + " " + c.who.split(",")[0].replace("You are ", "")));
+      cp.appendChild(h("div", "font-body-sm text-body-sm text-text-primary", c.who));
+      cp.appendChild(h("div", "font-body-sm text-body-sm text-text-secondary mt-1", c.kit));
+      cp.appendChild(h("div", "font-body-sm text-body-sm text-text-secondary mt-1", c.where));
+      card.appendChild(cp);
+    }
     card.appendChild(h("p", "font-headline-sm text-headline-sm text-text-primary leading-snug", item.q.question));
 
     var opts = h("div", "space-y-2.5");

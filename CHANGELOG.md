@@ -84,3 +84,8 @@ Book-keeping log of what changed and why. Newest first. Dates are when work land
 
 - Private mirrors of Amey/Ray Beecham/Jake Kelley/mrKindly/paullarionov repos with daily upstream sync.
 - First prototype deployed from a clone of Amey's repo; Stitch frontend designed; decision made to keep this dedicated overlay repo instead.
+
+## 2026-12-08 - Engine mode (beta) in the practice engine
+- New start-screen option: Engine mode (beta) - same question bank, exam-style scoring, but every question is wrapped in a roleplay scenario (persona + toolkit + situation) rendered as a panel above the question, mirroring the case-style format of the live Associate Foundations exam.
+- Case pool lives in practice_engine.js (CASES): associate-foundations has 2 cases per official domain matched via q.domain regex with a generic fallback; one persona per other exam. All cases are original content authored for this site.
+- Scoring, matrix, review mode untouched (engine mode is exam mode + framing). Puppeteer-verified: badge, case matching, full session, results, review.

@@ -22,26 +22,38 @@
       { when: /product|model|capability|selection/i, who: "You are Sam, a freelance consultant helping a dental clinic go digital.", kit: "Your toolkit: your own Claude subscription, the clinic's aging Windows PCs, and a very small budget.", where: "The clinic asked whether \\u201cthe cheapest AI\\u201d can do everything the vendor demo showed. You have to answer honestly." },
       { when: /workflow|integration/i, who: "You are Chen, a customer-support team lead of eight agents.", kit: "Your toolkit: a ticketing system with CSV export, shared Claude access, and an SLA dashboard.", where: "Half your agents paste tickets into chat manually. You must design a repeatable workflow before volume doubles." },
       { when: /workflow|integration/i, who: "You are Aisha, an operations analyst at a logistics company.", kit: "Your toolkit: spreadsheets, a shared drive of SOPs, and Claude for drafting the weekly exception report.", where: "The report exists in three people's heads. You are documenting the workflow so Claude can run it without them." },
-      { who: "You are Alex, a project coordinator at a mid-size marketing agency, newly designated as your team's Claude champion.", kit: "Your toolkit: Claude chat, shared drives, and colleagues who ask you everything.", where: "Today is an audit of how you actually work with Claude across one of your recurring tasks." }
+      { who: "You are Alex, a project coordinator at a mid-size marketing agency, newly designated as your team's Claude champion.", kit: "Your toolkit: Claude chat, shared drives, and colleagues who ask you everything.", where: "Today is an audit of how you actually work with Claude across one of your recurring tasks." },
+      { who: "You are Fatima, an HR generalist who became the office\u2019s Claude point person by accident.", kit: "Your toolkit: Claude chat, a folder of templates, and a strict rule that no candidate data is ever pasted anywhere.", where: "Three hiring managers want job descriptions today, and IT is auditing tool usage next week." }
     ],
     "developer-foundations": [
-      { who: "You are Jon, a backend developer adding Claude to an internal inventory service.", kit: "Your toolkit: Python, FastAPI, a Postgres DB, and a staging environment that breaks on Fridays.", where: "Your tech lead asked for a tool-using agent prototype behind an existing REST endpoint." }
+      { who: "You are Jon, a backend developer adding Claude to an internal inventory service.", kit: "Your toolkit: Python, FastAPI, a Postgres DB, and a staging environment that breaks on Fridays.", where: "Your tech lead asked for a tool-using agent prototype behind an existing REST endpoint." },
+      { who: "You are Tom, a help-desk developer automating ticket triage at a software company.", kit: "Your toolkit: JavaScript, an internal REST API, webhooks, and a Claude API key you are not supposed to hard-code.", where: "Your first automation goes to production on a Friday afternoon. Your manager is watching." },
+      { who: "You are Mei, a mobile developer adding a chat assistant to a field-service app.", kit: "Your toolkit: Swift, a GraphQL backend, on-device caching, and technicians who work in dead zones.", where: "The assistant must still behave sensibly when the network drops mid-answer." }
     ],
     "developer-professional": [
-      { who: "You are Rae, a senior platform engineer owning the Claude rollout for a fintech's internal tools.", kit: "Your toolkit: Kubernetes, feature flags, OpenTelemetry traces, and a compliance reviewer on every change.", where: "The agent fleet is live; this quarter's mandate is reliability, guardrails, and keeping the cost curve flat." }
+      { who: "You are Rae, a senior platform engineer owning the Claude rollout for a fintech's internal tools.", kit: "Your toolkit: Kubernetes, feature flags, OpenTelemetry traces, and a compliance reviewer on every change.", where: "The agent fleet is live; this quarter's mandate is reliability, guardrails, and keeping the cost curve flat." },
+      { who: "You are Ben, an SRE on call for a customer-facing RAG service.", kit: "Your toolkit: Prometheus dashboards, blue-green deploys, an on-call channel full of angry pings.", where: "Latency doubled after the last model swap and the incident channel will not stop." },
+      { who: "You are Sara, an ML engineer evaluating a legal-tech product\u2019s model swaps.", kit: "Your toolkit: an eval harness, a golden dataset of 500 annotated answers, and a cost dashboard.", where: "The new model promises +5% accuracy. You have to prove it before anyone flips the switch." }
     ],
     "architect-foundations": [
-      { who: "You are Dana, a solutions architect designing an agentic support assistant for an e-commerce client.", kit: "Your toolkit: Claude API, MCP servers for orders and refunds, Claude Code, and a client CTO who wants determinism.", where: "The design review is this afternoon. Every decision must trace to the client's requirements." }
+      { who: "You are Dana, a solutions architect designing an agentic support assistant for an e-commerce client.", kit: "Your toolkit: Claude API, MCP servers for orders and refunds, Claude Code, and a client CTO who wants determinism.", where: "The design review is this afternoon. Every decision must trace to the client's requirements." },
+      { who: "You are Ravi, a pre-sales engineer building a demo for a logistics customer.", kit: "Your toolkit: the Claude API, a toy order-management MCP server, and a slide deck due Thursday.", where: "The customer CIO said \u201cno smoke and mirrors\u201d \u2014 every demo claim must actually run." },
+      { who: "You are Hana, a data architect designing a warehouse analytics assistant.", kit: "Your toolkit: the warehouse, a semantic layer, and Claude Code for drafting queries.", where: "Three departments define \u201cactive customer\u201d differently. The assistant must say when it does not know." }
     ],
     "architect-professional": [
-      { who: "You are Ines, a principal architect accountable for a production multi-agent platform at a healthcare vendor.", kit: "Your toolkit: model gateways, eval harnesses, audit logs, and a regulator who reads your threat model.", where: "Q1 launch: scale the pilot to five hospitals without breaking governance or budgets." }
+      { who: "You are Ines, a principal architect accountable for a production multi-agent platform at a healthcare vendor.", kit: "Your toolkit: model gateways, eval harnesses, audit logs, and a regulator who reads your threat model.", where: "Q1 launch: scale the pilot to five hospitals without breaking governance or budgets." },
+      { who: "You are Marco, an enterprise architect rolling Claude Code out to 400 bank developers.", kit: "Your toolkit: SSO policy, sandboxed runners, audit-retention rules, and a security board with veto power.", where: "Broad access is conditional on passing the security review you are writing this week." },
+      { who: "You are Yuki, a principal architect running the post-mortem of a bad agent release.", kit: "Your toolkit: trace logs, an evaluation baseline, and a change-advisory board that meets at noon.", where: "The fleet is still live in production while you hunt the regression." }
     ]
   };
-  function pickCase(slug, domain) {
-    var pool = CASES[slug] || CASES["associate-foundations"].slice(-1);
-    for (var i = 0; i < pool.length; i++)
-      if (!pool[i].when || pool[i].when.test(domain || "")) return pool[i];
-    return pool[pool.length - 1];
+  function pickCase(slug, domain, avoid) {
+    var pool = CASES[slug] || CASES["associate-foundations"];
+    var m = pool.filter(function (c) { return c.when && domain && c.when.test(domain); });
+    if (!m.length) m = pool.filter(function (c) { return !c.when; });
+    if (!m.length) m = pool;
+    var c = m[Math.floor(Math.random() * m.length)];
+    if (m.length > 1 && c === avoid) c = m[(m.indexOf(c) + 1) % m.length];
+    return c;
   }
 
   function h(tag, cls, text) {
@@ -92,8 +104,12 @@
                 }));
                 var correct = [];
                 pairs.forEach(function (p, i) { if (p.correct) correct.push(i); });
-                return { q: q, pairs: pairs, answer: correct, multi: correct.length > 1, given: null, sel: [], cs: scen ? pickCase(slug, q.domain) : null };
+                return { q: q, pairs: pairs, answer: correct, multi: correct.length > 1, given: null, sel: [], cs: null };
               }) };
+    var prev = null;
+    state.questions.forEach(function (it) {
+      if (scen) { it.cs = pickCase(slug, it.q.domain, prev); prev = it.cs; }
+    });
     render();
   }
 

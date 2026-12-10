@@ -500,10 +500,10 @@
     cnt.appendChild(count);
     var modeBox = h("div", "space-y-1");
     modeBox.appendChild(h("div", "font-label-sm text-label-sm uppercase text-text-secondary", "Mode"));
-    [["answer", "Answer mode \u2014 instant marking + explanation"],
+    [["answer", "Practice mode \u2014 test concepts, instant marking + explanation"],
      
-      ["exam", "Exam mode \u2014 scored at the end"],
-      ["engine", "Engine mode (beta) \u2014 same bank, each question wrapped in a roleplay scenario"]].forEach(function (m, i) {
+      ["exam", "Test mode \u2014 concepts only, scored at the end"],
+      ["engine", "Exam Engine mode (beta) \u2014 same bank, concepts tested with each question wrapped in a roleplay scenario"]].forEach(function (m, i) {
       var l = h("label", "flex items-center gap-2 font-body-sm text-body-sm text-on-surface cursor-pointer block");
       var r = document.createElement("input");
       r.type = "radio"; r.name = "engine-mode"; r.value = m[0]; r.className = "accent-primary-container";
@@ -518,7 +518,7 @@
         if (off && b.className.indexOf("opacity-40") < 0) b.className += " opacity-40";
         if (!off) b.className = b.className.replace(/ ?opacity-40/, "");
       });
-      engHint.textContent = engLimit ? "Engine mode (beta) ships with full scenario coverage for Associate - Foundations only; other tracks are greyed out until their scenario banks are authored. Selecting one switches the track to Associate - Foundations." : "";
+      engHint.textContent = engLimit ? "Exam Engine mode (beta) ships with full scenario coverage for Associate - Foundations only; other tracks are greyed out until their scenario banks are authored. Selecting one switches the track to Associate - Foundations." : "";
       engHint.style.display = engLimit ? "" : "none";
     }
     modeBox.addEventListener("change", applyEng);
@@ -708,7 +708,7 @@
       "Question " + (state.index + 1) + " / " + state.questions.length));
     line1.appendChild(h("span", "px-2 py-0.5 rounded font-label-sm text-label-sm " +
       (done ? "bg-primary-container/15 text-primary" : "bg-surface-container text-text-secondary"),
-      done ? "Review mode" : state.scen ? "Engine mode" : state.mode === "answer" ? "Answer mode" : "Exam mode"));
+      done ? "Review mode" : state.scen ? "Exam Engine mode" : state.mode === "answer" ? "Practice mode" : "Test mode"));
     var pbar = h("div", "hidden md:flex items-center gap-2 w-44");
     var bar = h("div", "flex-1 h-1 rounded-full bg-surface-container-high overflow-hidden");
     var fill = h("div", "h-full bg-primary-container rounded-full transition-all duration-300");

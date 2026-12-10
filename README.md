@@ -60,6 +60,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-10 05:50 UTC | [0505d15](https://github.com/mkmkmkHL/claude-cert-web/commit/0505d15ab05f6e18bef1c665c288ddbd09bf267c) — deploy log update [skip ci] | [production](https://claude-cert-aqojgxq6e-mkmkmk3.vercel.app) |
 | 2026-12-10 05:48 UTC | [313865a](https://github.com/mkmkmkHL/claude-cert-web/commit/313865a47393b416933cc29f30a542a691bb5b63) — Merge pull request #19 from mkmkmkHL/modes-rename | [production](https://claude-cert-1uwhmj1m1-mkmkmk3.vercel.app) |
 | 2026-12-10 05:46 UTC | [e6a2470](https://github.com/mkmkmkHL/claude-cert-web/commit/e6a24705fca6a85dc7e2f63884e66866b8607602) — practice engine: rename modes - Practice / Test / Exam Engine (beta) | [preview](https://claude-cert-qhw8tu9yq-mkmkmk3.vercel.app) |
 | 2026-12-10 05:45 UTC | [674102f](https://github.com/mkmkmkHL/claude-cert-web/commit/674102f63420767fcf4a19db041ba7e4e53d8ca8) — deploy log update [skip ci] | [production](https://claude-cert-n4x3s49wr-mkmkmk3.vercel.app) |
@@ -69,7 +70,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-10 05:18 UTC | [0845769](https://github.com/mkmkmkHL/claude-cert-web/commit/084576913d4af2beeec43b92b2a52fba380e3620) — home: remove the maintainer's certificates/badges showcase section | [preview](https://claude-cert-a2t907bzi-mkmkmk3.vercel.app) |
 | 2026-12-10 05:18 UTC | [606b5f7](https://github.com/mkmkmkHL/claude-cert-web/commit/606b5f79381d505a77830be937840ea71eff8e3f) — engine mode: grey out non-associate tracks until their scenario banks exist | [preview](https://claude-cert-4aiy6tbk7-mkmkmk3.vercel.app) |
 | 2026-12-10 05:12 UTC | [606b5f7](https://github.com/mkmkmkHL/claude-cert-web/commit/606b5f79381d505a77830be937840ea71eff8e3f) — engine mode: grey out non-associate tracks until their scenario banks exist | [preview](https://claude-cert-2k9hckm3l-mkmkmk3.vercel.app) |
-| 2026-12-10 05:06 UTC | [d29dcab](https://github.com/mkmkmkHL/claude-cert-web/commit/d29dcab3260f04b6d8952b7135ea79375932155a) — deploy log update [skip ci] | [production](https://claude-cert-f3bfnkdzv-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

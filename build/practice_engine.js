@@ -468,17 +468,26 @@
     return p;
   }
 
-  function renderStart() {
+  function renderStart(keepMode) {
+    var engLimit = false;
     intro(true);
     mount.innerHTML = "";
     var pills = h("div", "flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2");
-    pills.appendChild(pill("All Tracks", BANK.questions.length + " Qs", state === null && selSlug === "all", function () { selSlug = "all"; renderStart(); }));
+    pills.appendChild(pill("All Tracks", BANK.questions.length + " Qs", state === null && selSlug === "all", function () { if (engLimit) { selSlug = "associate-foundations"; renderStart("engine"); return; } selSlug = "all"; renderStart(); })).setAttribute("data-slug", "all");
     ORDER.forEach(function (slug) {
       if (!BANK.exams[slug]) return;
-      pills.appendChild(pill(BANK.exams[slug].title.replace("Claude Certified ", ""), CODE[slug], selSlug === slug, function () { selSlug = slug; renderStart(); }));
+      var pb = pill(BANK.exams[slug].title.replace("Claude Certified ", ""), CODE[slug], selSlug === slug, function () {
+        if (engLimit && slug !== "associate-foundations") { selSlug = "associate-foundations"; renderStart("engine"); return; }
+        selSlug = slug; renderStart();
+      });
+      pb.setAttribute("data-slug", slug);
+      pills.appendChild(pb);
     });
     var scroller = h("div", "rounded-xl bg-surface-elevated p-4 shadow-md space-y-4");
     scroller.appendChild(pills);
+    var engHint = h("div", "text-[11px] font-body-sm text-text-secondary", "");
+    engHint.style.display = "none";
+    scroller.appendChild(engHint);
 
     var row = h("div", "flex flex-wrap items-end gap-6");
     var cnt = h("div", "space-y-1");
@@ -498,14 +507,25 @@
       var l = h("label", "flex items-center gap-2 font-body-sm text-body-sm text-on-surface cursor-pointer block");
       var r = document.createElement("input");
       r.type = "radio"; r.name = "engine-mode"; r.value = m[0]; r.className = "accent-primary-container";
-      if (i === 0) r.checked = true;
+      if (i === 0) r.checked = true; if (keepMode === m[0]) r.checked = true;
       l.appendChild(r); l.appendChild(document.createTextNode(m[1]));
       modeBox.appendChild(l);
     });
+    function applyEng() {
+      engLimit = modeBox.querySelector("input:checked").value === "engine";
+      Array.prototype.forEach.call(pills.querySelectorAll("button"), function (b) {
+        var off = engLimit && b.getAttribute("data-slug") !== "associate-foundations";
+        if (off && b.className.indexOf("opacity-40") < 0) b.className += " opacity-40";
+        if (!off) b.className = b.className.replace(/ ?opacity-40/, "");
+      });
+      engHint.textContent = engLimit ? "Engine mode (beta) ships with full scenario coverage for Associate - Foundations only; other tracks are greyed out until their scenario banks are authored. Selecting one switches the track to Associate - Foundations." : "";
+      engHint.style.display = engLimit ? "" : "none";
+    }
+    modeBox.addEventListener("change", applyEng);
     row.appendChild(cnt); row.appendChild(modeBox);
     row.appendChild(btn("px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-semibold hover:opacity-95 transition-opacity flex items-center gap-2",
       "Start session", function () {
-        var mv = modeBox.querySelector("input:checked").value; start(selSlug, parseInt(count.value, 10), mv === "engine" ? "exam" : mv, mv === "engine");
+        var mv = modeBox.querySelector("input:checked").value; start(mv === "engine" ? "associate-foundations" : selSlug, parseInt(count.value, 10), mv === "engine" ? "exam" : mv, mv === "engine");
       }, "play_arrow"));
     scroller.appendChild(row);
     scroller.appendChild(h("p", "font-body-sm text-body-sm text-text-secondary",

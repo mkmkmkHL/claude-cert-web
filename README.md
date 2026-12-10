@@ -55,9 +55,21 @@ Assets: `question-bank.json` (Amey, as-is) + `question-bank-ccdvp.json` + `quest
 Vercel project `claude-cert-mk` ← git integration, production = `main`. Push to main → live in ~1 min. Nightly `.github/workflows/daily-rebuild.yml` fires the Vercel deploy hook to refresh upstream content. `.github/workflows/deploy-log.yml` mirrors every Vercel deployment into [DEPLOYS.md](DEPLOYS.md) and refreshes the snapshot below (needs repo secret `DEPLOYLOG` = Vercel API token).
 
 <!-- deploys:begin -->
+
+Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
+
 | When | Commit | Target / URL |
 |---|---|---|
-| _(auto-generated snapshot of the latest deployments — see DEPLOYS.md for the full list)_ |
+| 2026-12-10 05:04 UTC | [72d059f](https://github.com/mkmkmkHL/claude-cert-web/commit/72d059f22c01ffc8f829576e729b57433cf693c8) — deploy-log: also refresh the README deploy snapshot block [skip ci] | [production](https://claude-cert-6xwm2gl3a-mkmkmk3.vercel.app) |
+| 2026-12-10 05:03 UTC | [6085612](https://github.com/mkmkmkHL/claude-cert-web/commit/6085612f3bf599d827a449c8e165a390d4121adf) — deploy log update [skip ci] | [production](https://claude-cert-79h5owyp1-mkmkmk3.vercel.app) |
+| 2026-12-10 05:01 UTC | [3d3933a](https://github.com/mkmkmkHL/claude-cert-web/commit/3d3933af6f1486490778fba0841c486fb472f298) — Merge pull request #16 from mkmkmkHL/full-variant-coverage | [production](https://claude-cert-aexfl1fca-mkmkmk3.vercel.app) |
+| 2026-12-10 03:47 UTC | [844883d](https://github.com/mkmkmkHL/claude-cert-web/commit/844883d989138d839decfc4e0e388053cb29e1b9) — engine mode: flavoured stems for all 166 Associate-F questions; correct practice-5 answer key | [preview](https://claude-cert-8z8xazsms-mkmkmk3.vercel.app) |
+| 2026-12-10 03:40 UTC | [8f42f07](https://github.com/mkmkmkHL/claude-cert-web/commit/8f42f07fb8689ca618c3b7f40d1dad16349a9e86) — deploy log update [skip ci] | [production](https://claude-cert-kemmlx15r-mkmkmk3.vercel.app) |
+| 2026-12-10 03:38 UTC | [53cf5a8](https://github.com/mkmkmkHL/claude-cert-web/commit/53cf5a85eb34e046b0bd6bad7a70ceb897d0688a) — Merge pull request #15 from mkmkmkHL/more-variants | [production](https://claude-cert-l3cvpeg0c-mkmkmk3.vercel.app) |
+| 2026-12-10 03:36 UTC | [07be1a5](https://github.com/mkmkmkHL/claude-cert-web/commit/07be1a582a17c4828d94e396558993d998bee1b7) — engine mode: nameless role framing; 60 more scenario variants - all 80 Associate-F questions covered (90 variants) | [preview](https://claude-cert-gki2rid9c-mkmkmk3.vercel.app) |
+| 2026-12-10 03:32 UTC | [8537bd2](https://github.com/mkmkmkHL/claude-cert-web/commit/8537bd2b3be641925f29f90fc94f5f308f0ded75) — deploy log update [skip ci] | [production](https://claude-cert-p5silc7sr-mkmkmk3.vercel.app) |
+| 2026-12-10 03:31 UTC | [a77f11a](https://github.com/mkmkmkHL/claude-cert-web/commit/a77f11a4128c72d7e8903d9ef42142cfe62b917c) — Merge pull request #14 from mkmkmkHL/variant-layer | [production](https://claude-cert-rev8x6w3f-mkmkmk3.vercel.app) |
+| 2026-12-10 03:29 UTC | [f2494e6](https://github.com/mkmkmkHL/claude-cert-web/commit/f2494e636c9cd026eeef67dcf17320fced858d36) — engine mode: scenario-variant stems - 20 authored re-voicings for Associate-F + Nadia/Karim cases | [preview](https://claude-cert-icoq2r9x1-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

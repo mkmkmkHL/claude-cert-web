@@ -810,6 +810,15 @@ def main():
     if os.path.exists(pdf):
         os.remove(pdf)
     import json as _json
+    bjp = os.path.join(OUT, "assets", "question-bank.json")
+    if os.path.exists(bjp):  # upstream data bug: answer key A contradicts its own rationale; correct answer is B
+        bank = _json.load(open(bjp, encoding="utf-8"))
+        for q in bank["questions"]:
+            if q.get("id") == "associate-foundations-practice-5" and q.get("answer") == "A":
+                q["answer"] = "B"
+                if "answers" in q:
+                    q["answers"] = ["B"]
+        open(bjp, "w", encoding="utf-8").write(_json.dumps(bank))
     seenq = set()
     abjp = os.path.join(SRC, "assets", "question-bank.json")
     if os.path.exists(abjp):

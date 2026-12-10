@@ -14,35 +14,112 @@
 
   var CASES = {
     "associate-foundations": [
-      { when: /prompt|task execution/i, who: "You are Maya, an insurance claims processor who has just been given Claude to draft claim-status emails.", kit: "Your toolkit: Claude chat in the browser, your company email template library, and a manager who checks every word.", where: "Week one of the pilot. Your team lead asked you to make the claim-status emails faster without changing their legal wording." },
-      { when: /prompt|task execution/i, who: "You are Diego, a high-school history teacher preparing weekly document-based questions.", kit: "Your toolkit: Claude, Google Docs, and a class roster you must never paste into any tool.", where: "The exam board flagged last week's materials for unclear sourcing. This week every generated item must be checkable." },
-      { when: /output|valid|quality/i, who: "You are Lena, a paralegal reviewing contracts.", kit: "Your toolkit: Claude, a clause checklist spreadsheet, and a firm policy that AI drafts are never filed unreviewed.", where: "A partner asked for a first-pass summary of forty lease clauses by Friday. Speed is tempting; mistakes are not." },
-      { when: /output|valid|quality/i, who: "You are Omar, a content QA reviewer for an online retailer.", kit: "Your toolkit: Claude, the product-catalog export, and a style guide with a strict claims policy.", where: "Claude rewrote two hundred product descriptions. Marketing wants them live tomorrow; QA signs off first." },
-      { when: /product|model|capability|selection/i, who: "You are Priya, an IT coordinator choosing an AI setup for a 30-person accounting firm.", kit: "Your toolkit: laptops, a shared Excel workbook, and a security review that has veto power.", where: "The firm wants AI help with client summaries, but client ledgers never leave the tenant boundary." },
-      { when: /product|model|capability|selection/i, who: "You are Sam, a freelance consultant helping a dental clinic go digital.", kit: "Your toolkit: your own Claude subscription, the clinic's aging Windows PCs, and a very small budget.", where: "The clinic asked whether \\u201cthe cheapest AI\\u201d can do everything the vendor demo showed. You have to answer honestly." },
-      { when: /workflow|integration/i, who: "You are Chen, a customer-support team lead of eight agents.", kit: "Your toolkit: a ticketing system with CSV export, shared Claude access, and an SLA dashboard.", where: "Half your agents paste tickets into chat manually. You must design a repeatable workflow before volume doubles." },
-      { when: /workflow|integration/i, who: "You are Aisha, an operations analyst at a logistics company.", kit: "Your toolkit: spreadsheets, a shared drive of SOPs, and Claude for drafting the weekly exception report.", where: "The report exists in three people's heads. You are documenting the workflow so Claude can run it without them." },
-      { who: "You are Alex, a project coordinator at a mid-size marketing agency, newly designated as your team's Claude champion.", kit: "Your toolkit: Claude chat, shared drives, and colleagues who ask you everything.", where: "Today is an audit of how you actually work with Claude across one of your recurring tasks." }
+      { when: /prompt|task execution/i, id: "maya", who: "You are Maya, an insurance claims processor who has just been given Claude to draft claim-status emails.", kit: "Your toolkit: Claude chat in the browser, your company email template library, and a manager who checks every word.", where: "Week one of the pilot. Your team lead asked you to make the claim-status emails faster without changing their legal wording." },
+      { when: /prompt|task execution/i, id: "diego", who: "You are Diego, a high-school history teacher preparing weekly document-based questions.", kit: "Your toolkit: Claude, Google Docs, and a class roster you must never paste into any tool.", where: "The exam board flagged last week's materials for unclear sourcing. This week every generated item must be checkable." },
+      { when: /output|valid|quality/i, id: "lena", who: "You are Lena, a paralegal reviewing contracts.", kit: "Your toolkit: Claude, a clause checklist spreadsheet, and a firm policy that AI drafts are never filed unreviewed.", where: "A partner asked for a first-pass summary of forty lease clauses by Friday. Speed is tempting; mistakes are not." },
+      { when: /output|valid|quality/i, id: "omar", who: "You are Omar, a content QA reviewer for an online retailer.", kit: "Your toolkit: Claude, the product-catalog export, and a style guide with a strict claims policy.", where: "Claude rewrote two hundred product descriptions. Marketing wants them live tomorrow; QA signs off first." },
+      { when: /product|model|capability|selection/i, id: "priya", who: "You are Priya, an IT coordinator choosing an AI setup for a 30-person accounting firm.", kit: "Your toolkit: laptops, a shared Excel workbook, and a security review that has veto power.", where: "The firm wants AI help with client summaries, but client ledgers never leave the tenant boundary." },
+      { when: /product|model|capability|selection/i, id: "sam", who: "You are Sam, a freelance consultant helping a dental clinic go digital.", kit: "Your toolkit: your own Claude subscription, the clinic's aging Windows PCs, and a very small budget.", where: "The clinic asked whether \\u201cthe cheapest AI\\u201d can do everything the vendor demo showed. You have to answer honestly." },
+      { when: /workflow|integration/i, id: "chen", who: "You are Chen, a customer-support team lead of eight agents.", kit: "Your toolkit: a ticketing system with CSV export, shared Claude access, and an SLA dashboard.", where: "Half your agents paste tickets into chat manually. You must design a repeatable workflow before volume doubles." },
+      { when: /workflow|integration/i, id: "aisha", who: "You are Aisha, an operations analyst at a logistics company.", kit: "Your toolkit: spreadsheets, a shared drive of SOPs, and Claude for drafting the weekly exception report.", where: "The report exists in three people's heads. You are documenting the workflow so Claude can run it without them." },
+            { id: "nadia", when: /governance|risk|responsible/i, who: "You are Nadia, an operations lead at a medical clinic whose privacy officer reads everything.", kit: "Your toolkit: Claude chat, redacted reports, and a written rule list about what may leave the building.", where: "The annual data-handling audit was announced this morning." },
+      { id: "karim", when: /configuration|knowledge|troubleshooting|optimization/i, who: "You are Karim, knowledge-base keeper for a 40-person support team.", kit: "Your toolkit: a shared Project, the product handbook, and a Slack channel full of workarounds nobody wrote down.", where: "Answers started drifting after last week\u2019s document migration." },
+{ id: "alex", who: "You are Alex, a project coordinator at a mid-size marketing agency, newly designated as your team's Claude champion.", kit: "Your toolkit: Claude chat, shared drives, and colleagues who ask you everything.", where: "Today is an audit of how you actually work with Claude across one of your recurring tasks." },
+      { id: "fatima", who: "You are Fatima, an HR generalist who became the office\u2019s Claude point person by accident.", kit: "Your toolkit: Claude chat, a folder of templates, and a strict rule that no candidate data is ever pasted anywhere.", where: "Three hiring managers want job descriptions today, and IT is auditing tool usage next week." }
     ],
     "developer-foundations": [
-      { who: "You are Jon, a backend developer adding Claude to an internal inventory service.", kit: "Your toolkit: Python, FastAPI, a Postgres DB, and a staging environment that breaks on Fridays.", where: "Your tech lead asked for a tool-using agent prototype behind an existing REST endpoint." }
+      { who: "You are Jon, a backend developer adding Claude to an internal inventory service.", kit: "Your toolkit: Python, FastAPI, a Postgres DB, and a staging environment that breaks on Fridays.", where: "Your tech lead asked for a tool-using agent prototype behind an existing REST endpoint." },
+      { who: "You are Tom, a help-desk developer automating ticket triage at a software company.", kit: "Your toolkit: JavaScript, an internal REST API, webhooks, and a Claude API key you are not supposed to hard-code.", where: "Your first automation goes to production on a Friday afternoon. Your manager is watching." },
+      { who: "You are Mei, a mobile developer adding a chat assistant to a field-service app.", kit: "Your toolkit: Swift, a GraphQL backend, on-device caching, and technicians who work in dead zones.", where: "The assistant must still behave sensibly when the network drops mid-answer." }
     ],
     "developer-professional": [
-      { who: "You are Rae, a senior platform engineer owning the Claude rollout for a fintech's internal tools.", kit: "Your toolkit: Kubernetes, feature flags, OpenTelemetry traces, and a compliance reviewer on every change.", where: "The agent fleet is live; this quarter's mandate is reliability, guardrails, and keeping the cost curve flat." }
+      { who: "You are Rae, a senior platform engineer owning the Claude rollout for a fintech's internal tools.", kit: "Your toolkit: Kubernetes, feature flags, OpenTelemetry traces, and a compliance reviewer on every change.", where: "The agent fleet is live; this quarter's mandate is reliability, guardrails, and keeping the cost curve flat." },
+      { who: "You are Ben, an SRE on call for a customer-facing RAG service.", kit: "Your toolkit: Prometheus dashboards, blue-green deploys, an on-call channel full of angry pings.", where: "Latency doubled after the last model swap and the incident channel will not stop." },
+      { who: "You are Sara, an ML engineer evaluating a legal-tech product\u2019s model swaps.", kit: "Your toolkit: an eval harness, a golden dataset of 500 annotated answers, and a cost dashboard.", where: "The new model promises +5% accuracy. You have to prove it before anyone flips the switch." }
     ],
     "architect-foundations": [
-      { who: "You are Dana, a solutions architect designing an agentic support assistant for an e-commerce client.", kit: "Your toolkit: Claude API, MCP servers for orders and refunds, Claude Code, and a client CTO who wants determinism.", where: "The design review is this afternoon. Every decision must trace to the client's requirements." }
+      { who: "You are Dana, a solutions architect designing an agentic support assistant for an e-commerce client.", kit: "Your toolkit: Claude API, MCP servers for orders and refunds, Claude Code, and a client CTO who wants determinism.", where: "The design review is this afternoon. Every decision must trace to the client's requirements." },
+      { who: "You are Ravi, a pre-sales engineer building a demo for a logistics customer.", kit: "Your toolkit: the Claude API, a toy order-management MCP server, and a slide deck due Thursday.", where: "The customer CIO said \u201cno smoke and mirrors\u201d \u2014 every demo claim must actually run." },
+      { who: "You are Hana, a data architect designing a warehouse analytics assistant.", kit: "Your toolkit: the warehouse, a semantic layer, and Claude Code for drafting queries.", where: "Three departments define \u201cactive customer\u201d differently. The assistant must say when it does not know." }
     ],
     "architect-professional": [
-      { who: "You are Ines, a principal architect accountable for a production multi-agent platform at a healthcare vendor.", kit: "Your toolkit: model gateways, eval harnesses, audit logs, and a regulator who reads your threat model.", where: "Q1 launch: scale the pilot to five hospitals without breaking governance or budgets." }
+      { who: "You are Ines, a principal architect accountable for a production multi-agent platform at a healthcare vendor.", kit: "Your toolkit: model gateways, eval harnesses, audit logs, and a regulator who reads your threat model.", where: "Q1 launch: scale the pilot to five hospitals without breaking governance or budgets." },
+      { who: "You are Marco, an enterprise architect rolling Claude Code out to 400 bank developers.", kit: "Your toolkit: SSO policy, sandboxed runners, audit-retention rules, and a security board with veto power.", where: "Broad access is conditional on passing the security review you are writing this week." },
+      { who: "You are Yuki, a principal architect running the post-mortem of a bad agent release.", kit: "Your toolkit: trace logs, an evaluation baseline, and a change-advisory board that meets at noon.", where: "The fleet is still live in production while you hunt the regression." }
     ]
   };
-  function pickCase(slug, domain) {
-    var pool = CASES[slug] || CASES["associate-foundations"].slice(-1);
-    for (var i = 0; i < pool.length; i++)
-      if (!pool[i].when || pool[i].when.test(domain || "")) return pool[i];
-    return pool[pool.length - 1];
+  function pickCase(slug, domain, avoid) {
+    var pool = CASES[slug] || CASES["associate-foundations"];
+    var m = pool.filter(function (c) { return c.when && domain && c.when.test(domain); });
+    if (!m.length) m = pool.filter(function (c) { return !c.when; });
+    if (!m.length) m = pool;
+    var c = m[Math.floor(Math.random() * m.length)];
+    if (m.length > 1 && c === avoid) c = m[(m.indexOf(c) + 1) % m.length];
+    return c;
   }
+
+  var VARIANTS = {
+    "associate-foundations-practice-1": {
+      lena: "Claude summarizes a lease clause in the Halston property contract for you and states that the termination clause requires 60 days\\u2019 notice, citing section 14.2. The partner wants the clause summary by noon. What should you do first?",
+      omar: "You are Omar. Claude summarizes a supplier warranty for a product page and states that claims require 60 days\\u2019 written notice, citing section 14.2. You are about to send the summary to marketing for publication. What should you do first?"
+    },
+    "associate-foundations-practice-2": {
+      sam: "You are Sam. For a dental-clinic pitch, Claude drafts a one-page competitive analysis presenting market share figures for three competing products, with no sources. The figures look plausible. What is the appropriate handling?",
+      omar: "You are Omar. Claude drafts category claims for a product comparison page and presents market share figures for three competitors without sources. The figures look plausible. What is the appropriate handling?"
+    },
+    "associate-foundations-practice-3": {
+      maya: "Your manager asks you (Maya) for a quarterly claims report built from meeting notes, a spreadsheet summary, and last quarter\\u2019s report. Claude\\u2019s first attempt misses the required structure and tone. What is the most effective next step?",
+      diego: "You are Diego, chair of your department. You need Claude to produce a quarterly department report from meeting notes, a spreadsheet summary, and last quarter\\u2019s report. The first attempt misses the required structure and tone. What is the most effective next step?"
+    },
+    "associate-foundations-practice-4": {
+      chen: "You are Chen. A teammate on your support floor prompts Claude to \\u201canalyze our customer feedback and fix the problems.\\u201d The output is generic. Which revision best applies task decomposition?",
+      aisha: "You are Aisha. A colleague\\u2019s prompt asks Claude to \\u201canalyze our customer feedback and fix the problems.\\u201d The output is generic. Which revision best applies task decomposition?"
+    },
+    "associate-foundations-practice-5": {
+      priya: "You are Priya. The accounting firm drafts hundreds of short, routine client replies daily, and cost and speed matter more than nuance; occasionally a complex escalation needs careful reasoning. What is the sound model strategy?",
+      sam: "You are Sam, advising small clinics. Your service drafts hundreds of short, routine appointment replies daily, and cost and speed matter more than nuance; occasionally a complex escalation needs careful reasoning. What is the sound model strategy?"
+    },
+    "associate-foundations-practice-6": {
+      priya: "You are Priya. The firm\\u2019s monthly close involves collecting figures, drafting a variance commentary, and formatting a partner pack. You want Claude to help durably, not just once. What is the strongest approach?",
+      sam: "You are Sam. A client clinic\\u2019s monthly close involves collecting figures, drafting a variance commentary, and formatting a board pack. You want Claude to help durably, not just once. What is the strongest approach?"
+    },
+    "associate-foundations-practice-7": {
+      chen: "A department head asks you (Chen) whether Claude could \\u201chandle our customer onboarding.\\u201d What is the right first move?",
+      priya: "The managing partner asks you (Priya) whether Claude could \\u201chandle our client onboarding.\\u201d What is the right first move?"
+    },
+    "associate-foundations-practice-8": {
+      karim: "You are Karim. Your team\\u2019s Project answers policy questions from an uploaded handbook. HR publishes a new handbook version. What must happen for the Project to stay trustworthy?",
+      aisha: "You are Aisha. Your operations team\\u2019s Project answers procedure questions from an uploaded handbook. HR publishes a new handbook version. What must happen for the Project to stay trustworthy?"
+    },
+    "associate-foundations-practice-9": {
+      nadia: "You are Nadia. The clinic wants Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. Company policy forbids sharing personal data with external tools. What is the correct action?",
+      lena: "You are Lena. Your firm wants Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. The engagement letter forbids sharing personal data with external tools. What is the correct action?"
+    },
+    "associate-foundations-practice-10": {
+      karim: "You are Karim. A prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?",
+      chen: "You are Chen. A support prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?"
+    },
+    "associate-foundations-practice-11": {
+      omar: "You are Omar. Claude produces a supplier comparison table where one row is marked \\u201cdata unavailable\\u201d and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?",
+      lena: "You are Lena. Claude produces a clause comparison table across leases where one row is marked \\u201cdata unavailable\\u201d and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?"
+    },
+    "associate-foundations-practice-12": {
+      maya: "You are Maya. Two runs of the same prompt give different figures for the same metric in your claims report. Which conclusion is supported?",
+      omar: "You are Omar. Two runs of the same prompt give different figures for the same quality metric. Which conclusion is supported?"
+    },
+    "associate-foundations-practice-16": {
+      chen: "You are Chen. Your team wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?",
+      aisha: "You are Aisha. Operations wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?"
+    },
+    "associate-foundations-practice-17": {
+      priya: "You are Priya, running the firm\\u2019s monthly reporting. Which task in the process is the weakest candidate for delegation to Claude?",
+      nadia: "You are Nadia, running the clinic\\u2019s monthly reporting. Which task in the process is the weakest candidate for delegation to Claude?"
+    },
+    "associate-foundations-practice-20": {
+      nadia: "You are Nadia. A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?",
+      chen: "You are Chen. A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?"
+    }
+  };
 
   function h(tag, cls, text) {
     var n = document.createElement(tag);
@@ -92,8 +169,12 @@
                 }));
                 var correct = [];
                 pairs.forEach(function (p, i) { if (p.correct) correct.push(i); });
-                return { q: q, pairs: pairs, answer: correct, multi: correct.length > 1, given: null, sel: [], cs: scen ? pickCase(slug, q.domain) : null };
+                return { q: q, pairs: pairs, answer: correct, multi: correct.length > 1, given: null, sel: [], cs: null };
               }) };
+    var prev = null;
+    state.questions.forEach(function (it) {
+      if (scen) { it.cs = pickCase(slug, it.q.domain, prev); prev = it.cs; }
+    });
     render();
   }
 
@@ -356,8 +437,12 @@
     var tagRow = h("div", "flex items-center justify-between gap-3 flex-wrap");
     tagRow.appendChild(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-interactive text-text-secondary tracking-wider uppercase",
       item.q.domain));
+    var stem = (item.cs && VARIANTS[item.q.id] && VARIANTS[item.q.id][item.cs.id]) || null;
     if (item.multi) tagRow.insertBefore(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-primary-container/15 text-primary tracking-wider uppercase",
       "Multi-select \u00b7 all that apply"), tagRow.lastChild);
+    if (stem) tagRow.insertBefore(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-tertiary/15 text-tertiary tracking-wider uppercase",
+      "Scenario variant"), tagRow.lastChild);
+
     tagRow.appendChild(btn("p-1.5 rounded hover:bg-surface-container flex items-center gap-1 font-label-sm text-label-sm " +
       (state.flags[state.index] ? "text-primary" : "text-text-secondary"),
       state.flags[state.index] ? "Flagged" : "Flag", function () {
@@ -374,7 +459,7 @@
       cp.appendChild(h("div", "font-body-sm text-body-sm text-text-secondary mt-1", c.where));
       card.appendChild(cp);
     }
-    card.appendChild(h("p", "font-headline-sm text-headline-sm text-text-primary leading-snug", item.q.question));
+    card.appendChild(h("p", "font-headline-sm text-headline-sm text-text-primary leading-snug", stem || item.q.question));
 
     var opts = h("div", "space-y-2.5");
     item.pairs.forEach(function (pair, i) {

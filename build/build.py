@@ -793,7 +793,7 @@ def main():
                 '<p class="font-body-md text-body-md text-text-secondary max-w-2xl">The full community question bank '
                 '(unique across sources, deduped at build, multi-select included) in a proctored-exam '
                 'workspace: track pills, live timer, flag-for-review, question matrix navigator, and an explanation '
-                'panel. Answer mode marks instantly; exam mode reveals answers only on demand or at the end.</p></div>'
+                'panel. Practice mode marks instantly; test mode reveals answers only on demand or at the end; the Exam Engine (beta) wraps every question in a roleplay scenario.</p></div>'
                 '<div id="engine-app"><noscript>The practice engine needs JavaScript.</noscript></div>')
     out = SHELL % dict(title="Practice Engine",
                        nav=nav_html("engine", "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza, hub),

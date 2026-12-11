@@ -90,7 +90,7 @@
       aisha: "A colleague\u2019s prompt asks Claude to \u201canalyze our customer feedback and fix the problems.\u201d The output is generic. Which revision best applies task decomposition?"
     },
     "associate-foundations-practice-5": {
-      priya: "The accounting firm drafts hundreds of short, routine client replies daily, and cost and speed matter more than nuance; occasionally a complex escalation needs careful reasoning. What is the sound model strategy?",
+      priya: { s: "The accounting firm drafts hundreds of short, routine client replies daily, and cost and speed matter more than nuance; occasionally a complex escalation needs careful reasoning. What is the sound model strategy?", o: { C: "Use the firm's fastest model for everything, including escalations" } },
       sam: "You are a consultant advising small clinics. Your service drafts hundreds of short, routine appointment replies daily, and cost and speed matter more than nuance; occasionally a complex escalation needs careful reasoning. What is the sound model strategy?"
     },
     "associate-foundations-practice-6": {
@@ -131,7 +131,7 @@
     },
     "associate-foundations-practice-20": {
       nadia: "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?",
-      chen: "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?"
+      chen: { s: "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?", o: { C: "Remove or replace identifying details before drafting the outreach, and reattach the names afterwards" } }
     },
     "associate-foundations-practice-13": {
       lena: { s: "You are reviewing a supplier master agreement for your firm. Claude extracts every payment term from a 40-page contract and the output lists four terms, cleanly formatted. What is the first check?", o: { D: "Read the MSA's payment sections to confirm no term was omitted" } }
@@ -197,10 +197,10 @@
       maya: "You need a first draft of a stakeholder update about your claims pilot from a long project log. Which prompt is most likely to produce a usable draft on the first attempt?"
     },
     "associate-foundations-mock1-3": {
-      sam: "The clinic front desk drafts hundreds of routine appointment confirmations each day with Claude. Latency and cost dominate; the language is formulaic. Which choice fits?"
+      sam: { s: "The clinic front desk drafts hundreds of routine appointment confirmations each day with Claude. Latency and cost dominate; the language is formulaic. Which choice fits?", o: { A: "A fast, low-cost model for the appointment confirmations, reserving a more capable one for exceptions" } }
     },
     "associate-foundations-mock1-4": {
-      karim: "You maintain the Project that answers questions from a product manual. Users report confident answers about a feature that was removed last quarter. What is the most likely cause?"
+      karim: { s: "You maintain the Project that answers questions from a product manual. Users report confident answers about a feature that was removed last quarter. What is the most likely cause?", o: { B: "The Project's knowledge still contains the outdated product manual" } }
     },
     "associate-foundations-mock1-5": {
       nadia: "The clinic's legal team asks you to analyze a spreadsheet of support tickets containing customer names and email addresses. Your organization prohibits sending personal data to external tools. What do you do?"
@@ -312,6 +312,21 @@
     },
     "associate-foundations-mock3-15": {
       karim: "Someone on your team reports that Claude is wrong about a handbook fact that it stated correctly last week. What is the most useful first question?"
+    },
+    "associate-foundations-practice-19": {
+      chen: "Your support team is automating ticket escalations end to end. When is it appropriate to keep a human approval step in the otherwise automated workflow?"
+    },
+    "associate-foundations-mock1-12": {
+      aisha: "In your ops team, for which task is a Project with persistent instructions and knowledge clearly better than a one-off chat?"
+    },
+    "associate-foundations-mock2-7": {
+      nadia: { s: "At your clinic, who should decide whether a Claude-assisted output is fit to send to a patient?", o: { A: "The person accountable for the patient relationship" } }
+    },
+    "associate-foundations-mock2-13": {
+      karim: "What is the right first step as you set up a Project for your support team's recurring reporting task?"
+    },
+    "associate-foundations-mock3-13": {
+      karim: "Which is the better test of whether something belongs in your team's project knowledge?"
     },
     "s7fjhvu": { tomas: "Your manager asks you to compare two approved policy documents and explore interpretations before signing off conclusions. The task is occasional and nothing integrates with your tools. Which approach is best?" },
     "scib9wv": { tomas: "You script a small internal helper on the Messages API. The second request just says \"Now summarize the risks.\" and Claude has no idea what you mean. What is the best explanation and corrective action?" },

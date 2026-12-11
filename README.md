@@ -60,6 +60,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-11 12:56 UTC | [d47612c](https://github.com/mkmkmkHL/claude-cert-web/commit/d47612c3d062e10dc30b228074df669e8ab9327b) — deploy log update [skip ci] | [production](https://claude-cert-q7rhsr1lx-mkmkmk3.vercel.app) |
 | 2026-12-11 12:54 UTC | [b32aa1c](https://github.com/mkmkmkHL/claude-cert-web/commit/b32aa1c52055f6549cea0bc0caaac0edd805f997) — Merge pull request #22 from mkmkmkHL/full-bank-adaptation | [production](https://claude-cert-ccuotvtgi-mkmkmk3.vercel.app) |
 | 2026-12-11 12:53 UTC | [0a0a3da](https://github.com/mkmkmkHL/claude-cert-web/commit/0a0a3dac3eee528675db323a2779b790043b37a4) — exam engine: scenario coverage for 100% of Associate bank (166/166), 22 items with adapted options | [preview](https://claude-cert-8aig1nzhu-mkmkmk3.vercel.app) |
 | 2026-12-11 12:47 UTC | [2fa6966](https://github.com/mkmkmkHL/claude-cert-web/commit/2fa6966982fda2404ff98b3371e515c73db6a2ee) — deploy log update [skip ci] | [production](https://claude-cert-kxufbdb6l-mkmkmk3.vercel.app) |
@@ -69,7 +70,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-11 12:39 UTC | [7e6132e](https://github.com/mkmkmkHL/claude-cert-web/commit/7e6132e55d2462c40dcdc38e4a4d894dee46b48d) — deploy log update [skip ci] | [production](https://claude-cert-isoxk8m5g-mkmkmk3.vercel.app) |
 | 2026-12-11 12:38 UTC | [caf33fb](https://github.com/mkmkmkHL/claude-cert-web/commit/caf33fbcd47054d0ddecee4fdc100e8aeb335445) — Merge pull request #20 from mkmkmkHL/organic-cases | [production](https://claude-cert-f82xs08t8-mkmkmk3.vercel.app) |
 | 2026-12-11 12:36 UTC | [f7a9e1c](https://github.com/mkmkmkHL/claude-cert-web/commit/f7a9e1c6eb61cbeb7273a5937f009872a2faf6be) — exam engine: organic persona vignettes - varied narrative style + rolled second situation | [preview](https://claude-cert-aabg02wql-mkmkmk3.vercel.app) |
-| 2026-12-11 03:37 UTC | [3ba8981](https://github.com/mkmkmkHL/claude-cert-web/commit/3ba89817b2cbf65235db4928c6c13fe96a2ddabb) — deploy log update [skip ci] | [production](https://claude-cert-a2nk3ublc-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

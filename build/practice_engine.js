@@ -74,19 +74,19 @@
 
   var VARIANTS = {
     "associate-foundations-practice-1": {
-      lena: "Claude summarizes a lease clause in the Halston property contract for you and states that the termination clause requires 60 days\u2019 notice, citing section 14.2. The partner wants the clause summary by noon. What should you do first?",
+      lena: { s: "Claude summarizes a lease clause in the Halston property contract for you and states that the termination clause requires 60 days\u2019 notice, citing section 14.2. The partner wants the clause summary by noon. What should you do first?", o: { A: "Check section 14.2 of the lease and confirm the notice period before sending the clause summary to the partner" } },
       omar: "Claude summarizes a supplier warranty for a product page and states that claims require 60 days\u2019 written notice, citing section 14.2. You are about to send the summary to marketing for publication. What should you do first?"
     },
     "associate-foundations-practice-2": {
-      sam: "For a dental-clinic pitch, Claude drafts a one-page competitive analysis presenting market share figures for three competing products, with no sources. The figures look plausible. What is the appropriate handling?",
+      sam: { s: "For a dental-clinic pitch, Claude drafts a one-page competitive analysis presenting market share figures for three competing products, with no sources. The figures look plausible. What is the appropriate handling?", o: { A: "Include the figures, since plausibility is sufficient for the clinic pitch" } },
       omar: "Claude drafts category claims for a product comparison page and presents market share figures for three competitors without sources. The figures look plausible. What is the appropriate handling?"
     },
     "associate-foundations-practice-3": {
-      maya: "Your manager asks you for a quarterly claims report built from meeting notes, a spreadsheet summary, and last quarter\u2019s report. Claude\u2019s first attempt misses the required structure and tone. What is the most effective next step?",
+      maya: { s: "Your manager asks you for a quarterly claims report built from meeting notes, a spreadsheet summary, and last quarter\u2019s report. Claude\u2019s first attempt misses the required structure and tone. What is the most effective next step?", o: { D: "Break the claims-report work into forty single-sentence prompts" } },
       diego: "You are the chair of your department. You need Claude to produce a quarterly department report from meeting notes, a spreadsheet summary, and last quarter\u2019s report. The first attempt misses the required structure and tone. What is the most effective next step?"
     },
     "associate-foundations-practice-4": {
-      chen: "A teammate on your support floor prompts Claude to \u201canalyze our customer feedback and fix the problems.\u201d The output is generic. Which revision best applies task decomposition?",
+      chen: { s: "A teammate on your support floor prompts Claude to \u201canalyze our customer feedback and fix the problems.\u201d The output is generic. Which revision best applies task decomposition?", o: { C: "Paste more tickets from your backlog into the same prompt" } },
       aisha: "A colleague\u2019s prompt asks Claude to \u201canalyze our customer feedback and fix the problems.\u201d The output is generic. Which revision best applies task decomposition?"
     },
     "associate-foundations-practice-5": {
@@ -94,7 +94,7 @@
       sam: "You are a consultant advising small clinics. Your service drafts hundreds of short, routine appointment replies daily, and cost and speed matter more than nuance; occasionally a complex escalation needs careful reasoning. What is the sound model strategy?"
     },
     "associate-foundations-practice-6": {
-      priya: "The firm\u2019s monthly close involves collecting figures, drafting a variance commentary, and formatting a partner pack. You want Claude to help durably, not just once. What is the strongest approach?",
+      priya: { s: "The firm\u2019s monthly close involves collecting figures, drafting a variance commentary, and formatting a partner pack. You want Claude to help durably, not just once. What is the strongest approach?", o: { B: "Paste everything into a fresh chat each month and ask for the partner pack", D: "Use Claude only for spellchecking the final partner pack" } },
       sam: "A client clinic\u2019s monthly close involves collecting figures, drafting a variance commentary, and formatting a board pack. You want Claude to help durably, not just once. What is the strongest approach?"
     },
     "associate-foundations-practice-7": {
@@ -102,11 +102,11 @@
       priya: "The managing partner asks you whether Claude could \u201chandle our client onboarding.\u201d What is the right first move?"
     },
     "associate-foundations-practice-8": {
-      karim: "Your team\u2019s Project answers policy questions from an uploaded handbook. HR publishes a new handbook version. What must happen for the Project to stay trustworthy?",
+      karim: { s: "Your team\u2019s Project answers policy questions from an uploaded handbook. HR publishes a new handbook version. What must happen for the Project to stay trustworthy?", o: { D: "Tell users to mention the new handbook version in every prompt" } },
       aisha: "Your operations team\u2019s Project answers procedure questions from an uploaded handbook. HR publishes a new handbook version. What must happen for the Project to stay trustworthy?"
     },
     "associate-foundations-practice-9": {
-      nadia: "The clinic wants Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. Company policy forbids sharing personal data with external tools. What is the correct action?",
+      nadia: { s: "The clinic wants Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. Company policy forbids sharing personal data with external tools. What is the correct action?", o: { C: "Abandon the churn analysis" } },
       lena: "Your firm wants Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. The engagement letter forbids sharing personal data with external tools. What is the correct action?"
     },
     "associate-foundations-practice-10": {
@@ -114,19 +114,19 @@
       chen: "A support prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?"
     },
     "associate-foundations-practice-11": {
-      omar: "Claude produces a supplier comparison table where one row is marked \u201cdata unavailable\u201d and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?",
+      omar: { s: "Claude produces a supplier comparison table where one row is marked \u201cdata unavailable\u201d and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?", o: { D: "Ask Claude to search harder until every supplier row is populated" } },
       lena: "Claude produces a clause comparison table across leases where one row is marked \u201cdata unavailable\u201d and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?"
     },
     "associate-foundations-practice-12": {
-      maya: "Two runs of the same prompt give different figures for the same metric in your claims report. Which conclusion is supported?",
+      maya: { s: "Two runs of the same prompt give different figures for the same metric in your claims report. Which conclusion is supported?", o: { B: "The figures should be averaged to reduce variance in the claims report" } },
       omar: "Two runs of the same prompt give different figures for the same quality metric. Which conclusion is supported?"
     },
     "associate-foundations-practice-16": {
-      chen: "Your team wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?",
+      chen: { s: "Your team wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?", o: { D: "Letting each agent write their own health-summary prompt" } },
       aisha: "Operations wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?"
     },
     "associate-foundations-practice-17": {
-      priya: "You are running the firm\u2019s monthly reporting. Which task in the process is the weakest candidate for delegation to Claude?",
+      priya: { s: "You are running the firm\u2019s monthly reporting. Which task in the process is the weakest candidate for delegation to Claude?", o: { D: "Deciding which underperforming client to escalate to the partners" } },
       nadia: "You are running the clinic\u2019s monthly reporting. Which task in the process is the weakest candidate for delegation to Claude?"
     },
     "associate-foundations-practice-20": {
@@ -134,16 +134,16 @@
       chen: "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?"
     },
     "associate-foundations-practice-13": {
-      lena: "You are reviewing a supplier master agreement for your firm. Claude extracts every payment term from a 40-page contract and the output lists four terms, cleanly formatted. What is the first check?"
+      lena: { s: "You are reviewing a supplier master agreement for your firm. Claude extracts every payment term from a 40-page contract and the output lists four terms, cleanly formatted. What is the first check?", o: { D: "Read the MSA's payment sections to confirm no term was omitted" } }
     },
     "associate-foundations-practice-14": {
-      omar: "A trend summary you commissioned for your catalog states a conclusion that contradicts your own reading of the source. What should you do?"
+      omar: { s: "A trend summary you commissioned for your catalog states a conclusion that contradicts your own reading of the source. What should you do?", o: { C: "Defer to your own reading of the supplier data and treat the summary as wrong" } }
     },
     "associate-foundations-practice-15": {
       lena: "Claude produces a well-argued recommendation on a legal-operations topic where you have no expertise, with no citations. What is the appropriate use of it?"
     },
     "associate-foundations-practice-18": {
-      chen: "A reporting prompt works well for one analyst on your support floor and poorly for three others using the same prompt. What is the most likely cause?"
+      chen: { s: "A reporting prompt works well for one analyst on your support floor and poorly for three others using the same prompt. What is the most likely cause?", o: { B: "The other three analysts need a more capable model" } }
     },
     "associate-foundations-practice-21": {
       nadia: "Your clinic is writing its AI usage rules. Which statement about instructing a model not to do something is accurate?"
@@ -155,7 +155,7 @@
       nadia: "Your clinic is drafting guidance on AI disclosure. When is disclosing that AI assisted a piece of work most clearly warranted?"
     },
     "associate-foundations-practice-24": {
-      maya: "Your claim-status email prompt produces output that is accurate but consistently too long for the claims portal. What is the most reliable fix?"
+      maya: { s: "Your claim-status email prompt produces output that is accurate but consistently too long for the claims portal. What is the most reliable fix?", o: { A: "Add \\\"be concise\\\" to the claim-status prompt" } }
     },
     "associate-foundations-practice-25": {
       diego: "You need output in a specific structure every time so it can be pasted into your department's rubric template. What is the most effective technique?"
@@ -164,13 +164,13 @@
       maya: "A long prompt with many rules for claim letters produces output that follows some rules and ignores others. What should you try first?"
     },
     "associate-foundations-practice-27": {
-      diego: "Which detail most improves a prompt asking Claude to review a curriculum document for your department?"
+      diego: { s: "Which detail most improves a prompt asking Claude to review a curriculum document for your department?", o: { C: "Attaching several similar curriculum documents for comparison" } }
     },
     "associate-foundations-practice-28": {
       priya: "An accountant at your firm must read a 200-page audit report once and answer a single question. Which consideration should lead the choice?"
     },
     "associate-foundations-practice-29": {
-      sam: "You are advising a dental clinic on Claude. When does working in a Claude Project make more sense than an API integration?"
+      sam: { s: "You are advising a dental clinic on Claude. When does working in a Claude Project make more sense than an API integration?", o: { B: "When the clinic's output must be inserted into another system automatically" } }
     },
     "associate-foundations-practice-30": {
       priya: "A team at the firm asks whether to move to a larger model because outputs are inconsistent. What should be established first?"
@@ -445,7 +445,7 @@
               questions: picked.map(function (q) {
                 var ans = q.answers || [q.answer];
                 var pairs = shuffle(Object.keys(q.options).sort().map(function (k) {
-                  return { text: q.options[k], correct: ans.indexOf(k) >= 0 };
+                  return { text: q.options[k], correct: ans.indexOf(k) >= 0, k: k };
                 }));
                 var correct = [];
                 pairs.forEach(function (p, i) { if (p.correct) correct.push(i); });
@@ -453,7 +453,11 @@
               }) };
     var prev = null;
     state.questions.forEach(function (it) {
-      if (scen) { it.cs = pickCase(slug, it.q.domain, prev, variantsFor(it.q)); prev = it.cs; }
+      if (scen) {
+        it.cs = pickCase(slug, it.q.domain, prev, variantsFor(it.q)); prev = it.cs;
+        var v = (variantsFor(it.q) || {})[it.cs.id];
+        if (v && typeof v === "object") it.adp = v;
+      }
     });
     render();
   }
@@ -737,11 +741,12 @@
     var tagRow = h("div", "flex items-center justify-between gap-3 flex-wrap");
     tagRow.appendChild(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-interactive text-text-secondary tracking-wider uppercase",
       item.q.domain));
-    var stem = item.cs ? ((variantsFor(item.q) || {})[item.cs.id] || null) : null;
+    var stem = null, vraw = item.cs ? (variantsFor(item.q) || {})[item.cs.id] : null;
+    if (vraw) stem = (typeof vraw === "object" ? vraw.s : vraw) || null;
     if (item.multi) tagRow.insertBefore(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-primary-container/15 text-primary tracking-wider uppercase",
       "Multi-select \u00b7 all that apply"), tagRow.lastChild);
     if (stem) tagRow.insertBefore(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-tertiary/15 text-tertiary tracking-wider uppercase",
-      "Scenario variant"), tagRow.lastChild);
+      item.adp ? "Adapted to scenario" : "Scenario variant"), tagRow.lastChild);
 
     tagRow.appendChild(btn("p-1.5 rounded hover:bg-surface-container flex items-center gap-1 font-label-sm text-label-sm " +
       (state.flags[state.index] ? "text-primary" : "text-text-secondary"),
@@ -789,7 +794,7 @@
         head.appendChild(h("span", "font-label-sm text-label-sm text-primary font-medium", item.multi ? "Selected " + item.sel.length : "Selected"));
       }
       body.appendChild(head);
-      body.appendChild(h("p", "font-body-md text-body-md text-on-surface", pair.text));
+      body.appendChild(h("p", "font-body-md text-body-md text-on-surface", (item.adp && item.adp.o && item.adp.o[pair.k]) || pair.text));
       b.appendChild(body);
       b.addEventListener("click", function () {
         if (state.review || state.finished) return;  // finished: session scored (done: {} is a legacy field)

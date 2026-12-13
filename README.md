@@ -60,6 +60,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-13 03:01 UTC | [73b4c16](https://github.com/mkmkmkHL/claude-cert-web/commit/73b4c16f7e44ac508d251e3e9b8362fa754d3987) — deploy log update [skip ci] | [production](https://claude-cert-6rsvhmv7s-mkmkmk3.vercel.app) |
 | 2026-12-12 22:34 UTC | [ec0fe2f](https://github.com/mkmkmkHL/claude-cert-web/commit/ec0fe2fe57f731f5c1de1e3f593d65a3664a28ec) — deploy log update [skip ci] | [production](https://claude-cert-1dmsus14h-mkmkmk3.vercel.app) |
 | 2026-12-12 11:14 UTC | [ec0fe2f](https://github.com/mkmkmkHL/claude-cert-web/commit/ec0fe2fe57f731f5c1de1e3f593d65a3664a28ec) — deploy log update [skip ci] | [production](https://claude-cert-jqra97wus-mkmkmk3.vercel.app) |
 | 2026-12-11 23:49 UTC | [d6cf476](https://github.com/mkmkmkHL/claude-cert-web/commit/d6cf476288cb11bd5cdec6079e73da6cb6d7aeae) — deploy log update [skip ci] | [production](https://claude-cert-gi9lwd895-mkmkmk3.vercel.app) |
@@ -69,7 +70,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-11 12:53 UTC | [0a0a3da](https://github.com/mkmkmkHL/claude-cert-web/commit/0a0a3dac3eee528675db323a2779b790043b37a4) — exam engine: scenario coverage for 100% of Associate bank (166/166), 22 items with adapted options | [preview](https://claude-cert-8aig1nzhu-mkmkmk3.vercel.app) |
 | 2026-12-11 12:47 UTC | [2fa6966](https://github.com/mkmkmkHL/claude-cert-web/commit/2fa6966982fda2404ff98b3371e515c73db6a2ee) — deploy log update [skip ci] | [production](https://claude-cert-kxufbdb6l-mkmkmk3.vercel.app) |
 | 2026-12-11 12:47 UTC | [1938ee8](https://github.com/mkmkmkHL/claude-cert-web/commit/1938ee865e760db199bf0d0a1e0761a534698662) — Merge pull request #21 from mkmkmkHL/adapted-options | [production](https://claude-cert-bcb06823s-mkmkmk3.vercel.app) |
-| 2026-12-11 12:46 UTC | [1938ee8](https://github.com/mkmkmkHL/claude-cert-web/commit/1938ee865e760db199bf0d0a1e0761a534698662) — Merge pull request #21 from mkmkmkHL/adapted-options | [production](https://claude-cert-epxu27sha-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

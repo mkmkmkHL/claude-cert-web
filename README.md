@@ -77,4 +77,4 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 **Agents: read `CONTEXT.md` first — full workflow, gotchas, recipes and the bank-governance rule. Log notable changes in `CHANGELOG.md`.**
 
-<!-- 2026-12-14: vkorost/claude-certified-developer-guide removed from this site and from the build. The author relicensed the repository to All rights reserved; its pages are no longer cloned or published. The private mirror repo is kept for the record only. -->
+<!-- 2026-12-14: vkorost/claude-certified-developer-guide removed from this site and from the build. The author relicensed the repository to All rights reserved; its pages are no longer cloned or published. He stays credited on the Sources page as a former source; the private mirror is kept for the record only. -->

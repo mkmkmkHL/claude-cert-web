@@ -16,7 +16,9 @@ REPO = os.path.normpath(os.path.join(ROOT, ".."))
 SRC = os.path.normpath(os.path.join(REPO, "_amey", "site-src"))
 RAY = os.path.normpath(os.path.join(REPO, "_ray"))
 PAU = os.path.normpath(os.path.join(REPO, "_pau"))
-VK = os.path.normpath(os.path.join(REPO, "_vk"))
+VK = os.path.normpath(os.path.join(REPO, "vendor", "vkorost"))  # frozen archive, not a clone
+CCPREP = os.path.normpath(os.path.join(REPO, "_cc"))
+BRZ = os.path.normpath(os.path.join(REPO, "_brz"))
 PRE = os.path.normpath(os.path.join(REPO, "_pre"))
 CCDVP = os.path.normpath(os.path.join(REPO, "_ccdvp"))
 GW = os.path.normpath(os.path.join(REPO, "_gw"))
@@ -27,9 +29,10 @@ HUB = os.path.normpath(os.path.join(REPO, "_hub"))
 OUT = os.path.normpath(os.path.join(REPO, "_site"))
 RAY_GITHUB = "https://github.com/raybeecham/claude-certified-associate-foundations/blob/main/"
 PAU_GITHUB = "https://github.com/paullarionov/claude-certified-architect/blob/main/"
-VK_GITHUB = "https://github.com/vkorost/claude-certified-developer-guide/blob/main/"
+VK_GITHUB = "https://github.com/vkorost/claude-certified-developer-guide/tree/0ece959/"  # archived commit
 PRE_GITHUB = "https://github.com/preporato/claude-certification-guide/blob/main/"
 CCDVP_GITHUB = "https://github.com/pjsofts/claude-certified-developer-guide/blob/main/"
+CCPREP_GITHUB = "https://github.com/CorporateChittyChat/claude-certification-prep/blob/main/"
 EVG_GITHUB = "https://github.com/evggzzz/ccao-f-guide/blob/main/"
 HAMZA_GITHUB = "https://github.com/hamzafarooq/claude-certified-architect/blob/main/"
 HUB_GITHUB = "https://github.com/Laverde97/claude-certification-hub/blob/gh-pages/"
@@ -330,6 +333,74 @@ def hamza_groups():
         pages.append(("hamza/%s.html" % f[:-3], label, os.path.join(d, f)))
     return [{"label": "CCAR-F domain cheats \u00b7 hamzafarooq", "prefix": "hamza/", "pages": pages}]
 
+CCPREP_TRACKS = [("ccao-f", "Associate \u00b7 prep", "associate-foundations"),
+                 ("ccdv-f", "Developer Foundations \u00b7 prep", "developer-foundations"),
+                 ("ccdv-p", "Developer Professional \u00b7 prep", "developer-professional"),
+                 ("ccar-f", "Architect Foundations \u00b7 prep", "architect-foundations"),
+                 ("ccar-p", "Architect Professional \u00b7 prep", "architect-professional")]
+
+def ccprep_groups():
+    """CorporateChittyChat/claude-certification-prep (CC BY-NC-SA 4.0): per-track md guides + mocks."""
+    if not os.path.isdir(CCPREP):
+        return []
+    groups = []
+    for d, label, _sec in CCPREP_TRACKS:
+        dd = os.path.join(CCPREP, d)
+        if not os.path.isdir(dd):
+            continue
+        pages = []
+        for root, dirs, files in os.walk(dd):
+            dirs.sort()
+            for fn in sorted(files):
+                if not fn.endswith(".md"):
+                    continue
+                rel = os.path.relpath(os.path.join(root, fn), dd).replace("\\", "/")[:-3]
+                stem = rel.split("/")[-1]
+                title = "About" if stem == "README" else re.sub(r"^\d+-", "", stem).replace("-", " ").title()
+                pages.append(("certprep/%s/%s.html" % (d, "index" if rel == "README" else rel),
+                              title, os.path.join(root, fn)))
+        if pages:
+            groups.append({"label": label, "prefix": "certprep/" + d + "/", "pages": pages})
+    return groups
+
+def brz_items():
+    """CCDV-F bank: Breeganzo/CCDV-F-Preparation (MIT), data/questions-*.js."""
+    if not os.path.isdir(BRZ):
+        return []
+    import ast as _ast, re as _re
+    letters = "ABCDEFG"
+    out = []
+    datad = os.path.join(BRZ, "data")
+    for fn in sorted(os.listdir(datad)):
+        if not (fn.startswith("questions-") and fn.endswith(".js")):
+            continue
+        txt = open(os.path.join(datad, fn), encoding="utf-8").read()
+        dm = _re.search(r"Domain \d+ - ([^\n*-]+)", txt)
+        dom = dm.group(1).strip() if dm else "Blueprint supplement"
+        for blk in txt.split('{ id:"')[1:]:
+            def g(pat):
+                m = _re.search(pat, blk, _re.S)
+                return _ast.literal_eval('"' + m.group(1) + '"') if m else ""
+            stem = g(r'stem:\s*"((?:[^"\\]|\\.)*)"')
+            om = _re.search(r"opts:\s*\[(.*?)\]", blk, _re.S)
+            cm = _re.search(r"correct:\s*\[([\d,\s]+)\]", blk)
+            if not stem or not om or not cm:
+                continue
+            opts = [_ast.literal_eval('"' + o + '"')
+                    for o in _re.findall(r'"((?:[^"\\]|\\.)*)"', om.group(1), _re.S)]
+            idx = [int(i) for i in cm.group(1).split(",") if i.strip()]
+            if not idx or min(idx) < 0 or max(idx) >= len(opts):
+                continue
+            doc = g(r'doc:\{t:"(?:[^"\\]|\\.)*",\s*u:"((?:[^"\\]|\\.)*)"')
+            why = g(r'why:\s*"((?:[^"\\]|\\.)*)"')
+            out.append({"exam": "developer-foundations", "question": stem,
+                        "options": {letters[i]: o for i, o in enumerate(opts)},
+                        "answer": letters[idx[0]], "answers": [letters[i] for i in idx],
+                        "multi": len(idx) > 1,
+                        "rationale": (why + (" (reference: " + doc + ")" if doc else "")).strip(),
+                        "domain": dom})
+    return out
+
 def vk_groups():
     if not os.path.isdir(VK):
         return []
@@ -451,6 +522,7 @@ def bank_extra():
                         "multi": len(idx) > 1, "rationale": _jsstr("rationale", blk),
                         "domain": gwdom.get((_re.search(r"domain: (\d+)", blk) or ["", ""])[1], "General")})
     out += ut_items()
+    out += brz_items()
     return out
 
 def ut_items():
@@ -548,7 +620,7 @@ def ccdvp_groups():
     return groups
 
 def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, guide_order=None,
-             vk=None, pre=None, ccdvp=None, evg=None, hamza=None, hub=None):
+             vk=None, pre=None, ccdvp=None, evg=None, hamza=None, hub=None, ccprep=None):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
              % (" nav-active" if current_sec is None else "")]
     for idx, (sec, st) in enumerate(EXAMS):
@@ -567,7 +639,9 @@ def nav_html(current_sec, current_url="", ray=None, pau=None, exam_pages=None, g
         if idx == 0 and ray:
             nav_groups_block(items, ray, current_url, "Associate course \u00b7 Ray Beecham")
         if idx == 1 and vk:
-            nav_groups_block(items, vk, current_url, "Developer guide \u00b7 vkorost")
+            nav_groups_block(items, vk, current_url, "Developer guide \u00b7 vkorost (archive)")
+        if idx == 1 and ccprep:
+            nav_groups_block(items, ccprep, current_url, "Cert prep \u00b7 CorporateChittyChat")
         if idx == 2 and ccdvp:
             nav_groups_block(items, ccdvp, current_url, "Developer professional \u00b7 pjsofts")
         if idx == 3 and pau:
@@ -717,7 +791,8 @@ def main():
 
     ray = ray_groups()
     pau = pau_groups()
-    vk = []  # vkorost relicensed to All rights reserved 2026-12; redistribution withdrawn
+    vk = vk_groups()  # vendored frozen archive (see vendor/vkorost/PROVENANCE.md)
+    ccprep = ccprep_groups()
     pre = pre_groups()
     ccdvp = ccdvp_groups()
     evg = evg_groups()
@@ -727,6 +802,8 @@ def main():
                   "/ray-beecham/docs/index.html", "ray-beecham"),
                  (pau, PAU_GITHUB, "paullarionov/", "Architect guide \u00b7 paullarionov",
                   "/paullarionov/index.html", "pau"),
+                 (vk, VK_GITHUB, "vkorost/", "Developer guide \u00b7 vkorost (archived)",
+                  "/vkorost/00-preface.html", "vk"),
                  (pre, PRE_GITHUB, "preporato/", "Exam guides \u00b7 preporato",
                   "/preporato/ccao-f/index.html", "pre"),
                  (ccdvp, CCDVP_GITHUB, "ccdvp/", "Developer professional \u00b7 pjsofts",
@@ -736,7 +813,9 @@ def main():
                  (hamza, HAMZA_GITHUB, "hamza/", "CCAR-F domain cheats \u00b7 hamzafarooq",
                   "/hamza/domain1.html", "hamza"),
                  (hub, HUB_GITHUB, "hub/", "CCAR-F lesson library \u00b7 Laverde97 (attribution)",
-                  "/hub/en/certifications/ccar-f/domains/01-agentic-architecture/index.html", "hub")]
+                  "/hub/en/certifications/ccar-f/domains/01-agentic-architecture/index.html", "hub"),
+                 (ccprep, CCPREP_GITHUB, "certprep/", "Cert prep \u00b7 CorporateChittyChat",
+                  "/certprep/ccdv-f/index.html", "ccprep")]
     prefix_of = {}
     for groups, gh, prefix, sect, sect_url, sec in src_specs:
         prefix_of[sec] = prefix
@@ -752,6 +831,11 @@ def main():
     built = []
     for src, outrel, sect, sect_url, sec, grp, gh in pages:
         title, html, toc = read_hub(src) if sec == "hub" else read_md(src)
+        if sec == "vk":  # vendored archive: readers must know this is a frozen snapshot, not the live guide
+            html = ('<div style="border-left:3px solid #f0a202;background:rgba(240,162,2,.09);'
+                    'padding:10px 14px;margin:0 0 20px;border-radius:6px">Archived snapshot of the last '
+                    'openly licensed version of this guide (CC BY-NC-SA 4.0, upstream commit <code>0ece959</code>). '
+                    'The author has since withdrawn the licence, so these chapters are frozen and no longer updated.</div>' + html)
         if grp:
             html = externalize(html, outrel, included, gh, prefix_of[sec])
         built.append((sect, sect_url, sec, title, html, toc, outrel))
@@ -760,7 +844,7 @@ def main():
     for idx, (sect, sect_url, sec, title, html, toc, outrel) in enumerate(built):
         js = "".join('<script src="/javascripts/%s"></script>' % j for j in PAGE_JS.get(outrel, []))
         out = SHELL % dict(title=title,
-                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza, hub),
+                           nav=nav_html(sec, outrel, ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza, hub, ccprep),
                            crumb=crumb(sect, sect_url, title),
                            body=html, toc=toc_html(toc), maincls="page-wrap",
                            prevnext=prevnext_html(idx, titles) + js)
@@ -773,7 +857,7 @@ def main():
     body = fix_links(body)
     h2s = re.findall(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S)
     toc = [(2, i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in h2s]
-    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza, hub), crumb="",
+    out = SHELL % dict(title="Claude Certifications", nav=nav_html(None, "", ray, pau, exam_pages, guide_order, vk, pre, ccdvp, evg, hamza, hub, ccprep), crumb="",
                        body=body, toc=toc_html(toc), maincls="home-wrap",
                        prevnext='<footer class="pn"><span></span><div class="pn-mid">Unofficial study hub \u00b7 content \u00a9 its authors (see Sources)</div><a class="pn-link pn-next" href="/guide/index.html">Program guide \u2192</a></footer><script src="/javascripts/home.js"></script>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(out)
@@ -844,9 +928,11 @@ def main():
           % (n_amey + len(ccdvp) + len(extra), n_amey, len(ccdvp), len(conv0), len(extra), len(extra0),
              len(conv0) + len(extra0) - len(ccdvp) - len(extra)))
     total_q = format(n_amey + len(ccdvp) + len(extra), ",")
+    # one community source per upstream the build pulls, plus the vendored vkorost archive
+    n_src = sum(1 for l in open(os.path.join(ROOT, "build.sh"), encoding="utf-8") if l.startswith("git clone")) + 1
     ip = os.path.join(OUT, "index.html")  # home page is written before the bank exists; fill {{QS}} now
     _home = open(ip, encoding="utf-8").read()
-    open(ip, "w", encoding="utf-8").write(_home.replace("{{QS}}", total_q))
+    open(ip, "w", encoding="utf-8").write(_home.replace("{{QS}}", total_q).replace("{{SRC}}", str(n_src)))
     hjs = os.path.join(OUT, "javascripts", "home.js")
     if os.path.exists(hjs):  # upstream widget: point its CTA at our engine, refresh stale count
         h = open(hjs, encoding="utf-8").read()

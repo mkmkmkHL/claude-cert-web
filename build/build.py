@@ -717,7 +717,7 @@ def main():
 
     ray = ray_groups()
     pau = pau_groups()
-    vk = vk_groups()
+    vk = []  # vkorost relicensed to All rights reserved 2026-12; redistribution withdrawn
     pre = pre_groups()
     ccdvp = ccdvp_groups()
     evg = evg_groups()
@@ -727,8 +727,6 @@ def main():
                   "/ray-beecham/docs/index.html", "ray-beecham"),
                  (pau, PAU_GITHUB, "paullarionov/", "Architect guide \u00b7 paullarionov",
                   "/paullarionov/index.html", "pau"),
-                 (vk, VK_GITHUB, "vkorost/", "Developer guide \u00b7 vkorost",
-                  "/vkorost/00-preface.html", "vk"),
                  (pre, PRE_GITHUB, "preporato/", "Exam guides \u00b7 preporato",
                   "/preporato/ccao-f/index.html", "pre"),
                  (ccdvp, CCDVP_GITHUB, "ccdvp/", "Developer professional \u00b7 pjsofts",
@@ -811,6 +809,12 @@ def main():
         os.remove(pdf)
     import json as _json
     bjp = os.path.join(OUT, "assets", "question-bank.json")
+    rootjp = os.path.normpath(os.path.join(SRC, os.pardir, "question-bank.json"))
+    if os.path.exists(rootjp):  # upstream keeps the site-src copy stale; root file is the source of truth
+        _a = _json.load(open(rootjp, encoding="utf-8"))
+        _s = _json.load(open(bjp, encoding="utf-8")) if os.path.exists(bjp) else None
+        if _s is None or len(_a.get("questions", [])) > len(_s.get("questions", [])):
+            open(bjp, "w", encoding="utf-8").write(_json.dumps(_a))
     if os.path.exists(bjp):  # upstream data bug: answer key A contradicts its own rationale; correct answer is B
         bank = _json.load(open(bjp, encoding="utf-8"))
         for q in bank["questions"]:
@@ -820,9 +824,8 @@ def main():
                     q["answers"] = ["B"]
         open(bjp, "w", encoding="utf-8").write(_json.dumps(bank))
     seenq = set()
-    abjp = os.path.join(SRC, "assets", "question-bank.json")
-    if os.path.exists(abjp):
-        seenq = {_normq(q["question"]) for q in _json.load(open(abjp, encoding="utf-8"))["questions"]}
+    if os.path.exists(bjp):
+        seenq = {_normq(q["question"]) for q in _json.load(open(bjp, encoding="utf-8"))["questions"]}
     n_amey = len(seenq)
     conv0, ccdvp = 0, []
     qjp = os.path.join(CCDVP, "exam", "questions.json")

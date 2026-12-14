@@ -164,7 +164,7 @@
       maya: "A long prompt with many rules for claim letters produces output that follows some rules and ignores others. What should you try first?"
     },
     "associate-foundations-practice-27": {
-      diego: { s: "Which detail most improves a prompt asking Claude to review a curriculum document for your department?", o: { C: "Attaching several similar curriculum documents for comparison" } }
+      diego: { s: "Which detail most improves a prompt asking Claude to review a curriculum document for your department?", o: { A: "Stating that the review should be thorough, so that nothing in the curriculum document is passed over lightly.", C: "Attaching several similar curriculum documents for comparison, so the model can see what ordinary ones look like." } }
     },
     "associate-foundations-practice-28": {
       priya: "An accountant at your firm must read a 200-page audit report once and answer a single question. Which consideration should lead the choice?"
@@ -327,6 +327,15 @@
     },
     "associate-foundations-mock3-13": {
       karim: "Which is the better test of whether something belongs in your team's project knowledge?"
+    },
+    "associate-foundations-practice-36": {
+      nadia: { s: "At your clinic, a team wants to install a third-party Skill from outside the organization to reformat patient-facing documents. It would run against documents that include patient names and commercial terms with suppliers. How should this be classified?", o: { B: "Inappropriate, because no third-party Skill may touch patient material" } }
+    },
+    "associate-foundations-practice-37": {
+      nadia: "You are Nadia. You need statistics from a spreadsheet of clinic staff records. The analysis requires the file itself, since the calculation runs over the rows. The file includes names, salaries, and home addresses. What is the appropriate way to proceed?"
+    },
+    "associate-foundations-practice-38": {
+      nadia: "Your clinic's policy requires that AI-assisted advice to patients be reviewed by a named person before it is sent. Reviewing a quarter's work, you find most advice was reviewed, and the unreviewed items all came from two people who say they did not know the requirement applied to drafts. What distinguishes the right corrective action here?"
     },
     "s7fjhvu": { tomas: "Your manager asks you to compare two approved policy documents and explore interpretations before signing off conclusions. The task is occasional and nothing integrates with your tools. Which approach is best?" },
     "scib9wv": { tomas: "You script a small internal helper on the Messages API. The second request just says \"Now summarize the risks.\" and Claude has no idea what you mean. What is the best explanation and corrective action?" },

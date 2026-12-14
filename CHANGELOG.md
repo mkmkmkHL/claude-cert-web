@@ -2,6 +2,13 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-14 — Upstream refresh: vkorost takedown + 19 new Amey questions (PR)
+
+- **Takedown: vkorost/claude-certified-developer-guide removed.** The upstream went private and relicensed to “All rights reserved” (was CC BY-NC-SA 4.0), so its 28 pages under `/vkorost/` are no longer cloned, built or linked: clone removed from `build.sh`, `vk_groups()` detached, Sources card removed from the home page, README/CONTEXT cleaned, and the private mirror’s `sync-upstream` workflow disabled. Local copy kept out of git (`_vk_takedown_backup/`) for the record.
+- **Amey bank: root `question-bank.json` is now the source of truth** (409 questions). Upstream has been updating that file and letting `site-src/assets/question-bank.json` go stale since 2026-12-09; the build now prefers whichever file has more questions, so the site tracks the live bank. **+19 questions** → bank **1,228 → 1,247** (CCAO-F +3, CCDV-F +8, CCAR-F +8). Amey also rewrote wording in 136 existing questions; no answer key changed.
+- **Engine:** `practice-27` option override retargeted (upstream changed what option C says — it is now the vague “stating it should be thorough” distractor, so both A and C are overridden). The 3 new CCAO-F questions are flavoured for Exam Engine (Nadia · clinic); Associate coverage stays complete at **169/169**.
+- Upstream restructuring checked and absorbed with no parser changes: paullarionov moved content into `exams/` + `anki/` (guide files still at root, “View original” links verified 200), preporato added `ccao-ccav-exam-prep`, `cca-f`, `ccav-f` and an LLM study model next door (same 797 extra questions parsed).
+
 ## 2026-12-08 — Site goes public: landing revamp + curator README (PR)
 
 - Repo `mkmkmkHL/claude-cert-web` is now **PUBLIC**. The hub presents itself as a curator, not an author: hero rewritten (stats badge 1,228 questions / 12 sources / refreshed nightly, new "How this hub works" panel), Amey-note callout removed from the hero, and Amey links there/quick-jump/feedback now point at **this** repo (header GitHub button too). Original authors keep full credit on the Sources section + per-page footers ("Unofficial study hub · content © its authors").

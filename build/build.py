@@ -843,6 +843,10 @@ def main():
     print("question bank: %d unique (amey %d + ccdvp %d/%d + extra %d/%d; %d duplicate(s) dropped)"
           % (n_amey + len(ccdvp) + len(extra), n_amey, len(ccdvp), len(conv0), len(extra), len(extra0),
              len(conv0) + len(extra0) - len(ccdvp) - len(extra)))
+    total_q = format(n_amey + len(ccdvp) + len(extra), ",")
+    ip = os.path.join(OUT, "index.html")  # home page is written before the bank exists; fill {{QS}} now
+    _home = open(ip, encoding="utf-8").read()
+    open(ip, "w", encoding="utf-8").write(_home.replace("{{QS}}", total_q))
     hjs = os.path.join(OUT, "javascripts", "home.js")
     if os.path.exists(hjs):  # upstream widget: point its CTA at our engine, refresh stale count
         h = open(hjs, encoding="utf-8").read()

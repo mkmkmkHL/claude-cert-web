@@ -21,16 +21,16 @@ Five certifications: Associate–F, Developer–F, Developer–P (CCDV-P, effect
 | `/hamza/` | [hamzafarooq/claude-certified-architect](https://github.com/hamzafarooq/claude-certified-architect) (MIT, 5 per-domain CCAR-F cheat sheets) | Architect – Foundations |
 | `/hub/` | [Laverde97/claude-certification-hub](https://github.com/Laverde97/claude-certification-hub) (**no license — used with attribution**; 160-page CCAR-F lesson library, consumed as the built `gh-pages` branch so generated code snippets are included) | Architect – Foundations |
 
-## Practice question bank — 1,228 unique questions
+## Practice question bank — 1,247 unique questions
 
 Regenerated from the fresh clones on **every build** (push + nightly), so it always matches upstream. Questions are **shuffled per session** (order + answer options), and the build **dedupes across all sources** (case/punctuation-insensitive; first source wins), so the same question is never served twice.
 
 | Exam | Qs | Sources |
 |---|---|---|
-| Associate – Foundations | 166 | Amey 3 mocks + raybeecham + preporato |
-| Developer – Foundations | 163 | Amey 3 mocks + gwythyr (M. Purcell) + preporato |
+| Associate – Foundations | 169 | Amey 3 mocks + raybeecham + preporato |
+| Developer – Foundations | 171 | Amey 3 mocks + gwythyr (M. Purcell) + preporato |
 | Developer – Professional | 141 | Amey 3 mocks + pjsofts + preporato |
-| Architect – Foundations | 438 | Amey 3 mocks + preporato + utkarsh1agarwal (6 mocks) |
+| Architect – Foundations | 446 | Amey 3 mocks + preporato + utkarsh1agarwal (6 mocks) |
 | Architect – Professional | 320 | Amey 3 mocks + preporato + utkarsh1agarwal (3 mocks) |
 
 Assets: `question-bank.json` (Amey, as-is) + `question-bank-ccdvp.json` + `question-bank-extra.json` (converted by `build.py`). Both practice pages merge them.

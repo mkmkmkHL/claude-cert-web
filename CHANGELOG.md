@@ -2,6 +2,14 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-15 — Site and notes organised by certification
+
+- **Navigation is now generated per certification.** Every upstream is one row in a `SOURCES` registry in `build.py`, and every page group carries the certification it belongs to. The sidebar shows only that certification's material, so Developer–Foundations no longer lists Architect prep and preporato's Associate guides no longer hide under Architect–Professional. The “Cheat sheets & study” grab-bag is gone: evggzzz now sits under Associate, pjsofts’ cheat sheet under Developer–Professional, hamza under Architect–Foundations.
+- **Each certification's landing page gained “All study material for this certification”**: every upstream that feeds it, page counts, and that certification's live question count (`{{QSC}}`, filled from the assembled bank like the hero's `{{QS}}`).
+- **paullarionov's practical exam simulator is now reachable** — it was copied into the build but nothing linked it. It ships as the self-contained app it is, linked from the Architect–Foundations nav and its material index; its 8 non-English copies are no longer built (we ship English content everywhere else).
+- **Notes consolidated into `NOTES.md`, organised by certification** (was: overlapping source tables in `README.md` and `CONTEXT.md`, plus scattered build/ licence / engine facts). `CONTEXT.md` is deleted; its still-true facts moved into the certification sections or the cross-cutting ones. README keeps the public story and now lists sources grouped by certification, with the three rows that had drifted off it (CorporateChittyChat, Breeganzo, the vkorost archive).
+- Checked: 526 pages, 0 broken internal links, every certification's sidebar holds only its own material and reaches every page of it, and all five landing pages show a count matching the bank (169 / 351 / 141 / 446 / 320 = 1,427).
+
 ## 2026-12-14 — Upstream refresh: vkorost frozen, two new CCDV-F sources, bank 1,427 (PR)
 
 - **vkorost/claude-certified-developer-guide: frozen archive instead of a live source.** The upstream went private and relicensed to “All rights reserved” (it was CC BY-NC-SA 4.0 when we wired it). Owner decision: keep the knowledge published but stop touching upstream, so the 28 chapters now come from `vendor/vkorost/` — a vendored copy of upstream commit `0ece959`, the last CC BY-NC-SA state, with that licence file and `PROVENANCE.md` (which also lists the exact removal steps). `build.sh` no longer clones it, the mirror’s `sync-upstream` workflow is disabled, every page carries a banner saying it is a frozen snapshot, and the Sources card reads “Archived snapshot · not updated”.

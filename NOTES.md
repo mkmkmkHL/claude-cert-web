@@ -1,0 +1,240 @@
+# Maintenance notes
+
+Picks up a cold reader (human or agent): how the site is built, what each certification has, and what is
+known to break. Public-facing copy lives in [README.md](README.md); shipped history in
+[CHANGELOG.md](CHANGELOG.md); Vercel history in [DEPLOYS.md](DEPLOYS.md); UI tokens in
+[build/DESIGN.md](build/DESIGN.md). **This file is the only place maintenance facts go** — when you add a
+source, a bank, or a gotcha, edit the certification section here, nowhere else.
+
+Numbers below are from the 2026-12-15 build: 526 pages, 1,427 unique questions, 13 sources. Regenerated
+facts (`{{QS}}`, `{{SRC}}`, `{{QSC}}`) come from `build.py`, so stale counts cannot ship.
+
+## How the repo maps to the site
+
+| Thing | Where |
+|---|---|
+| Frontend + pipeline | `mkmkmkHL/claude-cert-web`, branch `main`, public. No content pages are committed here (one approved exception, below). |
+| Build | `vercel.json` → `bash build/build.sh` (venv + `git clone` each upstream + Amey's `assemble.sh` + `build/build.py`) → `_site/`. Vercel caps an inline `buildCommand` at 256 chars, so it stays a script. |
+| Deploy | Vercel project `claude-cert-mk` (team `mkmkmk3`), production = `main`. Push → live in ~1 min. Deployment URLs rotate per build; the project URL is stable. |
+| Refresh | Push to `main`, plus nightly `.github/workflows/daily-rebuild.yml` (06:30 UTC) firing the Vercel deploy hook (secret `VERCEL_DEPLOY_HOOK`). Without it content freezes until the next push. |
+| Deploy log | `.github/workflows/deploy-log.yml` mirrors deployments into `DEPLOYS.md` and refreshes the README snapshot between `<!-- deploys:begin/end -->` (secret `DEPLOYLOG`). The webhook misses often — recover with `gh workflow run daily-rebuild.yml -R mkmkmkHL/claude-cert-web --ref main`. |
+| Private mirrors | `mkmkmkHL/claude-cert-*`, each with `sync-upstream.yml` (~05:17 UTC). Backup/notes workspace only — the build clones the **public** upstreams, because Vercel cannot clone private repos anonymously. |
+| Superseded | `mkmkmkHL/claude-cert-website` — older copy of the pipeline, delete when nothing points at it. |
+
+## How the site is organised
+
+Every upstream is one row in the `SOURCES` registry in `build/build.py`: nav header, breadcrumb, GitHub
+link, path prefix, landing page, page groups. Each page group carries the certification it belongs to
+(`sec`). Two things are generated from that registry, which is why the site stays grouped by certification
+without hand-wiring:
+
+- **the sidebar** — on a certification's pages, only that certification's material is listed;
+- **"All study material for this certification"** — appended to each certification's landing page, with its
+  live question count.
+
+Adding a source = clone line in `build.sh` + an `xxx_groups()` returning
+`[{label, prefix, pages: [(url, label, path)], sec}]` (or tag a shared source's groups per cert) + one
+`SOURCES` row. Nothing else. Upstream pages appear on their own: `build.py` scans Amey's exam/guide
+directories dynamically, and links to files we do not ship are externalised to GitHub.
+
+Sources that feed several certifications (Amey, preporato, CorporateChittyChat) are tagged per directory,
+so the same author shows up under each certification they cover.
+
+---
+
+# Associate – Foundations (CCAO-F)
+
+169 questions · 195 pages · the only certification the Exam Engine rewrites.
+
+| Source | Site path | What it gives |
+|---|---|---|
+| `Amey-Thakur/CLAUDE-CERTIFICATIONS` | `/`, `/guide/`, exam pages | Base site. Its repo is its own website; we mirror it inside our shell and never fork or vendor it. 409 questions across five exams from the root `question-bank.json` (preferred over the stale `site-src/assets/` copy). |
+| `raybeecham/claude-certified-associate-foundations` | `/ray-beecham/` (189 pages, 13 groups) | Full course: modules, practice exams, patterns, case studies. `data/questions.json` → 56 scenario questions in the bank via `bank_extra()`. |
+| `evggzzz/ccao-f-guide` (CC BY 4.0) | `/evg/` | 7-domain study guide, `guide.md` only; `.ja` translations skipped. |
+| `preporato/claude-certification-guide` | `/preporato/ccao-f/` | Exam guide + `practice-questions.md` into the bank. |
+| `CorporateChittyChat/claude-certification-prep` (CC BY-NC-SA 4.0) | `/certprep/ccao-f/` | Guide pages only, current for the Dec 2026 blueprint. |
+
+**Practice engine.** Modes are Answer / Exam / **Exam Engine (beta)** — internal `answer|exam|engine`. Engine
+mode is restricted to Associate–Foundations (PR #17): it re-presents a bank item as a persona-driven
+scenario (`CASES` in `build/practice_engine.js`) and greys out options the scenario rules out.
+
+- New upstream questions normally stay **unflavoured**: the engine falls back to the raw item. Only 21
+  adapted items + 3 hand-flavoured CCAO-F items exist; the other 16 Amey questions that looked eligible were
+  CCDV-F/CCAR-F, outside the engine's scope.
+- Coverage check: every one of the 169 Associate items either has a variant or falls back cleanly (checked
+  locally by comparing item ids and stem hashes against the engine's `variantsFor`).
+- ray and preporato bank items carry **no ids**, so their engine variants address them by stem hash
+  (`hashKey`: djb2, seed 5381, 32-bit mask, base36, first 120 normalised characters). The Python checker's
+  `hkey` must mirror that exactly.
+- `build/practice_engine.js` must stay **pure ASCII** — non-ASCII only as `\uXXXX` escapes.
+
+**Amey churn is the main risk here.** He rewrites question text constantly (136 items reworded in one week,
+no answer-key changes). Reworded stems break hash-keyed variants silently (they fall back) and can change
+option text under an override. After any Amey bank change, re-check the adapted items —
+`practice-5/17/27/29/mock2-7` have all needed attention. `practice-5`'s wrong key is corrected in `build.py`.
+
+---
+
+# Developer – Foundations (CCDV-F)
+
+351 questions · 35 pages · the source-licence minefield.
+
+| Source | Site path | What it gives |
+|---|---|---|
+| `Amey-Thakur/CLAUDE-CERTIFICATIONS` | exam pages | 3 mock exams + guide pages. |
+| `vendor/vkorost/` (**vendored, frozen**) | `/vkorost/` 28 chapters | The CCDV-F book. Upstream went private and relicensed to All rights reserved on 2026-12-14, so this is the last CC BY-NC-SA state (upstream commit `0ece959`): not cloned, never updated, banner on every page, Sources card says "Archived snapshot · not updated". Owner decision: keep it listed, free knowledge for all, with the risk knowingly accepted. Removal steps: `vendor/vkorost/PROVENANCE.md`. This is the **only** vendored content in the repo. |
+| `gwythyr/ccdv-practice-exam` (**no license**) | bank only | 53 domain-weighted questions written by Matthew Purcell. Attribution only; takedown honoured on request. |
+| `Breeganzo/CCDV-F-Preparation` (MIT) | bank only | 180 original questions (8 blueprint domains + supplement, 171 single + 9 multi) with per-distractor notes. `brz_items()` parses stem/options/correct by **index**; its blueprint weights are pre-Dec-2026 and are deliberately unused. |
+| `preporato/claude-certification-guide` | `/preporato/ccdv-f/` | Guide + practice questions. |
+| `CorporateChittyChat/claude-certification-prep` | `/certprep/ccdv-f/` | Guide pages only, Dec 2026 blueprint. |
+
+Reviewed and declined: `kuljotSB/Claude-Certified-Developer-CCDV-F` (stale labs), `panaversity/learn-mcp`
+(no license), `AndyMDH/claude_developer_foundations` (superseded by Breeganzo + CorporateChittyChat),
+`EnkrateiaLucca/claude-dev-cert-prep` (hosts an O'Reilly deck → third-party copyright),
+`AntonioMiglio/claude-certifications-study-guides-2026` (PDF-only, needs a different pipeline).
+
+---
+
+# Developer – Professional (CCDV-P)
+
+141 questions · 25 pages · newest track, effective Nov 2026.
+
+| Source | Site path | What it gives |
+|---|---|---|
+| `Amey-Thakur/CLAUDE-CERTIFICATIONS` | exam pages | Added the track 2026-11-29: README, cheat-sheet, notes, practice questions, 3 mocks, 70 bank questions. Pages appear automatically from the dynamic scan. |
+| `pjsofts/claude-certified-developer-guide` | `/ccdvp/` | Overview, study plan, cheat sheet, 8 domain notes. `exam/questions.json` → 41 questions (33 single + 8 multi, flagged `multi`) into `question-bank-ccdvp.json`. |
+| `preporato/claude-certification-guide` | `/preporato/ccdv-p/` | Guide + practice questions. |
+| `CorporateChittyChat/claude-certification-prep` | `/certprep/ccdv-p/` | Guide pages only. |
+
+Multi-select is graded exact-set in the engine. `/practice.html` is a redirect stub (deprecated 2026-12-01,
+kept for old bookmarks) — the engine is the only practice page.
+
+---
+
+# Architect – Foundations (CCAR-F)
+
+446 questions · 185 pages · the deepest lesson library, and the widest license spread.
+
+| Source | Site path | What it gives |
+|---|---|---|
+| `Amey-Thakur/CLAUDE-CERTIFICATIONS` | exam pages | 3 mock exams + guide pages. |
+| `paullarionov/claude-certified-architect` | `/paullarionov/` | One long guide + TOC (`guide_en.md`, `README.md`); translations skipped. Also ships a self-contained **practical exam simulator** (`practical_test_en.html`) — copied through as an app and linked from the nav, not converted. Its 8 translations are not shipped. |
+| `Laverde97/claude-certification-hub` (**no license**) | `/hub/` 160 pages | CCAR-F lesson library, attribution only. Must be consumed as the built `gh-pages` branch: the source `.qmd` files pull 400+ code includes from a `_generated/` tree that is never committed, so only rendered pages are complete. `read_hub()` lifts `<main class="content">`, strips quarto chrome, rewrites links under `/hub/`. Upstream regenerates gh-pages, so the nightly picks their changes up. |
+| `hamzafarooq/claude-certified-architect` (MIT) | `/hamza/` | 5 per-domain cheat sheets (`cheat-sheet/domain1-5.md`), labels from H1. |
+| `utkarsh1agarwal/claude-architect-exam-guide` (MIT) | bank only | 9 mock exams, 570 original scenario questions with rationales, parsed by `ut_items()`; 6 land on this exam, 3 on Architect–Professional. |
+| `preporato/claude-certification-guide` | `/preporato/cca-f/` | Directory is named `cca-f`; owner confirmed it maps to Architect–Foundations. |
+| `CorporateChittyChat/claude-certification-prep` | `/certprep/ccar-f/` | Guide pages only. |
+
+Held for owner review, not wired: `OlivierAlter/Claude-Certified-Architect-Foundations-...` (77 scenario
+questions, single markdown, **no license**); mirror `claude-cert-olivieralter-architect-foundations` keeps it.
+
+---
+
+# Architect – Professional (CCAR-P)
+
+320 questions · 16 pages · thinnest coverage: no dedicated guide upstream.
+
+| Source | Site path | What it gives |
+|---|---|---|
+| `Amey-Thakur/CLAUDE-CERTIFICATIONS` | exam pages | 3 mock exams + guide pages. |
+| `utkarsh1agarwal/claude-architect-exam-guide` (MIT) | bank only | 3 of his 9 mock exams. |
+| `preporato/claude-certification-guide` | `/preporato/ccar-p/` | Guide + practice questions. |
+| `CorporateChittyChat/claude-certification-prep` | `/certprep/ccar-p/` | Guide pages only. |
+
+Unreviewed candidates for this exam and its neighbours: `dangeabunea`, `dwarakaprasad`, `dnettleship`.
+Flavouring this exam would need its own persona bank — parked until the Associate engine proves itself.
+
+---
+
+# Cross-cutting
+
+## Question bank
+
+One merged bank, rebuilt from the fresh clones every build, so it is never behind upstream:
+`question-bank.json` (Amey, copied as-is) + `question-bank-ccdvp.json` + `question-bank-extra.json`
+(converted by `build.py`). 1,427 unique: CCAO-F 169 · CCDV-F 351 · CCDV-P 141 · CCAR-F 446 · CCAR-P 320.
+
+`build.py` dedupes everything against the Amey bank first (`_normq`/`dedup_list`: case- and
+punctuation-insensitive stem match, first source wins) and logs
+`question bank: N unique … dropped`. Current drop is 0 — if it stops being 0 after you add a source, that
+source duplicates something. Options are shuffled per session, so the same item never reads the same twice.
+
+**Rule: anything that changes published questions ships as a pull request the owner reviews and merges by
+hand.** Docs, infra and workflow fixes push straight to `main`. Quality gates before proposing a source:
+exam-domain aligned, rationale per question, plausible distractors, no exam dumps (paraphrased community
+items only), no duplicate-of-duplicate padding.
+
+## Licensing and takedowns
+
+- Every build re-clones; nothing is vendored except the approved frozen `vendor/vkorost/` archive.
+- Two sources have no license (`gwythyr`, `Laverde97` hub): attribution only, owner accepted the risk with
+  the site public, honour any removal request the same day.
+- `CorporateChittyChat` is CC BY-NC-SA 4.0 — non-commercial, share-alike; the site is non-commercial and
+  credits them on the Sources page. Guide pages only, never their question files, to avoid duplicates.
+- The exam itself is under NDA: exam *formats* may be described, actual exam questions never. Engine
+  content stays original.
+- Takedown for a vendored source: follow its `PROVENANCE.md` (delete the tree, drop the `SOURCES` row and
+  `vk_groups()` call, remove the clone exception, rebuild).
+
+## Editing recipes
+
+- **Add a source**: clone line in `build.sh` → `xxx_groups()` → one `SOURCES` row. Prefer copying the
+  paullarionov section (simplest: N md → N html). Mirror it privately with `sync-upstream.yml` if you want
+  a backup. Add its row to the certification section above.
+- **Styling**: `build/site.css` (shell, prose, nav) + `build/home_body.html` and `build/tw.js` (home page),
+  tokens kept in sync with `build/DESIGN.md`.
+- **Content**: never edit upstream files here — this repo only converts. Fork and mirror if an edit is
+  unavoidable.
+
+## Verifying a change
+
+```bash
+bash build/build.sh                                  # full pipeline (~1 min)
+python3 build/build.py && python3 -m http.server -d _site   # fast loop after one full run
+```
+
+Then confirm, in this order:
+
+1. Build line reports the expected `question bank: N unique … 0 duplicate(s) dropped` and page count.
+2. No broken internal links: every `href`/`src` ending in `.html|.css|.js` resolves inside `_site/`.
+3. Nav purity: a certification's sidebar links only that certification's prefixes, and every page of its
+   allowed prefixes is reachable (an orphan means a `sec` tag is missing).
+4. Landing page shows the filled question count — a literal `{{QSC}}` means the fill step did not run.
+5. Engine smoke: load `practice-engine.html` headless, answer 50 questions across all three modes, expect
+   zero console errors.
+
+## Gotchas learned the hard way
+
+- `build.sh` runs `set -euo pipefail`: if **any** upstream clone disappears or goes private, the whole
+  deploy fails. 12 clones now. That is the single biggest availability risk on this site.
+- Vercel `buildCommand` over 256 chars fails at config time, not build time.
+- Building from a repo Vercel's GitHub app cannot read → deployment marked Ready with **no output** (site
+  404s silently). `vercel project inspect --json` → check `link.repo`; recover with `vercel rollback <url>`.
+- Private repos cannot be cloned in a Vercel build without a token.
+- Corporate pip needs `--trusted-host pypi.org --trusted-host files.pythonhosted.org` (Vercel does not).
+- `/guide/` widgets load JS same-origin — do not break that mount when renaming. They also depend on
+  mkdocs-material `--md-*` variables, mapped to our tokens in `site.css`; if a widget goes unstyled after an
+  upstream change, look for new `--md-*` usages.
+- Do not reintroduce mkdocs/mkdocs-material into the build — `markdown` + `pygments` only.
+- Stale pinned aliases `claude-cert-mk.vercel.app` / `claude-cert-mkm.vercel.app` must be removed by hand in
+  the Vercel dashboard (the CLI refuses).
+
+## Working on Windows (this machine)
+
+- `git pull --rebase --autostash` before pushing to `main`; workflow commits end with `[skip ci]`.
+- Never `Set-Content -Encoding UTF8` — it corrupts files. Write with Python
+  (`open(p, "w", encoding="utf-8", newline="")`), and read into a variable before writing the same path.
+- `gh --jq` arguments get split by PowerShell: pipe the JSON to Python instead. `gh pr edit` fails on the
+  Projects-classic GraphQL error — use `gh api -X PATCH repos/.../pulls/N --input -`.
+- `Out-File` mangles binary streams; use `git worktree add` to extract an old revision.
+- `git checkout <branch> -- .` destroys uncommitted work — re-check status after branch switches.
+- Commit identity must be `mkmkmkHL` / `278340182+mkmkmkHL@users.noreply.github.com`.
+
+## Parked
+
+- Domain-weighted exam draws (the exam reports per-domain scores; draws are uniform).
+- Flavoured scenario banks for the four non-Associate certifications.
+- Upstream issue for the `practice-5` answer fix, instead of patching it in `build.py`.
+- `paullarionov` simulator is copied through as a raw app; converting it to our shell would make it match.
+- The nav-purity and link checks above run from local scratch scripts, not the repo. Committing them under
+  `build/checks/` is the obvious next step.

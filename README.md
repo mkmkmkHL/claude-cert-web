@@ -65,6 +65,9 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-15 03:35 UTC | [3d3074c](https://github.com/mkmkmkHL/claude-cert-web/commit/3d3074ce423c7079bc535ea51f13e54ef2cd7154) — Organise the site and the notes by certification | [production](https://claude-cert-1ok39fumj-mkmkmk3.vercel.app) |
+| 2026-12-15 02:25 UTC | [519bd45](https://github.com/mkmkmkHL/claude-cert-web/commit/519bd4531ac4c40ae0592eba54f28110da3bd41f) — deploy log update [skip ci] | [production](https://claude-cert-39c7xa9o0-mkmkmk3.vercel.app) |
+| 2026-12-14 08:01 UTC | [519bd45](https://github.com/mkmkmkHL/claude-cert-web/commit/519bd4531ac4c40ae0592eba54f28110da3bd41f) — deploy log update [skip ci] | [production](https://claude-cert-dyl8j3vz0-mkmkmk3.vercel.app) |
 | 2026-12-14 04:10 UTC | [4bd3b70](https://github.com/mkmkmkHL/claude-cert-web/commit/4bd3b7085e3a060c0d0df86f800ab1058850d7b5) — deploy log update [skip ci] | [production](https://claude-cert-3uikxd51n-mkmkmk3.vercel.app) |
 | 2026-12-14 04:09 UTC | [da87246](https://github.com/mkmkmkHL/claude-cert-web/commit/da8724689c19d2606e413460dd193cda8bd7ce63) — Merge pull request #23 from mkmkmkHL/upstream-refresh-2026-12-14 | [production](https://claude-cert-13y279qc7-mkmkmk3.vercel.app) |
 | 2026-12-14 04:02 UTC | [da46c09](https://github.com/mkmkmkHL/claude-cert-web/commit/da46c09a13ee5a2033595b5193192ce01d5cd05d) — Serve vkorost as a frozen vendored archive; add two CCDV-F sources | [preview](https://claude-cert-3wnndvocw-mkmkmk3.vercel.app) |
@@ -72,9 +75,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-14 02:55 UTC | [fe71d4a](https://github.com/mkmkmkHL/claude-cert-web/commit/fe71d4aa850d3f5dd73bef67b03b9049e7ea6af0) — Generate the home page question count from the build; correct bank totals | [preview](https://claude-cert-btrafgxnj-mkmkmk3.vercel.app) |
 | 2026-12-14 02:55 UTC | [00b5381](https://github.com/mkmkmkHL/claude-cert-web/commit/00b5381c89314a231669c4b0f8e70e937dc0fca6) — Refresh upstreams: vkorost takedown (relicensed) + 19 new Amey questions | [preview](https://claude-cert-miccwcug8-mkmkmk3.vercel.app) |
 | 2026-12-14 02:41 UTC | [00b5381](https://github.com/mkmkmkHL/claude-cert-web/commit/00b5381c89314a231669c4b0f8e70e937dc0fca6) — Refresh upstreams: vkorost takedown (relicensed) + 19 new Amey questions | [preview](https://claude-cert-cg1nijx8s-mkmkmk3.vercel.app) |
-| 2026-12-13 22:02 UTC | [5ec51bc](https://github.com/mkmkmkHL/claude-cert-web/commit/5ec51bcfd94f4dfb18645190b23d6f91a9e9efb0) — deploy log update [skip ci] | [production](https://claude-cert-9ub306osy-mkmkmk3.vercel.app) |
-| 2026-12-13 17:58 UTC | [5ec51bc](https://github.com/mkmkmkHL/claude-cert-web/commit/5ec51bcfd94f4dfb18645190b23d6f91a9e9efb0) — deploy log update [skip ci] | [production](https://claude-cert-83bqk5e7i-mkmkmk3.vercel.app) |
-| 2026-12-13 03:01 UTC | [73b4c16](https://github.com/mkmkmkHL/claude-cert-web/commit/73b4c16f7e44ac508d251e3e9b8362fa754d3987) — deploy log update [skip ci] | [production](https://claude-cert-6rsvhmv7s-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

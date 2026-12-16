@@ -217,7 +217,8 @@ def pau_groups():
             files.append((url, label, os.path.join(PAU, fn)))
     if not files:
         return []
-    return [{"label": "Architect guide \u00b7 paullarionov", "prefix": "paullarionov/", "pages": files}]
+    return [{"label": "Architect guide", "prefix": "paullarionov/", "pages": files,
+             "coarse": True, "what": "Architect guide"}]
 
 def externalize(html, page_outrel, included, github=RAY_GITHUB, prefix="ray-beecham/"):
     base = os.path.dirname(page_outrel)
@@ -235,24 +236,6 @@ def externalize(html, page_outrel, included, github=RAY_GITHUB, prefix="ray-beec
     return re.sub(r'href="([^"#]+)(#[^"]*)?"', repl, html)
 
 # ---------------------------------------------------------------- nav + shell
-
-def nav_groups_block(items, groups, current_url, header):
-    open_ = any(current_url.startswith(g["prefix"]) for g in groups)
-    items.append('<div class="nav-sec nav-sec-x" aria-expanded="%s"><span>%s</span>'
-                 '<span class="material-symbols-outlined text-[16px]">expand_more</span></div>'
-                 % ("true" if open_ else "false", header))
-    items.append('<div class="nav-sect%s">' % (" open" if open_ else ""))
-    for g in groups:
-        active = current_url.startswith(g["prefix"])
-        items.append('<div class="nav-a nav-row%s">'
-                     '<a class="nav-a-lbl" href="/%s"><span>%s</span></a>'
-                     '<button class="nav-x" aria-expanded="%s" title="Expand or collapse">'
-                     '<span class="material-symbols-outlined text-[16px]">expand_more</span></button></div>'
-                     % (" nav-active" if active else "", g["pages"][0][0], g["label"],
-                        "true" if active else "false"))
-        items.append('<div class="nav-sub%s">' % (" open" if active else "") + "".join(
-            '<a href="/%s">%s</a>' % (u, lbl) for u, lbl, _ in g["pages"]) + "</div>")
-    items.append("</div>")
 
 def scan_pages(sec_dir, preferred):
     """All .md in a site-src section dir: preferred order first, new upstream pages appended."""
@@ -316,7 +299,7 @@ def hub_groups():
 def evg_groups():
     if not os.path.exists(os.path.join(EVG, "guide.md")):
         return []
-    return [{"label": "CCAO-F study guide \u00b7 evggzzz", "prefix": "evg/",
+    return [{"label": "7-domain guide", "prefix": "evg/", "coarse": True,
              "pages": [("evg/index.html", "7-domain guide (EN)", os.path.join(EVG, "guide.md"))]}]
 
 def hamza_groups():
@@ -331,7 +314,7 @@ def hamza_groups():
         m = re.match(r"#\s*(Domain \d+)\s*[-\u2013\u2014]\s*([^:\u2013\u2014]+?)\s*:", head)
         label = "%s \u00b7 %s" % (m.group(1), m.group(2)) if m else prettify(f[:-3])
         pages.append(("hamza/%s.html" % f[:-3], label, os.path.join(d, f)))
-    return [{"label": "CCAR-F domain cheats \u00b7 hamzafarooq", "prefix": "hamza/", "pages": pages}]
+    return [{"label": "Domain cheats", "prefix": "hamza/", "pages": pages, "coarse": True}]
 
 CCPREP_TRACKS = [("ccao-f", "Associate \u00b7 prep", "associate-foundations"),
                  ("ccdv-f", "Developer Foundations \u00b7 prep", "developer-foundations"),
@@ -360,7 +343,8 @@ def ccprep_groups():
                 pages.append(("certprep/%s/%s.html" % (d, "index" if rel == "README" else rel),
                               title, os.path.join(root, fn)))
         if pages:
-            groups.append({"label": label, "prefix": "certprep/" + d + "/", "pages": pages, "sec": sec})
+            groups.append({"label": label, "prefix": "certprep/" + d + "/", "pages": pages,
+                           "sec": sec, "coarse": True})
     return groups
 
 def brz_items():
@@ -432,7 +416,8 @@ def pre_groups():
             pages.append(("preporato/%s/%s.html" % (d, "index" if stem == "README" else stem),
                           names.get(stem, prettify(stem)), os.path.join(dd, fn)))
         if pages:
-            groups.append({"label": label, "prefix": "preporato/" + d + "/", "pages": pages, "sec": sec})
+            groups.append({"label": label, "prefix": "preporato/" + d + "/", "pages": pages,
+                           "sec": sec, "coarse": True})
     return groups
 
 def nav_dropdown(items, url, label, pages, active, raw=None):
@@ -611,15 +596,128 @@ def ccdvp_groups():
                              ("CHEATSHEET.md", "Cheat sheet")]
            if os.path.exists(os.path.join(CCDVP, fn))]
     if top:
-        groups.append({"label": "CCDV-P overview", "prefix": "ccdvp/index", "pages": top})
+        groups.append({"label": "CCDV-P overview", "prefix": "ccdvp/index", "pages": top,
+                       "coarse": True, "what": "Overview & study plan"})
     ddir = os.path.join(CCDVP, "domains")
     if os.path.isdir(ddir):
         for d in sorted(os.listdir(ddir)):
             src = os.path.join(ddir, d, "README.md")
             if os.path.isdir(os.path.join(ddir, d)) and os.path.exists(src):
-                groups.append({"label": prettify(d), "prefix": "ccdvp/" + d + "/",
-                               "pages": [("ccdvp/%s/index.html" % d, "Domain notes", src)]})
+                groups.append({"label": prettify(d), "prefix": "ccdvp/" + d + "/", "kind": "course",
+                               "pages": [("ccdvp/%s/index.html" % d, prettify(d), src)]})
     return groups
+
+# A certification's sidebar is grouped by what the material IS, not by who wrote it: readers look for
+# "the practice exams", not for "preporato". Authorship survives as a label, and the Sources page and
+# each certification's material index stay the credit surface.
+KINDS = ["practice", "course", "guides", "cheats", "library", "archived"]
+KIND_LABEL = {"practice": "Practice", "course": "Course", "guides": "Guides",
+              "cheats": "Cheat sheets", "library": "Lesson library", "archived": "Archived"}
+# What a coarse per-certification group is, once the certification name (already the header above it)
+# is not repeated: "Exam guide", not "Architect Foundations".
+WHAT = {"amey": "Study guide", "ray-beecham": "Course", "evg": "7-domain guide", "pre": "Exam guide",
+        "ccprep": "Prep guide", "vk": "CCDV-F book", "ccdvp": "Domain notes", "pau": "Architect guide",
+        "hub": "Lesson library", "hamza": "Domain cheats"}
+WHAT_KIND = {"practice": "Practice questions", "cheats": "Cheat sheet"}
+# Pages that are practice or a cheat sheet rather than reading, by source and url. Anything a source
+# does not list here keeps the kind on its SOURCES row.
+PRACTICE_URL = {"amey": r"practice-questions|mock-exam", "ray-beecham": r"^ray-beecham/practice-exams/",
+                "pre": r"practice-questions", "ccprep": r"/practice/|mock-exam",
+                "pau": r"practical_test", "ccdvp": r"/exam/"}
+CHEATS_URL = {"amey": r"cheat-sheet", "ccdvp": r"cheatsheet", "ray-beecham": r"master-cheat-sheet"}
+
+
+def page_kind(key, url, default):
+    for table, kind in ((PRACTICE_URL, "practice"), (CHEATS_URL, "cheats")):
+        if re.search(table.get(key) or "(?!)", url):
+            return kind
+    return default
+
+
+def group_what(src, g, kind):
+    if g.get("what"):
+        return g["what"]
+    if g.get("coarse"):
+        return WHAT_KIND.get(kind, WHAT.get(src["key"], KIND_LABEL[kind]))
+    return g["label"]
+
+
+def cert_buckets(sec, own, sources):
+    """Everything for one certification, bucketed: [(kind, [(what, author, pages)])] in KINDS order."""
+    out = {}
+    for url, label in own:
+        if url == "/%s/index.html" % sec:  # the certification's own row already links here
+            continue
+        out.setdefault(page_kind("amey", url, "guides"), []).append((label, "Amey", [(url, label)]))
+    for src in sources:
+        for g in src["groups"]:
+            if g.get("sec") != sec:
+                continue
+            split = {}
+            for url, label, _ in g["pages"]:
+                split.setdefault(page_kind(src["key"], url, g.get("kind", src["kind"])), []).append((url, label))
+            for kind, pages in split.items():
+                what = pages[0][1] if len(pages) == 1 < len(g["pages"]) else group_what(src, g, kind)
+                out.setdefault(kind, []).append((what, src["by"], pages))
+        for url, label in src.get("extra", []):  # a copied-through app belongs where that source's pages do
+            if not any(g.get("sec") == sec for g in src["groups"]):
+                continue
+            out.setdefault(page_kind(src["key"], url, "practice"), []).append((label, src["by"], [("/" + url.lstrip("/"), label)]))
+    if "practice" in out:  # the engine is the quickest way to practise, so it leads the bucket
+        out["practice"].insert(0, ("Practice engine", "",
+                                   [("practice-engine.html?exam=" + sec, "Practice engine")]))
+    return [(k, out[k]) for k in KINDS if k in out]
+
+
+def rel(url):
+    return url.lstrip("/")
+
+
+def cert_nav_block(items, sec, title, own, sources, current_url, current_sec):
+    """One certification's whole sidebar tree: certification row, then its kind folds."""
+    cur = current_sec == sec
+    items.append('<div class="nav-a nav-row nav-top%s">'
+                 '<a class="nav-a-lbl" href="/%s/index.html"><span>%s</span></a>'
+                 '<span class="nav-n" title="practice questions in this certification">{{QSC:%s}}</span>'
+                 '<button class="nav-x" aria-expanded="%s" title="Expand or collapse">'
+                 '<span class="material-symbols-outlined text-[16px]">expand_more</span></button></div>'
+                 % (" nav-active" if cur else "", sec, title, sec, "true" if cur else "false"))
+    body = []
+    for kind, rows in cert_buckets(sec, own, sources):
+        nav_kind(body, sec, kind, rows, current_url)
+    items.append('<div class="nav-sect%s">' % (" open" if cur else "") + "".join(body) + "</div>")
+
+
+def nav_kind(items, sec, kind, rows, current_url):
+    """One fold (Practice / Course / Guides / ...) holding every source's material of that kind."""
+    authors = sorted({a for _, a, _ in rows if a})
+    label = KIND_LABEL[kind] + (" \u00b7 " + authors[0] if len(authors) == 1 else "")
+    # rows without an author (the engine) are shared by all certifications: they never mark one as current
+    here = any(current_url.startswith(rel(u)) for _, a, ps in rows if a for u, _ in ps)
+    items.append('<div class="nav-a nav-row nav-fold%s%s" data-k="%s/%s" role="button" tabindex="0"'
+                 ' aria-expanded="%s"><span>%s</span>'
+                 '<span class="material-symbols-outlined text-[16px] nav-chev">expand_more</span></div>'
+                 % (" open" if here else "", " nav-cur" if here else "", sec, kind,
+                    "true" if here else "false", label))
+    if len(rows) == 1:  # one group in this kind: show its pages, no pointless extra level
+        items.append('<div class="nav-sub%s">' % (" open" if here else "")
+                     + "".join('<a href="/%s">%s</a>' % (rel(u), l) for u, l in rows[0][2]) + "</div>")
+        return
+    items.append('<div class="nav-sect%s">' % (" open" if here else ""))
+    for what, author, pages in rows:
+        name = what + (" \u00b7 " + author if len(authors) > 1 and author else "")
+        if len(pages) == 1:
+            items.append('<a class="nav-a" href="/%s"><span>%s</span></a>' % (rel(pages[0][0]), name))
+            continue
+        act = any(current_url.startswith(rel(u)) for u, _ in pages)
+        items.append('<div class="nav-a nav-row%s"><a class="nav-a-lbl" href="/%s"><span>%s</span></a>'
+                     '<button class="nav-x" aria-expanded="%s" title="Expand or collapse">'
+                     '<span class="material-symbols-outlined text-[16px]">expand_more</span></button></div>'
+                     % (" nav-active" if act else "", rel(pages[0][0]), name, "true" if act else "false"))
+        items.append('<div class="nav-sub%s">' % (" open" if act else "")
+                     + "".join('<a href="/%s">%s</a>' % (rel(u), l) for u, l in pages) + "</div>")
+    items.append("</div>")
+
 
 def cert_material_html(sec, title, sources):
     """Index of every upstream's material for one certification, appended to that certification's own page."""
@@ -633,7 +731,7 @@ def cert_material_html(sec, title, sources):
         parts += "".join(', <a href="/%s">%s</a>' % (u, lbl) for u, lbl in src.get("extra", []))
         rows.append("<li><strong>%s</strong> \u2014 %d page%s (%s)</li>" % (src["nav"], n, "" if n == 1 else "s", parts))
     return ('<h2 id="all-study-material">All study material for this certification</h2>\n'
-            '<p>{{QSC}} practice questions are in the <a href="/practice-engine.html">practice engine</a>, '
+            '<p>{{QSC:' + sec + '}} practice questions are in the <a href="/practice-engine.html">practice engine</a>, '
             'mixed from every source and re-shuffled each session. Everything written for %s lives here; the '
             'sidebar above lists the same material.</p>\n<ul>\n%s\n</ul>\n'
             % (title, "\n".join(rows)))
@@ -645,31 +743,16 @@ def nav_html(current_sec, current_url="", exam_pages=None, guide_order=None, sou
     for idx, (sec, st) in enumerate(EXAMS):
         if idx == 0 or EXAM_CATEGORIES[idx] != EXAM_CATEGORIES[idx - 1]:
             items.append('<div class="nav-sec">%s</div>' % EXAM_CATEGORIES[idx])
-        cur = current_sec == sec
-        pages = [("/%s/%s.html" % (sec, "index" if f == "README" else f),
-                  dict(EXAM_PAGES).get(f, prettify(f)))
-                 for f in (exam_pages or {}).get(sec, [])]
-        if not pages and sec == "developer-professional":
-            # shortcut: no Amey pages for CCDV-P yet (he has not added the track); point at the pjsofts guide. Switch to dropdown once site-src gains the dir.
-            items.append('<a class="nav-a nav-top%s" href="/ccdvp/index.html"><span>%s</span></a>'
-                         % (" nav-active" if cur else "", st))
-        else:
-            nav_dropdown(items, "/%s/index.html" % sec, st, pages, cur)
-        for src in sources:
-            gs = [g for g in src["groups"] if g.get("sec") == sec]
-            if gs and src.get("extra"):
-                gs = gs + [{"label": src["extra"][0][1], "prefix": src["extra"][0][0],
-                            "pages": [(u, lbl, None) for u, lbl in src["extra"]]}]
-            if gs:
-                nav_groups_block(items, gs, current_url, src["nav"])
+        own = [("/%s/%s.html" % (sec, "index" if f == "README" else f),
+                dict(EXAM_PAGES).get(f, prettify(f)))
+               for f in (exam_pages or {}).get(sec, [])]
+        cert_nav_block(items, sec, st, own, sources, current_url, current_sec)
     items.append('<div class="nav-sec">Resources</div>')
     cur = current_sec == "guide"
     nav_dropdown(items, "/guide/index.html", "Program guide",
                  [("/guide/%s.html" % ("index" if f == "README" else f),
                    GUIDE_TITLES.get(f, f.replace("-", " ").title()))
                   for f in (guide_order or GUIDE_ORDER)], cur)
-    items.append('<a class="nav-a%s" href="/practice-engine.html"><span>Practice engine</span></a>'
-                 % (" nav-active" if current_sec == "engine" else ""))
     items.append('<a class="nav-a%s" href="/certificates/index.html"><span>Certificates</span></a>'
                  % (" nav-active" if current_sec == "certificates" else ""))
     items.append('<a class="nav-a" href="/index.html#sources"><span>Sources &amp; references</span></a>')
@@ -736,10 +819,14 @@ SHELL = """<!DOCTYPE html><html lang="en"><head>
    b.onclick=function(){var sub=b.parentNode.nextElementSibling;
      var open=sub.classList.toggle('open');
      b.setAttribute('aria-expanded',open);};});
- document.querySelectorAll('.nav-sec-x').forEach(function(h){
-   h.onclick=function(){var sect=h.nextElementSibling;
-     var open=sect.classList.toggle('open');
-     h.setAttribute('aria-expanded',open);};});
+ var navKey='cc-nav-open',navPref={};try{navPref=JSON.parse(localStorage.getItem(navKey))||{};}catch(e){}
+ document.querySelectorAll('#nav .nav-fold').forEach(function(h){var sub=h.nextElementSibling,k=h.dataset.k;
+   function set(on){h.classList.toggle('open',on);h.setAttribute('aria-expanded',on);
+     if(sub)sub.classList.toggle('open',on);}
+   if(navPref[k]!==undefined&&!h.classList.contains('nav-cur'))set(navPref[k]=='1');  // where you are stays open
+   h.onclick=function(){var on=!h.classList.contains('open');set(on);navPref[k]=on?'1':'0';
+     try{localStorage.setItem(navKey,JSON.stringify(navPref));}catch(e){}};
+   h.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click();}};});
  function paint(t){if(th)th.querySelector('span').textContent=t==='dark'?'light_mode':'dark_mode';}
  paint(document.documentElement.dataset.theme);
  if(th)th.onclick=function(){
@@ -801,42 +888,44 @@ def main():
     # A group carries the certification it belongs to ("sec"); the nav and each certification's index page
     # are both generated from this list, so nothing has to be wired by hand again.
     SOURCES = [
-        {"key": "ray-beecham", "nav": "Course \u00b7 Ray Beecham", "crumb": "Ray Beecham course",
+        {"key": "ray-beecham", "by": "Ray Beecham", "kind": "course", "nav": "Course \u00b7 Ray Beecham", "crumb": "Ray Beecham course",
          "gh": RAY_GITHUB, "prefix": "ray-beecham/", "landing": "/ray-beecham/docs/index.html",
          "groups": tag(ray, "associate-foundations")},
-        {"key": "evg", "nav": "Study guide \u00b7 evggzzz", "crumb": "CCAO-F study guide \u00b7 evggzzz",
+        {"key": "evg", "by": "evggzzz", "kind": "guides", "nav": "Study guide \u00b7 evggzzz", "crumb": "CCAO-F study guide \u00b7 evggzzz",
          "gh": EVG_GITHUB, "prefix": "evg/", "landing": "/evg/index.html",
          "groups": tag(evg, "associate-foundations")},
-        {"key": "pre", "nav": "Exam guides \u00b7 preporato", "crumb": "Exam guides \u00b7 preporato",
+        {"key": "pre", "by": "preporato", "kind": "guides", "nav": "Exam guides \u00b7 preporato", "crumb": "Exam guides \u00b7 preporato",
          "gh": PRE_GITHUB, "prefix": "preporato/", "landing": "/preporato/ccao-f/index.html",
          "groups": pre},
-        {"key": "ccprep", "nav": "Cert prep \u00b7 CorporateChittyChat", "crumb": "Cert prep \u00b7 CorporateChittyChat",
+        {"key": "ccprep", "by": "CorporateChittyChat", "kind": "guides", "nav": "Cert prep \u00b7 CorporateChittyChat", "crumb": "Cert prep \u00b7 CorporateChittyChat",
          "gh": CCPREP_GITHUB, "prefix": "certprep/", "landing": "/certprep/ccdv-f/index.html",
          "groups": ccprep},
-        {"key": "vk", "nav": "Practitioner guide \u00b7 vkorost (archived)", "crumb": "vkorost guide (archived)",
+        {"key": "vk", "by": "vkorost", "kind": "archived", "nav": "Practitioner guide \u00b7 vkorost (archived)", "crumb": "vkorost guide (archived)",
          "gh": VK_GITHUB, "prefix": "vkorost/", "landing": "/vkorost/00-preface.html",
          "groups": tag(vk, "developer-foundations")},
-        {"key": "ccdvp", "nav": "Guide, domain notes & cheat sheet \u00b7 pjsofts",
+        {"key": "ccdvp", "by": "pjsofts", "kind": "guides", "nav": "Guide, domain notes & cheat sheet \u00b7 pjsofts",
          "crumb": "pjsofts CCDV-P guide", "gh": CCDVP_GITHUB, "prefix": "ccdvp/", "landing": "/ccdvp/index.html",
          "groups": tag(ccdvp, "developer-professional")},
-        {"key": "pau", "nav": "Guide \u00b7 paullarionov", "crumb": "paullarionov architect guide",
+        {"key": "pau", "by": "paullarionov", "kind": "guides", "nav": "Guide \u00b7 paullarionov", "crumb": "paullarionov architect guide",
          "gh": PAU_GITHUB, "prefix": "paullarionov/", "landing": "/paullarionov/index.html",
          "groups": tag(pau, "architect-foundations"),
          # upstream ships this one as a finished interactive HTML app; copied through, linked from the nav
          "extra": ([("paullarionov/practical_test_en.html", "Practical exam simulator")]
                    if os.path.exists(os.path.join(PAU, "practical_test_en.html")) else [])},
-        {"key": "hub", "nav": "Lesson library \u00b7 Laverde97 (attribution)", "crumb": "Laverde97 lesson library",
+        {"key": "hub", "by": "Laverde97", "kind": "library", "nav": "Lesson library \u00b7 Laverde97 (attribution)", "crumb": "Laverde97 lesson library",
          "gh": HUB_GITHUB, "prefix": "hub/",
          "landing": "/hub/en/certifications/ccar-f/domains/01-agentic-architecture/index.html",
          "groups": tag(hub, "architect-foundations")},
-        {"key": "hamza", "nav": "Domain cheats \u00b7 hamzafarooq", "crumb": "hamzafarooq domain cheats",
+        {"key": "hamza", "by": "hamzafarooq", "kind": "cheats", "nav": "Domain cheats \u00b7 hamzafarooq", "crumb": "hamzafarooq domain cheats",
          "gh": HAMZA_GITHUB, "prefix": "hamza/", "landing": "/hamza/domain1.html",
          "groups": tag(hamza, "architect-foundations")},
     ]
     src_specs = [(s["groups"], s["gh"], s["prefix"], s["crumb"], s["landing"], s["key"]) for s in SOURCES]
-    for grp_list in (ray, evg, pre, ccprep, vk, ccdvp, pau, hub, hamza):
-        for g in grp_list:
+    for src in SOURCES:
+        assert src.get("kind") in KINDS and src.get("by"), "source row without kind/by: %s" % src["key"]
+        for g in src["groups"]:
             assert g.get("sec"), "source group without a certification: %s" % g["label"]
+            assert g.get("kind", src["kind"]) in KINDS, "source group with an unknown kind: %s" % g["label"]
     prefix_of = {}
     for groups, gh, prefix, sect, sect_url, sec in src_specs:
         prefix_of[sec] = prefix
@@ -1018,11 +1107,18 @@ def main():
                os.path.join(OUT, "assets", "question-bank-extra.json")):
         if os.path.exists(_p):
             per_cert.update(q["exam"] for q in _json.load(open(_p, encoding="utf-8"))["questions"])
-    for sec in dict(EXAMS):
-        fp = os.path.join(OUT, sec, "index.html")
-        if os.path.exists(fp):
+    counts = {("{{QSC:%s}}" % sec): format(per_cert.get(sec, 0), ",") for sec in dict(EXAMS)}
+    for dp, _, fs in os.walk(OUT):  # sidebar count on every page, material index on the landing page
+        for fn in fs:
+            if not fn.endswith(".html"):
+                continue
+            fp = os.path.join(dp, fn)
             _t = open(fp, encoding="utf-8").read()
-            open(fp, "w", encoding="utf-8").write(_t.replace("{{QSC}}", format(per_cert.get(sec, 0), ",")))
+            if "{{QSC:" in _t:
+                for tok, val in counts.items():
+                    _t = _t.replace(tok, val)
+                assert "{{QSC" not in _t, "unfilled question count in %s" % fp
+                open(fp, "w", encoding="utf-8").write(_t)
 
     print("built %d pages -> %s (ray groups: %d)" % (len(built) + 1, OUT, len(ray)))
 

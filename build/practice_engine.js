@@ -560,7 +560,8 @@
       "Shuffled questions and options \u00b7 original community items (Amey Thakur, pjsofts, raybeecham, preporato, utkarsh1agarwal; CCDV-F set by Matthew Purcell), not live exam content \u00b7 passing standard 80%."));
     mount.appendChild(scroller);
   }
-  var selSlug = "developer-foundations";
+  // ?exam=<cert> from the sidebar opens that certification's deck; checked once the bank is loaded
+  var selSlug = (location.search.match(/[?&]exam=([a-z-]+)/) || [])[1] || "developer-foundations";
 
   function intro(show) {
     var n = document.getElementById("engine-intro");
@@ -909,6 +910,7 @@
     var bank = both[0];
     [both[1], both[2]].forEach(function (x) { if (x) { Object.assign(bank.exams, x.exams); bank.questions = bank.questions.concat(x.questions); } });
     BANK = bank;
+    if (selSlug !== "all" && !BANK.exams[selSlug]) selSlug = "developer-foundations";
     renderStart();
   }).catch(function () {
     mount.appendChild(h("p", "", "The question bank could not be loaded."));

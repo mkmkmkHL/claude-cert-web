@@ -23,22 +23,51 @@ facts (`{{QS}}`, `{{SRC}}`, `{{QSC}}`) come from `build.py`, so stale counts can
 
 ## How the site is organised
 
-Every upstream is one row in the `SOURCES` registry in `build/build.py`: nav header, breadcrumb, GitHub
-link, path prefix, landing page, page groups. Each page group carries the certification it belongs to
-(`sec`). Two things are generated from that registry, which is why the site stays grouped by certification
-without hand-wiring:
+Every upstream is one row in the `SOURCES` registry in `build/build.py`: nav header, breadcrumb, GitHub link,
+path prefix, landing page, page groups, plus the two fields navigation is built from — `by` (the author, used
+in labels) and `kind` (what the material is). A page group carries the certification it belongs to (`sec`)
+and may override its source's `kind`.
 
-- **the sidebar** — on a certification's pages, only that certification's material is listed;
-- **"All study material for this certification"** — appended to each certification's landing page, with its
-  live question count.
+**The sidebar goes certification → kind, never certification → author.** One fold per kind a certification
+actually has:
+
+| Kind | What goes in it |
+|---|---|
+| `Practice` | the engine, mock exams, practice-question sets, the practical-test simulator |
+| `Course` | an ordered curriculum (Ray Beecham's modules, pjsofts' domain notes) |
+| `Guides` | long-form reading (preporato, CorporateChittyChat, evggzzz, paullarionov, Amey's notes) |
+| `Cheat sheets` | one- and two-pagers |
+| `Lesson library` | a large per-domain lesson set (Laverde97 hub) |
+| `Archived` | frozen material that is no longer updated (vkorost) |
+
+Rules the renderer applies, so nothing is wired per page:
+
+- Row labels read **what · who** (`Exam guide · preporato`). When one source fills a whole fold, the author
+  moves up into the fold label instead (`Course · Ray Beecham`). `WHAT` names the coarse per-certification
+  groups so they stop repeating the certification name, and a page split off a bigger group takes its own
+  title (Ray's docs folder contributes its cheat sheet to `Cheat sheets`).
+- `PRACTICE_URL` / `CHEATS_URL` list the exceptions per source; everything else keeps its source's `kind`.
+- If a fold holds a single group, its pages show directly under the fold — no empty extra level.
+- The `Practice` fold links `/practice-engine.html?exam=<certification>`, so the engine opens on the deck the
+  reader was reading; an unknown value falls back to the default deck.
+- Open folds are remembered in localStorage `cc-nav-open`. The fold containing the current page is marked
+  (`.nav-cur`) and always open, ignoring the stored preference. Folds are keyboard-operable.
+- The build asserts every group has a `sec` and every source has `by`/`kind`: a missing tag would drop
+  material from the nav in silence.
+
+The badge next to each certification (`{{QSC:<certification>}}`) and the count in its material index are the
+same generated number, filled across every page at the end of the build.
+
+**Each certification's landing page** carries "All study material for this certification" — every upstream
+that feeds it, page counts, live question count. That page is the inventory and the credit surface, so it is
+grouped by source on purpose: the sidebar is for moving around, the index is for crediting people.
 
 Adding a source = clone line in `build.sh` + an `xxx_groups()` returning
-`[{label, prefix, pages: [(url, label, path)], sec}]` (or tag a shared source's groups per cert) + one
-`SOURCES` row. Nothing else. Upstream pages appear on their own: `build.py` scans Amey's exam/guide
-directories dynamically, and links to files we do not ship are externalised to GitHub.
-
-Sources that feed several certifications (Amey, preporato, CorporateChittyChat) are tagged per directory,
-so the same author shows up under each certification they cover.
+`[{label, prefix, pages: [(url, label, path)], sec}]` + one `SOURCES` row with `by` and `kind`. Nothing else:
+the nav, the landing-page index and the counts all follow from that row. Upstream pages appear on their own
+(`build.py` scans Amey's directories dynamically), and links to files we do not ship are externalised to
+GitHub. Sources that feed several certifications (Amey, preporato, CorporateChittyChat) are tagged per
+directory, so one author appears under each certification they cover.
 
 ---
 
@@ -196,12 +225,16 @@ python3 build/build.py && python3 -m http.server -d _site   # fast loop after on
 Then confirm, in this order:
 
 1. Build line reports the expected `question bank: N unique … 0 duplicate(s) dropped` and page count.
-2. No broken internal links: every `href`/`src` ending in `.html|.css|.js` resolves inside `_site/`.
-3. Nav purity: a certification's sidebar links only that certification's prefixes, and every page of its
-   allowed prefixes is reachable (an orphan means a `sec` tag is missing).
-4. Landing page shows the filled question count — a literal `{{QSC}}` means the fill step did not run.
-5. Engine smoke: load `practice-engine.html` headless, answer 50 questions across all three modes, expect
+2. `python3 build/checks/site_checks.py` — one command over `_site/`: no unfilled build placeholders; each
+   certification's sidebar links only its own material and reaches every page of it; folds are kinds and no
+   label repeats; the landing-page count and the sidebar badge both equal the assembled bank's count for that
+   certification; no broken internal links; nothing orphaned (`practice.html` is the one intentional
+   exception). Its `ALLOWED` map restates source → certification on its own, so a mistagged `sec` in
+   `build.py` fails here instead of shipping.
+3. Engine smoke: load `practice-engine.html` headless, answer 50 questions across all three modes, expect
    zero console errors.
+4. Sidebar behaviour is JS, so the build cannot prove it: headless click a fold, reload to see `cc-nav-open`
+   honoured, check `?exam=` opens the right deck, and check the drawer on a narrow viewport.
 
 ## Gotchas learned the hard way
 
@@ -236,5 +269,7 @@ Then confirm, in this order:
 - Flavoured scenario banks for the four non-Associate certifications.
 - Upstream issue for the `practice-5` answer fix, instead of patching it in `build.py`.
 - `paullarionov` simulator is copied through as a raw app; converting it to our shell would make it match.
-- The nav-purity and link checks above run from local scratch scripts, not the repo. Committing them under
-  `build/checks/` is the obvious next step.
+- The headless checks (engine sweep, sidebar click-through, screenshots) stay in local scratch scripts: they
+  need a browser and a port. `build/checks/site_checks.py` is the part that belongs in the repo.
+- No favicon is shipped, so every page logs one `/favicon.ico` 404 in the browser console. Harmless, but it
+  dirties "console is clean" assertions; an inline SVG in `SHELL` would settle it.

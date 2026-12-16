@@ -2,6 +2,16 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-16 — Sidebar: certification, then kind of material
+
+- **The sidebar's second level is now what the material *is*, not who wrote it.** Each certification holds one fold per kind it has — `Practice`, `Course`, `Guides`, `Cheat sheets`, `Lesson library`, `Archived` — instead of a header per upstream. That header tier repeated 16 times on every page (each source appeared once per certification it feeds); it is 19 kind folds across the five certifications now, and a certification shows 14–31 rows instead of 41 rows plus 16 author banners.
+- **Authorship moved into the labels**: `Exam guide · preporato`, `Architect guide · paullarionov`, and where one source owns a whole fold, `Course · Ray Beecham`. A `WHAT` vocabulary table names the coarse per-certification groups, killing the four competing label styles ("Developer Foundations", "Developer Foundations – prep", "Associate – prep"…). The certification landing page stays grouped by source: the sidebar is for moving, the index is for crediting.
+- **`build/checks/site_checks.py` replaces the throwaway check scripts.** It asserts: no unfilled placeholders; nav purity and reachability per certification; folds are kinds with no repeated labels; landing-page and sidebar counts match the assembled bank; no broken internal links; nothing orphaned. It restates the source → certification map independently, so a mistagged `sec` fails a build rather than quietly dropping pages from the nav.
+- **`Practice` is the first fold and deep-links the engine** for that certification (`/practice-engine.html?exam=<certification>`; an unknown value falls back to the default deck). The duplicate engine row under Resources is gone, and the dead "no Amey pages for CCDV-P" nav shortcut went with it.
+- Folds are keyboard-operable (`role=button`, Enter/Space), remember their state (`cc-nav-open`), and stay open on the fold holding the page you are reading.
+- Two bugs the new checks caught: the paullarionov practical-test simulator appeared in **every** certification's Practice fold (extras had no certification filter), and a fold that started open ignored its first click (the open class lived on the body while the toggle read the header).
+- Verified: 526 pages, 0 broken internal links, bank unchanged at 1,427 (169 / 351 / 141 / 446 / 320); headless sidebar check 15/15 — fold click, state surviving navigation, keyboard toggle, `?exam=` deep link, mobile drawer, console clean.
+
 ## 2026-12-15 — Site and notes organised by certification
 
 - **Navigation is now generated per certification.** Every upstream is one row in a `SOURCES` registry in `build.py`, and every page group carries the certification it belongs to. The sidebar shows only that certification's material, so Developer–Foundations no longer lists Architect prep and preporato's Associate guides no longer hide under Architect–Professional. The “Cheat sheets & study” grab-bag is gone: evggzzz now sits under Associate, pjsofts’ cheat sheet under Developer–Professional, hamza under Architect–Foundations.

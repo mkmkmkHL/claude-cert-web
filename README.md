@@ -65,6 +65,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-16 05:20 UTC | [bd1ba47](https://github.com/mkmkmkHL/claude-cert-web/commit/bd1ba4766047240bd62f240e3fa6b7ec0921e10c) — deploy log update [skip ci] | [production](https://claude-cert-7rz46tb4j-mkmkmk3.vercel.app) |
 | 2026-12-16 05:18 UTC | [5161feb](https://github.com/mkmkmkHL/claude-cert-web/commit/5161feb1f4c4ad4985134d54ccc7f072be6a7346) — Keep the practice engine visible: one row under Home, not inside a fold | [production](https://claude-cert-dqch3trin-mkmkmk3.vercel.app) |
 | 2026-12-16 04:44 UTC | [cdd3839](https://github.com/mkmkmkHL/claude-cert-web/commit/cdd3839f0b3d7ec31fda1a2d11b40e6b1e32a779) — deploy log update [skip ci] | [production](https://claude-cert-hhurx637u-mkmkmk3.vercel.app) |
 | 2026-12-16 04:42 UTC | [5ab3c7d](https://github.com/mkmkmkHL/claude-cert-web/commit/5ab3c7daccfa411a5018a22a54643e2e1e838c1d) — Group the sidebar by certification, then by kind of material | [production](https://claude-cert-l16dmul4l-mkmkmk3.vercel.app) |
@@ -74,7 +75,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-15 03:36 UTC | [51bedc9](https://github.com/mkmkmkHL/claude-cert-web/commit/51bedc93e63f6aea53d9e8d4a6560cc442a25953) — deploy log update [skip ci] | [production](https://claude-cert-4pwe7p2qh-mkmkmk3.vercel.app) |
 | 2026-12-15 03:35 UTC | [3d3074c](https://github.com/mkmkmkHL/claude-cert-web/commit/3d3074ce423c7079bc535ea51f13e54ef2cd7154) — Organise the site and the notes by certification | [production](https://claude-cert-1ok39fumj-mkmkmk3.vercel.app) |
 | 2026-12-15 02:25 UTC | [519bd45](https://github.com/mkmkmkHL/claude-cert-web/commit/519bd4531ac4c40ae0592eba54f28110da3bd41f) — deploy log update [skip ci] | [production](https://claude-cert-39c7xa9o0-mkmkmk3.vercel.app) |
-| 2026-12-14 08:01 UTC | [519bd45](https://github.com/mkmkmkHL/claude-cert-web/commit/519bd4531ac4c40ae0592eba54f28110da3bd41f) — deploy log update [skip ci] | [production](https://claude-cert-dyl8j3vz0-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

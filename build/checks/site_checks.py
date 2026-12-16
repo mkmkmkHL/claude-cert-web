@@ -121,6 +121,11 @@ for src in ("preporato", "CorporateChittyChat", "paullarionov", "pjsofts", "Lave
             if src == head:
                 fails.append("%s fold in %s is named after the author, not the kind" % (src, cert))
 
+# 3b. the practice engine is the site's main action: it must be one click deep, never inside a fold
+eng, first_fold = nav.find('href="/practice-engine.html'), nav.find("nav-fold")
+if eng < 0 or first_fold < eng:
+    fails.append("the practice engine row is missing or buried behind a fold; it stays visible under Home")
+
 # 4. per-certification question counts on the landing pages match the bank
 bank = collections.Counter()
 for fn in ("question-bank.json", "question-bank-ccdvp.json", "question-bank-extra.json"):

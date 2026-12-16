@@ -663,9 +663,6 @@ def cert_buckets(sec, own, sources):
             if not any(g.get("sec") == sec for g in src["groups"]):
                 continue
             out.setdefault(page_kind(src["key"], url, "practice"), []).append((label, src["by"], [("/" + url.lstrip("/"), label)]))
-    if "practice" in out:  # the engine is the quickest way to practise, so it leads the bucket
-        out["practice"].insert(0, ("Practice engine", "",
-                                   [("practice-engine.html?exam=" + sec, "Practice engine")]))
     return [(k, out[k]) for k in KINDS if k in out]
 
 
@@ -692,8 +689,7 @@ def nav_kind(items, sec, kind, rows, current_url):
     """One fold (Practice / Course / Guides / ...) holding every source's material of that kind."""
     authors = sorted({a for _, a, _ in rows if a})
     label = KIND_LABEL[kind] + (" \u00b7 " + authors[0] if len(authors) == 1 else "")
-    # rows without an author (the engine) are shared by all certifications: they never mark one as current
-    here = any(current_url.startswith(rel(u)) for _, a, ps in rows if a for u, _ in ps)
+    here = any(current_url.startswith(rel(u)) for _, _, ps in rows for u, _ in ps)
     items.append('<div class="nav-a nav-row nav-fold%s%s" data-k="%s/%s" role="button" tabindex="0"'
                  ' aria-expanded="%s"><span>%s</span>'
                  '<span class="material-symbols-outlined text-[16px] nav-chev">expand_more</span></div>'
@@ -737,9 +733,30 @@ def cert_material_html(sec, title, sources):
             % (title, "\n".join(rows)))
 
 
+def cert_of(current_url, sources):
+    """The certification a page belongs to: its own certification directory, else the group holding it.
+    (current_sec is the *section* - "ccdvp", "guide" - which is not the same thing.)"""
+    if not current_url:
+        return None
+    for sec, _title in EXAMS:
+        if current_url.startswith(sec + "/"):
+            return sec
+    for src in sources:
+        for g in src["groups"]:
+            if current_url.startswith(g["prefix"]):
+                return g.get("sec")
+    return None
+
+
 def nav_html(current_sec, current_url="", exam_pages=None, guide_order=None, sources=()):
     items = ['<a class="nav-a%s" href="/index.html"><span>Home</span></a>'
              % (" nav-active" if current_sec is None else "")]
+    # The engine is the thing readers come for, so it stays visible without opening anything. From a
+    # certification's pages it opens that certification's deck.
+    exam = cert_of(current_url, sources)
+    items.append('<a class="nav-a%s" href="/practice-engine.html%s"><span>Practice engine</span></a>'
+                 % (" nav-active" if current_sec == "engine" else "",
+                    "?exam=" + exam if exam else ""))
     for idx, (sec, st) in enumerate(EXAMS):
         if idx == 0 or EXAM_CATEGORIES[idx] != EXAM_CATEGORIES[idx - 1]:
             items.append('<div class="nav-sec">%s</div>' % EXAM_CATEGORIES[idx])

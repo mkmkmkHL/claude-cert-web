@@ -48,8 +48,10 @@ Rules the renderer applies, so nothing is wired per page:
   title (Ray's docs folder contributes its cheat sheet to `Cheat sheets`).
 - `PRACTICE_URL` / `CHEATS_URL` list the exceptions per source; everything else keeps its source's `kind`.
 - If a fold holds a single group, its pages show directly under the fold — no empty extra level.
-- The `Practice` fold links `/practice-engine.html?exam=<certification>`, so the engine opens on the deck the
-  reader was reading; an unknown value falls back to the default deck.
+- The engine gets its own **always-visible row under Home**, never inside a fold: it is what readers come
+  for, and a collapsed fold hid it (that is how a shipped change once removed the site's main action). From a
+  certification's pages the row links `/practice-engine.html?exam=<certification>`, so it opens the deck you
+  were reading; an unknown value falls back to the default deck. `site_checks.py` asserts it stays visible.
 - Open folds are remembered in localStorage `cc-nav-open`. The fold containing the current page is marked
   (`.nav-cur`) and always open, ignoring the stored preference. Folds are keyboard-operable.
 - The build asserts every group has a `sec` and every source has `by`/`kind`: a missing tag would drop

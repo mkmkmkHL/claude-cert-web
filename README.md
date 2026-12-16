@@ -65,6 +65,9 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-16 04:42 UTC | [5ab3c7d](https://github.com/mkmkmkHL/claude-cert-web/commit/5ab3c7daccfa411a5018a22a54643e2e1e838c1d) — Group the sidebar by certification, then by kind of material | [production](https://claude-cert-l16dmul4l-mkmkmk3.vercel.app) |
+| 2026-12-16 02:31 UTC | [11b2662](https://github.com/mkmkmkHL/claude-cert-web/commit/11b26622894438c0a9e7448468535df0ce9cfec6) — deploy log update [skip ci] | [production](https://claude-cert-loy8923xv-mkmkmk3.vercel.app) |
+| 2026-12-16 01:20 UTC | [11b2662](https://github.com/mkmkmkHL/claude-cert-web/commit/11b26622894438c0a9e7448468535df0ce9cfec6) — deploy log update [skip ci] | [production](https://claude-cert-7dge9w18v-mkmkmk3.vercel.app) |
 | 2026-12-15 05:19 UTC | [1a40432](https://github.com/mkmkmkHL/claude-cert-web/commit/1a4043209cfcca38729c739881019b1644a47d5c) — deploy log update [skip ci] | [production](https://claude-cert-dadry7vdx-mkmkmk3.vercel.app) |
 | 2026-12-15 03:36 UTC | [51bedc9](https://github.com/mkmkmkHL/claude-cert-web/commit/51bedc93e63f6aea53d9e8d4a6560cc442a25953) — deploy log update [skip ci] | [production](https://claude-cert-4pwe7p2qh-mkmkmk3.vercel.app) |
 | 2026-12-15 03:35 UTC | [3d3074c](https://github.com/mkmkmkHL/claude-cert-web/commit/3d3074ce423c7079bc535ea51f13e54ef2cd7154) — Organise the site and the notes by certification | [production](https://claude-cert-1ok39fumj-mkmkmk3.vercel.app) |
@@ -72,9 +75,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-14 08:01 UTC | [519bd45](https://github.com/mkmkmkHL/claude-cert-web/commit/519bd4531ac4c40ae0592eba54f28110da3bd41f) — deploy log update [skip ci] | [production](https://claude-cert-dyl8j3vz0-mkmkmk3.vercel.app) |
 | 2026-12-14 04:10 UTC | [4bd3b70](https://github.com/mkmkmkHL/claude-cert-web/commit/4bd3b7085e3a060c0d0df86f800ab1058850d7b5) — deploy log update [skip ci] | [production](https://claude-cert-3uikxd51n-mkmkmk3.vercel.app) |
 | 2026-12-14 04:09 UTC | [da87246](https://github.com/mkmkmkHL/claude-cert-web/commit/da8724689c19d2606e413460dd193cda8bd7ce63) — Merge pull request #23 from mkmkmkHL/upstream-refresh-2026-12-14 | [production](https://claude-cert-13y279qc7-mkmkmk3.vercel.app) |
-| 2026-12-14 04:02 UTC | [da46c09](https://github.com/mkmkmkHL/claude-cert-web/commit/da46c09a13ee5a2033595b5193192ce01d5cd05d) — Serve vkorost as a frozen vendored archive; add two CCDV-F sources | [preview](https://claude-cert-3wnndvocw-mkmkmk3.vercel.app) |
-| 2026-12-14 03:41 UTC | [369f58b](https://github.com/mkmkmkHL/claude-cert-web/commit/369f58b91d82049d48088c6002efb7b1c41b4a17) — Keep vkorost credited on the Sources page | [preview](https://claude-cert-lr14tl0jb-mkmkmk3.vercel.app) |
-| 2026-12-14 02:55 UTC | [fe71d4a](https://github.com/mkmkmkHL/claude-cert-web/commit/fe71d4aa850d3f5dd73bef67b03b9049e7ea6af0) — Generate the home page question count from the build; correct bank totals | [preview](https://claude-cert-btrafgxnj-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

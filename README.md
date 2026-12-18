@@ -65,6 +65,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-17 21:18 UTC | [60a1b83](https://github.com/mkmkmkHL/claude-cert-web/commit/60a1b83d6968162ba7f62b4f2560697a1da72673) — deploy log update [skip ci] | [production](https://claude-cert-8tumj4zyx-mkmkmk3.vercel.app) |
 | 2026-12-17 16:41 UTC | [e9de67a](https://github.com/mkmkmkHL/claude-cert-web/commit/e9de67ab0b11be8315e228f8a386e130129b48bd) — deploy log update [skip ci] | [production](https://claude-cert-oopodzps0-mkmkmk3.vercel.app) |
 | 2026-12-17 13:36 UTC | [9ba00b6](https://github.com/mkmkmkHL/claude-cert-web/commit/9ba00b6630298083573f8cfddb110541d4d6d563) — deploy log update [skip ci] | [production](https://claude-cert-e3691fejx-mkmkmk3.vercel.app) |
 | 2026-12-17 10:01 UTC | [9ba00b6](https://github.com/mkmkmkHL/claude-cert-web/commit/9ba00b6630298083573f8cfddb110541d4d6d563) — deploy log update [skip ci] | [production](https://claude-cert-e4as8zge5-mkmkmk3.vercel.app) |
@@ -74,7 +75,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-16 12:33 UTC | [33307c9](https://github.com/mkmkmkHL/claude-cert-web/commit/33307c9a4cb091c1f76f81572f742d4733486a60) — deploy log update [skip ci] | [production](https://claude-cert-flrmbhmz8-mkmkmk3.vercel.app) |
 | 2026-12-16 05:20 UTC | [bd1ba47](https://github.com/mkmkmkHL/claude-cert-web/commit/bd1ba4766047240bd62f240e3fa6b7ec0921e10c) — deploy log update [skip ci] | [production](https://claude-cert-7rz46tb4j-mkmkmk3.vercel.app) |
 | 2026-12-16 05:18 UTC | [5161feb](https://github.com/mkmkmkHL/claude-cert-web/commit/5161feb1f4c4ad4985134d54ccc7f072be6a7346) — Keep the practice engine visible: one row under Home, not inside a fold | [production](https://claude-cert-dqch3trin-mkmkmk3.vercel.app) |
-| 2026-12-16 04:44 UTC | [cdd3839](https://github.com/mkmkmkHL/claude-cert-web/commit/cdd3839f0b3d7ec31fda1a2d11b40e6b1e32a779) — deploy log update [skip ci] | [production](https://claude-cert-hhurx637u-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

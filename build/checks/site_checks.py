@@ -32,6 +32,22 @@ SRC_PREFIXES = ("ray-beecham/", "preporato/", "certprep/", "vkorost/", "ccdvp/",
 MAX_FOLDS_PER_CERT = 6      # Practice, Course, Guides, Cheat sheets, Lesson library, Archived
 MAX_ROWS_PER_CERT = 45      # certification row + folds + the rows inside them (pages are one click down)
 
+
+def hash_key(text):
+    """Mirrors hashKey() in build/practice_engine.js: first 120 normalised chars, djb2, base 36."""
+    t = re.sub(r"\s+", " ", str(text)).strip()[:120]
+    h = 5381
+    for ch in t:
+        h = ((h << 5) + h + ord(ch)) & 0xFFFFFFFF
+    out = ""
+    if not h:
+        return "s0"
+    while h:
+        h, r = divmod(h, 36)
+        out = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + out
+    return "s" + out
+
+
 fails = []
 pages = {}
 for root, _, files in os.walk(SITE):
@@ -127,12 +143,13 @@ if eng < 0 or first_fold < eng:
     fails.append("the practice engine row is missing or buried behind a fold; it stays visible under Home")
 
 # 4. per-certification question counts on the landing pages match the bank
-bank = collections.Counter()
+bank, items = collections.Counter(), []
 for fn in ("question-bank.json", "question-bank-ccdvp.json", "question-bank-extra.json"):
     fp = os.path.join(SITE, "assets", fn)
     if os.path.exists(fp):
         data = json.load(open(fp, encoding="utf-8"))
-        bank.update(q["exam"] for q in (data["questions"] if isinstance(data, dict) else data))
+        items += data["questions"] if isinstance(data, dict) else data
+bank.update(q["exam"] for q in items)
 for cert in CERTS:
     body = pages.get(cert + "/index.html", "")
     m = re.search(r"([\d,]+) practice questions are in the", body)
@@ -159,6 +176,42 @@ UNLINKED_OK = {"practice.html"}
 orphans = sorted(f for f in pages if f not in linked and f not in UNLINKED_OK)
 if orphans:
     fails.append("no page links to: %s" % orphans[:8])
+
+# 6. exam-engine flavouring still describes the question it is attached to. Upstream reuses item ids
+#    for different questions and rewords stems, which silently detaches hand-written flavouring; the
+#    engine drops a flavouring whose h no longer matches, and these fails catch it at the build.
+ENGINE_JS = os.path.join(SITE, "site-assets", "practice_engine.js")
+if os.path.exists(ENGINE_JS):
+    src = open(ENGINE_JS, encoding="utf-8", errors="ignore").read()
+    block = src[src.index("var VARIANTS"):] if "var VARIANTS" in src else ""
+    entries = {}
+    lines = block.split("\n")
+    for i, line in enumerate(lines):
+        m = re.match(r'    "([^"]+)": \{', line)
+        if not m:
+            continue
+        hm = re.search(r'\bh: "([^"]+)"', line + (lines[i + 1] if i + 1 < len(lines) else ""))
+        entries[m.group(1)] = hm.group(1) if hm else None
+    by_id = {q["id"]: q for q in items if q.get("id")}
+    by_hash = {hash_key(q["question"]): q for q in items}
+    orphan = [k for k in entries if k not in by_id and k not in by_hash]
+    if orphan:
+        fails.append("engine flavouring keyed to no question in the bank: %s" % orphan[:6])
+    stale = [k for k, h in entries.items() if h and k in by_id and h != hash_key(by_id[k]["question"])]
+    if stale:
+        for k in stale[:6]:
+            print("  stale flavouring: %s  h wants %s  | %s"
+                  % (k, hash_key(by_id[k]["question"]), by_id[k]["question"][:64]))
+        fails.append("%d engine flavouring entit%s written for a different question (h mismatch)"
+                     % (len(stale), "y" if len(stale) == 1 else "ies"))
+    plain = [k for k, h in entries.items() if h is None and k in by_id]
+    if plain:
+        fails.append("%d flavouring entr%s without an h stamp: %s"
+                     % (len(plain), "y" if len(plain) == 1 else "ies", plain[:6]))
+    naked = sum(1 for q in items if q["exam"] == "associate-foundations"
+                and (q.get("id") not in entries and hash_key(q["question"]) not in entries))
+    print("engine flavouring: %d entries, %d orphan, %d stale; associate items without it: %d"
+          % (len(entries), len(orphan), len(stale), naked))
 
 print("bank per certification:", {c: bank[c] for c in CERTS}, "| total", sum(bank.values()),
       "| pages", len(pages))

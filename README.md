@@ -13,10 +13,10 @@ Pages listed are what that source contributes; what the build does with each one
 
 | Site path | Source | Certification |
 |---|---|---|
-| `/` + `/guide/` + all exam pages + 409 bank Qs | [Amey-Thakur/CLAUDE-CERTIFICATIONS](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS) (base site) | all five |
+| `/` + `/guide/` + all exam pages + 510 bank Qs | [Amey-Thakur/CLAUDE-CERTIFICATIONS](https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS) (base site) | all five |
 | `/preporato/` + 150 bank Qs | [preporato/claude-certification-guide](https://github.com/preporato/claude-certification-guide) (per-exam guide + practice questions) | all five |
-| `/certprep/` (58 pages) | [CorporateChittyChat/claude-certification-prep](https://github.com/CorporateChittyChat/claude-certification-prep) (CC BY-NC-SA 4.0, per-track guides, logistics and mocks for the Dec 2026 blueprints) | all five |
-| `/ray-beecham/` (189 pages) + 56 bank Qs | [raybeecham/claude-certified-associate-foundations](https://github.com/raybeecham/claude-certified-associate-foundations) | Associate – Foundations |
+| `/certprep/` (85 pages) | [CorporateChittyChat/claude-certification-prep](https://github.com/CorporateChittyChat/claude-certification-prep) (CC BY-NC-SA 4.0, per-track guides, logistics and mocks for the Dec 2026 blueprints) | all five |
+| `/ray-beecham/` (178 pages) + 56 bank Qs | [raybeecham/claude-certified-associate-foundations](https://github.com/raybeecham/claude-certified-associate-foundations) | Associate – Foundations |
 | `/evg/` | [evggzzz/ccao-f-guide](https://github.com/evggzzz/ccao-f-guide) (CC BY 4.0, 7-domain CCAO-F study guide, official sources only) | Associate – Foundations |
 | `/vkorost/` (28 chapters) | vkorost/claude-certified-developer-guide (**archived**: relicensed upstream, served as a frozen CC BY-NC-SA snapshot from `vendor/vkorost/`) | Developer – Foundations |
 | — + 53 bank Qs | [gwythyr/ccdv-practice-exam](https://github.com/gwythyr/ccdv-practice-exam) (**no license — attribution only**; questions by Matthew Purcell, domain-weighted CCDV-F set) | Developer – Foundations |
@@ -27,17 +27,17 @@ Pages listed are what that source contributes; what the build does with each one
 | `/hub/` (160 pages) | [Laverde97/claude-certification-hub](https://github.com/Laverde97/claude-certification-hub) (**no license — used with attribution**; CCAR-F lesson library, consumed as the built `gh-pages` branch so generated code snippets are included) | Architect – Foundations |
 | — + 570 bank Qs | [utkarsh1agarwal/claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide) (MIT, 9 mock exams of original scenario questions with rationales) | Architect – Foundations & Professional |
 
-## Practice question bank — 1,427 unique questions
+## Practice question bank — 1,528 unique questions
 
 Regenerated from the fresh clones on **every build** (push + nightly), so it always matches upstream. Questions are **shuffled per session** (order + answer options), and the build **dedupes across all sources** (case/punctuation-insensitive; first source wins), so the same question is never served twice.
 
 | Exam | Qs | Sources |
 |---|---|---|
-| Associate – Foundations | 169 | Amey 3 mocks + raybeecham + preporato |
-| Developer – Foundations | 351 | Amey 3 mocks + gwythyr (M. Purcell) + preporato + Breeganzo (180) |
-| Developer – Professional | 141 | Amey 3 mocks + pjsofts + preporato |
-| Architect – Foundations | 446 | Amey 3 mocks + preporato + utkarsh1agarwal (6 mocks) |
-| Architect – Professional | 320 | Amey 3 mocks + preporato + utkarsh1agarwal (3 mocks) |
+| Associate – Foundations | 186 | Amey 3 mocks + raybeecham + preporato |
+| Developer – Foundations | 371 | Amey 3 mocks + gwythyr (M. Purcell) + preporato + Breeganzo (180) |
+| Developer – Professional | 175 | Amey 3 mocks + pjsofts + preporato |
+| Architect – Foundations | 453 | Amey 3 mocks + preporato + utkarsh1agarwal (6 mocks) |
+| Architect – Professional | 343 | Amey 3 mocks + preporato + utkarsh1agarwal (3 mocks) |
 
 Assets: `question-bank.json` (Amey, as-is) + `question-bank-ccdvp.json` + `question-bank-extra.json` (converted by `build.py`). Both practice pages merge them.
 

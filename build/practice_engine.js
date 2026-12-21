@@ -56,7 +56,12 @@
     return "s" + h.toString(36);
   }
   function variantsFor(q) {
-    return VARIANTS[q.id] || VARIANTS[hashKey(q.question)] || null;
+    var v = VARIANTS[q.id] || VARIANTS[hashKey(q.question)];
+    /* h = hash of the question this flavouring was written against. Upstream reuses
+       item ids for different questions, so a stale entry is dropped rather than asked
+       to describe the wrong item; site_checks.py lists any h that needs re-checking. */
+    if (v && v.h && v.h !== hashKey(q.question)) return null;
+    return v || null;
   }
   function pickCase(slug, domain, avoid, prefer) {
     var pool = CASES[slug] || CASES["associate-foundations"];
@@ -74,268 +79,436 @@
 
   var VARIANTS = {
     "associate-foundations-practice-1": {
+      h: "s1u1e2e5",
       lena: { s: "Claude summarizes a lease clause in the Halston property contract for you and states that the termination clause requires 60 days\u2019 notice, citing section 14.2. The partner wants the clause summary by noon. What should you do first?", o: { A: "Check section 14.2 of the lease and confirm the notice period before sending the clause summary to the partner" } },
       omar: "Claude summarizes a supplier warranty for a product page and states that claims require 60 days\u2019 written notice, citing section 14.2. You are about to send the summary to marketing for publication. What should you do first?"
     },
     "associate-foundations-practice-2": {
+      h: "s3qpq2t",
       sam: { s: "For a dental-clinic pitch, Claude drafts a one-page competitive analysis presenting market share figures for three competing products, with no sources. The figures look plausible. What is the appropriate handling?", o: { A: "Include the figures, since plausibility is sufficient for the clinic pitch" } },
       omar: "Claude drafts category claims for a product comparison page and presents market share figures for three competitors without sources. The figures look plausible. What is the appropriate handling?"
     },
     "associate-foundations-practice-3": {
+      h: "s278o2k",
       maya: { s: "Your manager asks you for a quarterly claims report built from meeting notes, a spreadsheet summary, and last quarter\u2019s report. Claude\u2019s first attempt misses the required structure and tone. What is the most effective next step?", o: { D: "Break the claims-report work into forty single-sentence prompts" } },
       diego: "You are the chair of your department. You need Claude to produce a quarterly department report from meeting notes, a spreadsheet summary, and last quarter\u2019s report. The first attempt misses the required structure and tone. What is the most effective next step?"
     },
     "associate-foundations-practice-4": {
+      h: "ssxb3xi",
       chen: { s: "A teammate on your support floor prompts Claude to \u201canalyze our customer feedback and fix the problems.\u201d The output is generic. Which revision best applies task decomposition?", o: { C: "Paste more tickets from your backlog into the same prompt" } },
       aisha: "A colleague\u2019s prompt asks Claude to \u201canalyze our customer feedback and fix the problems.\u201d The output is generic. Which revision best applies task decomposition?"
     },
     "associate-foundations-practice-5": {
+      h: "s1say9wq",
       priya: { s: "The accounting firm drafts hundreds of short, routine client replies daily, and cost and speed matter more than nuance; occasionally a complex escalation needs careful reasoning. What is the sound model strategy?", o: { C: "Use the firm's fastest model for everything, including escalations" } },
       sam: "You are a consultant advising small clinics. Your service drafts hundreds of short, routine appointment replies daily, and cost and speed matter more than nuance; occasionally a complex escalation needs careful reasoning. What is the sound model strategy?"
     },
     "associate-foundations-practice-6": {
+      h: "s19scxzo",
       priya: { s: "The firm\u2019s monthly close involves collecting figures, drafting a variance commentary, and formatting a partner pack. You want Claude to help durably, not just once. What is the strongest approach?", o: { B: "Paste everything into a fresh chat each month and ask for the partner pack", D: "Use Claude only for spellchecking the final partner pack" } },
       sam: "A client clinic\u2019s monthly close involves collecting figures, drafting a variance commentary, and formatting a board pack. You want Claude to help durably, not just once. What is the strongest approach?"
     },
     "associate-foundations-practice-7": {
+      h: "s2zmbbb",
       chen: "A department head asks you whether Claude could \u201chandle our customer onboarding.\u201d What is the right first move?",
       priya: "The managing partner asks you whether Claude could \u201chandle our client onboarding.\u201d What is the right first move?"
     },
     "associate-foundations-practice-8": {
+      h: "sgwyeki",
       karim: { s: "Your team\u2019s Project answers policy questions from an uploaded handbook. HR publishes a new handbook version. What must happen for the Project to stay trustworthy?", o: { D: "Tell users to mention the new handbook version in every prompt" } },
       aisha: "Your operations team\u2019s Project answers procedure questions from an uploaded handbook. HR publishes a new handbook version. What must happen for the Project to stay trustworthy?"
     },
     "associate-foundations-practice-9": {
+      h: "szmkj0j",
       nadia: { s: "The clinic wants Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. Company policy forbids sharing personal data with external tools. What is the correct action?", o: { C: "Abandon the churn analysis" } },
       lena: "Your firm wants Claude to analyze churn patterns in an export that includes customer names, emails, and account numbers. The engagement letter forbids sharing personal data with external tools. What is the correct action?"
     },
     "associate-foundations-practice-10": {
+      h: "swuvlhw",
       karim: "A prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?",
       chen: "A support prompt that worked well for weeks now produces off-target answers after your team added many new documents to the Project. What is the best first diagnostic?"
     },
     "associate-foundations-practice-11": {
+      h: "skvmznl",
       omar: { s: "Claude produces a supplier comparison table where one row is marked \u201cdata unavailable\u201d and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?", o: { D: "Ask Claude to search harder until every supplier row is populated" } },
       lena: "Claude produces a clause comparison table across leases where one row is marked \u201cdata unavailable\u201d and the rest are filled in. A colleague asks you to delete the empty row so the table looks complete. What is the right response?"
     },
     "associate-foundations-practice-12": {
+      h: "s1b1z7ot",
       maya: { s: "Two runs of the same prompt give different figures for the same metric in your claims report. Which conclusion is supported?", o: { B: "The figures should be averaged to reduce variance in the claims report" } },
       omar: "Two runs of the same prompt give different figures for the same quality metric. Which conclusion is supported?"
     },
     "associate-foundations-practice-16": {
+      h: "sxzwe6t",
       chen: { s: "Your team wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?", o: { D: "Letting each agent write their own health-summary prompt" } },
       aisha: "Operations wants Claude to draft weekly customer health summaries from support tickets, CRM notes, and usage data. Which design detail matters most for the output to stay useful over months?"
     },
     "associate-foundations-practice-17": {
+      h: "s1g0m8pm",
       priya: { s: "You are running the firm\u2019s monthly reporting. Which task in the process is the weakest candidate for delegation to Claude?", o: { D: "Deciding which underperforming client to escalate to the partners" } },
       nadia: "You are running the clinic\u2019s monthly reporting. Which task in the process is the weakest candidate for delegation to Claude?"
     },
     "associate-foundations-practice-20": {
+      h: "sh91x8o",
       nadia: "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?",
       chen: { s: "A colleague proposes pasting a customer list into a prompt to draft personalised outreach. What is the correct handling?", o: { C: "Remove or replace identifying details before drafting the outreach, and reattach the names afterwards" } }
     },
     "associate-foundations-practice-13": {
+      h: "s1aitdgs",
       lena: { s: "You are reviewing a supplier master agreement for your firm. Claude extracts every payment term from a 40-page contract and the output lists four terms, cleanly formatted. What is the first check?", o: { D: "Read the MSA's payment sections to confirm no term was omitted" } }
     },
     "associate-foundations-practice-14": {
+      h: "s1j93feo",
       omar: { s: "A trend summary you commissioned for your catalog states a conclusion that contradicts your own reading of the source. What should you do?", o: { C: "Defer to your own reading of the supplier data and treat the summary as wrong" } }
     },
     "associate-foundations-practice-15": {
+      h: "s10tipej",
       lena: "Claude produces a well-argued recommendation on a legal-operations topic where you have no expertise, with no citations. What is the appropriate use of it?"
     },
     "associate-foundations-practice-18": {
+      h: "s2p3uaz",
       chen: { s: "A reporting prompt works well for one analyst on your support floor and poorly for three others using the same prompt. What is the most likely cause?", o: { B: "The other three analysts need a more capable model" } }
     },
     "associate-foundations-practice-21": {
+      h: "sfvdfqp",
       nadia: "Your clinic is writing its AI usage rules. Which statement about instructing a model not to do something is accurate?"
     },
     "associate-foundations-practice-22": {
+      h: "s4ukdmf",
       lena: "A regulated report your firm must file was drafted with Claude and is about to be filed. What is the reviewer accountable for?"
     },
     "associate-foundations-practice-23": {
+      h: "samn0q0",
       nadia: "Your clinic is drafting guidance on AI disclosure. When is disclosing that AI assisted a piece of work most clearly warranted?"
     },
     "associate-foundations-practice-24": {
+      h: "s1vhcpfb",
       maya: { s: "Your claim-status email prompt produces output that is accurate but consistently too long for the claims portal. What is the most reliable fix?", o: { A: "Add \\\"be concise\\\" to the claim-status prompt" } }
     },
     "associate-foundations-practice-25": {
+      h: "s1yr7bn1",
       diego: "You need output in a specific structure every time so it can be pasted into your department's rubric template. What is the most effective technique?"
     },
     "associate-foundations-practice-26": {
+      h: "so760mr",
       maya: "A long prompt with many rules for claim letters produces output that follows some rules and ignores others. What should you try first?"
     },
     "associate-foundations-practice-27": {
+      h: "slfx68y",
       diego: { s: "Which detail most improves a prompt asking Claude to review a curriculum document for your department?", o: { A: "Stating that the review should be thorough, so that nothing in the curriculum document is passed over lightly.", C: "Attaching several similar curriculum documents for comparison, so the model can see what ordinary ones look like." } }
     },
     "associate-foundations-practice-28": {
+      h: "s1az2knz",
       priya: "An accountant at your firm must read a 200-page audit report once and answer a single question. Which consideration should lead the choice?"
     },
     "associate-foundations-practice-29": {
+      h: "s1igakd2",
       sam: { s: "You are advising a dental clinic on Claude. When does working in a Claude Project make more sense than an API integration?", o: { B: "When the clinic's output must be inserted into another system automatically" } }
     },
     "associate-foundations-practice-30": {
+      h: "s59vj1a",
       priya: "A team at the firm asks whether to move to a larger model because outputs are inconsistent. What should be established first?"
     },
     "associate-foundations-practice-31": {
+      h: "s1rnvr9h",
       karim: "You are setting up the support team's shared Project. What belongs in a project's knowledge rather than in individual prompts?"
     },
     "associate-foundations-practice-32": {
+      h: "s1hbw6ss",
       karim: "Your support team's Project answers have grown vaguer as more documents were added. What is the likely cause?"
     },
     "associate-foundations-practice-33": {
+      h: "shwbkfi",
       aisha: "Your ops team keeps its SOPs in a Claude Project. How should project knowledge be treated as the underlying material changes?"
     },
     "associate-foundations-practice-34": {
+      h: "sj96u1g",
       chen: "A ticket-triage workflow on your support floor has run reliably for months and now begins returning off-target output. What is the first diagnostic step?"
     },
     "associate-foundations-practice-35": {
+      h: "s15soble",
       aisha: "Your exception-report workflow produces acceptable quality but the process takes too long to be worth using. What should be examined first?"
     },
     "associate-foundations-mock1-1": {
+      h: "s1ds8o5",
       lena: "A colleague at your firm shares a Claude-drafted policy summary that reads well and cites three internal documents by name. What is the appropriate review step before it circulates to the whole department?"
     },
     "associate-foundations-mock1-2": {
+      h: "s19hsnqb",
       maya: "You need a first draft of a stakeholder update about your claims pilot from a long project log. Which prompt is most likely to produce a usable draft on the first attempt?"
     },
     "associate-foundations-mock1-3": {
+      h: "s382111",
       sam: { s: "The clinic front desk drafts hundreds of routine appointment confirmations each day with Claude. Latency and cost dominate; the language is formulaic. Which choice fits?", o: { A: "A fast, low-cost model for the appointment confirmations, reserving a more capable one for exceptions" } }
     },
     "associate-foundations-mock1-4": {
+      h: "slosrwv",
       karim: { s: "You maintain the Project that answers questions from a product manual. Users report confident answers about a feature that was removed last quarter. What is the most likely cause?", o: { B: "The Project's knowledge still contains the outdated product manual" } }
     },
     "associate-foundations-mock1-5": {
+      h: "s1gqtoav",
       nadia: "The clinic's legal team asks you to analyze a spreadsheet of support tickets containing customer names and email addresses. Your organization prohibits sending personal data to external tools. What do you do?"
     },
     "associate-foundations-mock1-6": {
+      h: "s16jywky",
       diego: "Claude produces a five-paragraph answer when you needed three bullet points for your department newsletter, twice in a row. What is the most effective adjustment?"
     },
     "associate-foundations-mock1-7": {
+      h: "s106a9zn",
       omar: "You are writing QA guidance for your catalog team. Which of these is the strongest signal that a Claude-generated claim needs verification before use?"
     },
     "associate-foundations-mock1-8": {
+      h: "s19sdixn",
       chen: "A manager on your floor wants to know whether Claude can \"replace our weekly reporting process\". What is the most useful response?"
     },
     "associate-foundations-mock1-9": {
+      h: "s1x1ciba",
       karim: "You are configuring the support team's Project so everyone's client replies stay consistent. What belongs in the Project instructions rather than in each individual prompt?"
     },
     "associate-foundations-mock1-10": {
+      h: "s15svf6w",
       lena: "A contract summary Claude produced for your partner omits a material caveat that appears in the source document. What does this failure mode illustrate?"
     },
     "associate-foundations-mock1-11": {
+      h: "s7mpu02",
+      priya: { s: "The partners want exact totals and a month-by-month variance from a 40,000-row client sales export, and the figures will be quoted in a board paper. Which approach fits?", o: { B: "Upload the export and have the analysis run as executed code, so the arithmetic is computed rather than inferred" } },
+      diego: "You need exact totals and a month-by-month change from a 40,000-row spreadsheet of your school's attendance register for a district report. Which approach fits?"
+    },
+    "associate-foundations-practice-51": {
+      h: "s19g4c68",
       karim: "Your handbook Q&A prompt worked well last month and now returns weaker results after your team added twelve documents to the Project's knowledge. What is the first thing to investigate?"
     },
     "associate-foundations-mock1-13": {
+      h: "s18vkhhc",
+      fatima: { s: "The HR team's shared Project is to be given the department drive as a knowledge source. That drive also holds individual performance reviews. What should happen before the connection is made?", o: { B: "Narrow the connection to the folders HR work needs, because everyone who can use the Project can reach whatever it is connected to" } },
+      nadia: "Your clinic's shared Project is to be connected to a drive that also holds patient incident files. What should happen before the connection is made?"
+    },
+    "associate-foundations-practice-50": {
+      h: "s2iemll",
       chen: "Which practice best reduces the risk of your support team sharing an inaccurate Claude output with a customer?"
     },
     "associate-foundations-mock1-14": {
+      h: "spr8une",
       chen: "You want Claude to help redesign your team's slow approval process rather than just speed up its current steps. Which prompt direction fits that goal?"
     },
     "associate-foundations-mock1-15": {
+      h: "scu9bxy",
       nadia: "Which situation at your clinic most clearly calls for escalating to a technical colleague rather than solving it yourself?"
     },
     "associate-foundations-mock2-1": {
+      h: "s1sb4foy",
       omar: "Claude returns an answer about your catalog's claims policy that matches your expectation exactly, with no citation. What does the match tell you?"
     },
     "associate-foundations-mock2-2": {
+      h: "snxaxtz",
       lena: "A junior colleague asks Claude to check its own earlier answer on a contract summary, and it confirms the answer. How much weight does the confirmation carry?"
     },
     "associate-foundations-mock2-3": {
+      h: "sqt8gor",
       omar: "A supplier report drafted with Claude contains one figure you cannot verify from any available source. What is the appropriate handling before circulation?"
     },
     "associate-foundations-mock2-4": {
+      h: "s1i7sq0c",
       priya: "Which of these is the strongest candidate to hand to Claude in the accounting firm's monthly close process?"
     },
     "associate-foundations-mock2-5": {
+      h: "s13ljhrx",
       aisha: "Your ops team built a Claude workflow that produces good output but nobody uses it. What should be examined first?"
     },
     "associate-foundations-mock2-6": {
+      h: "s1lzgl00",
       nadia: "Your clinic team wants to paste anonymised customer feedback into Claude for theme analysis. What remains a risk after names are removed?"
     },
     "associate-foundations-mock2-8": {
+      h: "smre5ev",
       maya: "Your claim-summary prompt works well until the input document is much longer than usual, when quality drops. What is the most likely explanation?"
     },
     "associate-foundations-mock2-9": {
+      h: "s167dt14",
       diego: "You want the same analysis applied to fifty student documents with consistent output. What matters most?"
     },
     "associate-foundations-mock2-10": {
+      h: "sdphxoz",
       sam: "The clinic's chat widget must return an answer within a second for an interactive interface, and the work is simple classification. What follows?"
     },
     "associate-foundations-mock2-11": {
+      h: "srr5vyt",
       priya: "Your firm is selecting a model for a business task. What is the correct reading of a model's published benchmark score when choosing for a specific business task?"
     },
     "associate-foundations-mock2-12": {
+      h: "s1ki8jc0",
       karim: "Two teams at your company keep separate copies of the same reference documents in their own projects. What is the main risk?"
     },
     "associate-foundations-mock2-14": {
+      h: "skuw6ao",
+      alex: { s: "A competitor assessment is due for a client: current external sources, a cost comparison computed from the client's own spreadsheet, and a recommendation they can act on. How should the work be sequenced?", o: { B: "Research with sources cited first, then compute the comparison from the client's file, then build the recommendation on both, checking each stage before the next" } },
+      aisha: "Your weekly exception review needs current fuel-price data, a cost comparison computed from the carrier spreadsheet, and a recommendation the depot managers can act on. How should the work be sequenced?"
+    },
+    "associate-foundations-practice-52": {
+      h: "s1npa0ox",
       chen: "One of your agents reports that Claude gave a wrong answer, but you cannot reproduce it. What is the most useful next step?"
     },
     "associate-foundations-mock2-15": {
+      h: "s23pvyk",
+      fatima: "Four pieces of work are on your desk. Which one should not be delegated to Claude at all, even with review?",
+      nadia: "Four things are waiting at the clinic. Which one should not be delegated to Claude at all, even with review?"
+    },
+    "associate-foundations-practice-53": {
+      h: "sylc2zx",
       aisha: "Output quality varies between runs of an identical prompt on identical input in your exception-report workflow. What does this indicate?"
     },
     "associate-foundations-mock3-1": {
+      h: "s1yhbzz0",
       lena: "A due-diligence summary cites a statistic that turns out to be correct. Does that validate the rest of the summary?"
     },
     "associate-foundations-mock3-2": {
+      h: "sz0tp3r",
       omar: "Claude declines to answer part of your product-claims rewrite request and explains why. How should this be read?"
     },
     "associate-foundations-mock3-3": {
+      h: "s1odbyqv",
       lena: "You need to know whether a long vendor report supports a specific conclusion. What is the most reliable approach?"
     },
     "associate-foundations-mock3-4": {
+      h: "s1rjmr0v",
       aisha: "A manual report in your logistics company takes four hours and produces a document nobody reads. What should happen before automating it?"
     },
     "associate-foundations-mock3-5": {
+      h: "s1hricnc",
       chen: "Which sequencing is correct when introducing Claude to your support team's recurring process?"
     },
     "associate-foundations-mock3-6": {
+      h: "s1xcl74q",
       nadia: "Your clinic's policy forbids sending customer data to external services. A colleague asks Claude to summarise a customer email. What applies?"
     },
     "associate-foundations-mock3-7": {
+      h: "s56ufqz",
       nadia: "What is the correct response to a request at your clinic that a model output be presented as human-written to a customer?"
     },
     "associate-foundations-mock3-8": {
+      h: "seb5cpc",
       diego: "Your prompt asks Claude for a recommendation to the exam board and gets a balanced discussion instead. What is the most likely cause?"
     },
     "associate-foundations-mock3-9": {
+      h: "sv0uzre",
       maya: "What is the most effective way to get a briefing note for your manager pitched at the right level for a specific audience?"
     },
     "associate-foundations-mock3-10": {
+      h: "s24txev",
       priya: "A colleague at the firm uses the largest model for every task including formatting. What should you point out?"
     },
     "associate-foundations-mock3-11": {
+      h: "syvzg1i",
       sam: "You are choosing how the clinic's staff will interact with Claude. When does the choice of interface matter more than the choice of model?"
     },
     "associate-foundations-mock3-12": {
+      h: "sonwqcf",
       karim: "What is the risk of adding a document to your team's project knowledge without removing the version it replaces?"
     },
     "associate-foundations-mock3-14": {
+      h: "s148onki",
+      fatima: { s: "During a chat about a sensitive restructuring matter, details were shared that should not persist. What is the right response?", o: { B: "Treat what persists as the issue: remove the stored details and keep personnel matters out of a surface that retains them" } },
+      nadia: "During a conversation about a patient safety incident, details were shared in Claude that should not persist. What is the right response?"
+    },
+    "associate-foundations-practice-55": {
+      h: "sgmvcq6",
       chen: "A previously reliable prompt on your support floor now returns shorter answers than before. What is worth checking first?"
     },
     "associate-foundations-mock3-15": {
+      h: "s1mhg9lo",
+      chen: { s: "Your team drafts findings with Claude and hands them to the account team, who turn them into client updates. The account team keeps sending work back. What should be settled first?", o: { B: "What the handoff must contain for the account team to work from it without going back to the source" } },
+      alex: "Your agency's research step hands Claude-drafted insights to the design team for the client deck, and the design team keeps sending work back. What should be settled first?"
+    },
+    "associate-foundations-practice-54": {
+      h: "s7p3esy",
       karim: "Someone on your team reports that Claude is wrong about a handbook fact that it stated correctly last week. What is the most useful first question?"
     },
     "associate-foundations-practice-19": {
+      h: "s2j4crd",
       chen: "Your support team is automating ticket escalations end to end. When is it appropriate to keep a human approval step in the otherwise automated workflow?"
     },
     "associate-foundations-mock1-12": {
+      h: "s183p7yc",
       aisha: "In your ops team, for which task is a Project with persistent instructions and knowledge clearly better than a one-off chat?"
     },
     "associate-foundations-mock2-7": {
+      h: "s10zwmum",
       nadia: { s: "At your clinic, who should decide whether a Claude-assisted output is fit to send to a patient?", o: { A: "The person accountable for the patient relationship" } }
     },
     "associate-foundations-mock2-13": {
+      h: "s1l7oadw",
       karim: "What is the right first step as you set up a Project for your support team's recurring reporting task?"
     },
     "associate-foundations-mock3-13": {
+      h: "sd1iuc3",
       karim: "Which is the better test of whether something belongs in your team's project knowledge?"
     },
     "associate-foundations-practice-36": {
+      h: "siweqio",
       nadia: { s: "At your clinic, a team wants to install a third-party Skill from outside the organization to reformat patient-facing documents. It would run against documents that include patient names and commercial terms with suppliers. How should this be classified?", o: { B: "Inappropriate, because no third-party Skill may touch patient material" } }
     },
     "associate-foundations-practice-37": {
+      h: "s14m61i",
       nadia: "You are Nadia. You need statistics from a spreadsheet of clinic staff records. The analysis requires the file itself, since the calculation runs over the rows. The file includes names, salaries, and home addresses. What is the appropriate way to proceed?"
     },
     "associate-foundations-practice-38": {
+      h: "sqmmq5m",
       nadia: "Your clinic's policy requires that AI-assisted advice to patients be reviewed by a named person before it is sent. Reviewing a quarter's work, you find most advice was reviewed, and the unreviewed items all came from two people who say they did not know the requirement applied to drafts. What distinguishes the right corrective action here?"
+    },
+    "associate-foundations-practice-39": {
+      h: "s1s2w5vq",
+      chen: { s: "A workflow on your support floor drafts customer letters and sends them automatically. Most are fine; a few each month are wrong in ways the recipient notices. You want to keep the automation. Where does a check belong?", o: { B: "Before sending, on the tickets the workflow can identify as unusual, with the rest going straight out" } },
+      omar: "A workflow drafts product-page rewrites and publishes them automatically. Most are fine; a few each month carry a claim that gets noticed. Where does a check belong?"
+    },
+    "associate-foundations-practice-40": {
+      h: "s1sg9pf8",
+      aisha: { s: "Your manager claims the new Claude-assisted exception report saves the team a day a week. Nobody measured the old process. What should be done before the claim is repeated?", o: { B: "Establish what the exception report actually took and what it takes now, on comparable weeks, before stating a saving" } },
+      alex: "Your agency owner tells a client that Claude-assisted campaign drafts save a day a week, and there is no baseline measurement. What should be done before the claim is repeated?"
+    },
+    "associate-foundations-practice-41": {
+      h: "s1pcsbbp",
+      aisha: { s: "Carrier manifests arrive at your workflow from six depots in six formats, and the step that reads them fails unpredictably. What is the most effective place to intervene?", o: { B: "Normalize the manifests to a known shape before the model sees them, and reject what cannot be normalized" } },
+      karim: "Handbook updates arrive at your knowledge base from six teams in six formats, and the step that turns them into Q&A fails unpredictably. What is the most effective place to intervene?"
+    },
+    "associate-foundations-practice-42": {
+      h: "stvk00s",
+      nadia: { s: "Your clinic keeps every Claude-assisted draft and the prompt behind it, indefinitely, \"in case we need it\". What should the governance position be?", o: { B: "Retain for a defined period tied to why the record is needed, then dispose of it, and say so in the policy" } },
+      fatima: "Your HR team keeps every Claude-assisted draft and the prompt behind it, indefinitely, \"in case we need it\". What should the governance position be?"
+    },
+    "associate-foundations-practice-43": {
+      h: "s18ww82w",
+      nadia: { s: "A Claude-assisted analysis contains a material error and the clinic acted on it. Leadership asks who is accountable. What is the correct answer in a well-governed process?", o: { B: "The named person who reviewed and approved the output for use" } },
+      lena: "A Claude-assisted clause review contains a material error and the firm relied on it. Leadership asks who is accountable. What is the correct answer in a well-governed process?"
+    },
+    "associate-foundations-practice-44": {
+      h: "scr6l61",
+      maya: { s: "You need claim-status emails in a layout the mail room's system accepts, and your careful description of it keeps producing near misses. What usually works better?", o: { B: "Showing a short, complete example of the email you want" } },
+      diego: "You need document-based questions in a fixed rubric layout, and your careful description of it keeps producing near misses. What usually works better?"
+    },
+    "associate-foundations-practice-45": {
+      h: "s1f555so",
+      lena: { s: "A prompt asks Claude to summarize a lease and, in the same instruction, to identify the commercial risks in it. The summaries are good and the risks are thin. What should you try?", o: { B: "Split it into two prompts, each with one job, and combine the results" } },
+      diego: "A prompt asks Claude to summarize a primary source and, in the same instruction, to draw out its biases for a class discussion. The summaries are good and the biases are thin. What should you try?"
+    },
+    "associate-foundations-practice-46": {
+      h: "s161a1m6",
+      maya: { s: "A prompt extracts five fields from inbound supplier letters. When a letter genuinely lacks a field, the output contains a plausible value. What belongs in the prompt?", o: { B: "An explicit instruction for the missing case, naming what to output when a field is absent" } },
+      karim: "A prompt extracts five fields from product handbook pages. When a page genuinely lacks a field, the output contains a plausible value. What belongs in the prompt?"
+    },
+    "associate-foundations-practice-47": {
+      h: "sd6uzkt",
+      lena: { s: "You need an answer about one indemnity clause in a 300-page vendor agreement, and you have the file. What is the better approach?", o: { B: "Locate the relevant clauses and provide those, with enough surrounding text to keep them meaningful" } },
+      priya: "You need an answer about one policy in the firm's 300-page expenses manual, and you have the file. What is the better approach?"
+    },
+    "associate-foundations-practice-48": {
+      h: "slrnd4b",
+      karim: { s: "Four colleagues each maintain their own version of the same instructions for a recurring task in your knowledge base, and the outputs differ noticeably between them. What is the appropriate fix?", o: { B: "Keep one shared, versioned set of instructions that the task always uses, and change it in one place" } },
+      chen: "Four of your agents each keep their own version of the escalation prompt, and customer replies differ noticeably between them. What is the appropriate fix?"
+    },
+    "associate-foundations-practice-49": {
+      h: "sb0k3jm",
+      priya: { s: "A task asks Claude to work through a multi-step variance comparison before answering, and accuracy matters more than speed. Another asks it to reformat a trial-balance list. What distinguishes how you should approach them?", o: { B: "The comparison benefits from room to reason; the reformatting does not, and giving it the same treatment buys nothing but time and cost" } },
+      sam: "One job asks clinic software to compare three scheduling products before recommending one; another asks it to reformat a price list. What distinguishes how you should approach them?"
     },
     "s7fjhvu": { tomas: "Your manager asks you to compare two approved policy documents and explore interpretations before signing off conclusions. The task is occasional and nothing integrates with your tools. Which approach is best?" },
     "scib9wv": { tomas: "You script a small internal helper on the Messages API. The second request just says \"Now summarize the risks.\" and Claude has no idea what you mean. What is the best explanation and corrective action?" },

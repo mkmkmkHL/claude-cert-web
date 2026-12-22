@@ -65,6 +65,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-22 16:56 UTC | [6b39071](https://github.com/mkmkmkHL/claude-cert-web/commit/6b39071dbc1845d664f0c8f06bf55d093bc5b740) — deploy log update [skip ci] | [production](https://claude-cert-j805m6mso-mkmkmk3.vercel.app) |
 | 2026-12-22 14:27 UTC | [991d2df](https://github.com/mkmkmkHL/claude-cert-web/commit/991d2dfc7c4c8321c3f80c8d00ca80ada351127f) — deploy log update [skip ci] | [production](https://claude-cert-qb3jfzgpb-mkmkmk3.vercel.app) |
 | 2026-12-22 11:31 UTC | [0af4d4a](https://github.com/mkmkmkHL/claude-cert-web/commit/0af4d4adbc01cdfb42ea76f812c4fdf73378261b) — Harvest paullarionov's five banks and publish utkarsh's study guides | [preview](https://claude-cert-q8vw71mlm-mkmkmk3.vercel.app) |
 | 2026-12-22 09:06 UTC | [991d2df](https://github.com/mkmkmkHL/claude-cert-web/commit/991d2dfc7c4c8321c3f80c8d00ca80ada351127f) — deploy log update [skip ci] | [production](https://claude-cert-l09dmp4lx-mkmkmk3.vercel.app) |
@@ -74,7 +75,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-21 19:10 UTC | [128c9a3](https://github.com/mkmkmkHL/claude-cert-web/commit/128c9a36e0c8638e62ff981f0df9df213d2e1b5b) — deploy log update [skip ci] | [production](https://claude-cert-ffq0s3l01-mkmkmk3.vercel.app) |
 | 2026-12-21 17:52 UTC | [4ec986b](https://github.com/mkmkmkHL/claude-cert-web/commit/4ec986bd91759940d44c240eae586fc15e1fe801) — Refresh the bank to 1,528 and stop flavouring attaching to the wrong question | [preview](https://claude-cert-7b5el60ej-mkmkmk3.vercel.app) |
 | 2026-12-21 15:55 UTC | [1c93596](https://github.com/mkmkmkHL/claude-cert-web/commit/1c93596cf5bf2c4ca6b253173e4792452d6651de) — deploy log update [skip ci] | [production](https://claude-cert-ej5zrf0p4-mkmkmk3.vercel.app) |
-| 2026-12-21 09:06 UTC | [1c93596](https://github.com/mkmkmkHL/claude-cert-web/commit/1c93596cf5bf2c4ca6b253173e4792452d6651de) — deploy log update [skip ci] | [production](https://claude-cert-9u4l49fvk-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

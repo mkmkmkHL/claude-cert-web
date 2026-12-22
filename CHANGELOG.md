@@ -2,6 +2,14 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-22 — paullarionov's five banks and utkarsh's study guides: 1,788 questions, 573 pages
+
+- **Bank 1,528 → 1,788 unique (+260), 556 → 573 pages.** `pau_items()` harvests `paullarionov/claude-certified-architect`'s five `exams/<track>/questions.en.json` banks — 60 CCAO-F items and 50 on each other track, with his `blueprint.domains` as the domain and his `explanations` as the rationale, 0 duplicates dropped. Per certification: 236 / 421 / 225 / 513 / 393. His repo has **no LICENSE file**: the owner accepted attribution-only serving on 2026-12-22, and a takedown request comes down before anything else here does.
+- **utkarsh1agarwal's 23 MIT prep-guide pages now publish** (`ut_guide_groups()`): 11 under `/utkarsh/foundations/`, 12 under `/utkarsh/professional/`. That is the fix for Architect–Professional's thin library — 7 domain deep dives, a study plan, about-the-exam and his cheat sheets, which fold into *Cheat sheets* rather than the domain folds.
+- **`selfcase`: his Associate items are no longer wrapped in a persona.** His stems are already written as second-person scenarios, so a persona on top put two "you are" stories on one card. The build marks those items `selfcase`; the engine then shows the source stem under a **Scenario from the source** pill and skips the persona block. Writing persona flavouring for those 50 items is optional polish and sits in Parked.
+- Sources cards, the Exam Engine footer credit line, `README.md` and `NOTES.md` updated for both sources. Dropped a stale claim that `pjsofts`' 8 MIT domain notes are unshipped: `/ccdvp/` is 11 pages and they are among them.
+- Verified: `site_checks.py` 0 failures over 573 pages; a headless walk of an 80-question Exam Engine session — 57 cards persona-flavoured with their pill, 23 source-scenario cards with no persona block, 0 cards whose pill disagreed with the bank, console clean; the flavouring guard runs 292 assertions and now also fails on any unflavoured Associate item that is not marked `selfcase`; the three gate failure modes (`h` mismatch, orphan key, missing stamp) each still fail a run; sidebar check 12/12.
+
 ## 2026-12-22 — Bank refresh, and flavouring that cannot attach to the wrong question
 
 - **Bank 1,427 → 1,528 unique (+101), 526 → 556 pages.** Nothing was added: the nightly re-clone picked up Amey's 2026-12-18 push (17 CCAO-F, 20 CCDV-F, 34 CCDV-P, 7 CCAR-F, 23 CCAR-P questions) and the 2026-12-21 pushes from paullarionov and CorporateChittyChat (+30 guide pages). Per certification now: 186 / 371 / 175 / 453 / 343, still 0 duplicates dropped.

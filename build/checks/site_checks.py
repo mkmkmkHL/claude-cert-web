@@ -23,12 +23,13 @@ ALLOWED = {
                               "developer-foundations/"],
     "developer-professional": ["ccdvp/", "certprep/ccdv-p/", "developer-professional/"],
     "architect-foundations": ["paullarionov/", "hub/", "hamza/", "preporato/cca-f/", "certprep/ccar-f/",
-                              "architect-foundations/"],
-    "architect-professional": ["preporato/ccar-p/", "certprep/ccar-p/", "architect-professional/"],
+                              "utkarsh/foundations/", "architect-foundations/"],
+    "architect-professional": ["preporato/ccar-p/", "certprep/ccar-p/", "utkarsh/professional/",
+                               "architect-professional/"],
 }
 KIND_LABELS = {"Practice", "Course", "Guides", "Cheat sheets", "Lesson library", "Archived"}
 SRC_PREFIXES = ("ray-beecham/", "preporato/", "certprep/", "vkorost/", "ccdvp/", "paullarionov/",
-                "hub/", "hamza/", "evg/")
+                "hub/", "hamza/", "evg/", "utkarsh/")
 MAX_FOLDS_PER_CERT = 6      # Practice, Course, Guides, Cheat sheets, Lesson library, Archived
 MAX_ROWS_PER_CERT = 45      # certification row + folds + the rows inside them (pages are one click down)
 

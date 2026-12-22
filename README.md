@@ -22,22 +22,22 @@ Pages listed are what that source contributes; what the build does with each one
 | — + 53 bank Qs | [gwythyr/ccdv-practice-exam](https://github.com/gwythyr/ccdv-practice-exam) (**no license — attribution only**; questions by Matthew Purcell, domain-weighted CCDV-F set) | Developer – Foundations |
 | — + 180 bank Qs | [Breeganzo/CCDV-F-Preparation](https://github.com/Breeganzo/CCDV-F-Preparation) (MIT, original CCDV-F questions with per-distractor notes) | Developer – Foundations |
 | `/ccdvp/` (11 pages) + 41 bank Qs | [pjsofts/claude-certified-developer-guide](https://github.com/pjsofts/claude-certified-developer-guide) (8-domain CCDV-P notes + bank) | Developer – Professional |
-| `/paullarionov/` | [paullarionov/claude-certified-architect](https://github.com/paullarionov/claude-certified-architect) (guide + practical exam simulator) | Architect – Foundations |
+| `/paullarionov/` + 260 bank Qs | [paullarionov/claude-certified-architect](https://github.com/paullarionov/claude-certified-architect) (**no license — attribution only**; guide, practical exam simulator, and his five per-exam question banks) | all five exams |
 | `/hamza/` | [hamzafarooq/claude-certified-architect](https://github.com/hamzafarooq/claude-certified-architect) (MIT, 5 per-domain CCAR-F cheat sheets) | Architect – Foundations |
 | `/hub/` (160 pages) | [Laverde97/claude-certification-hub](https://github.com/Laverde97/claude-certification-hub) (**no license — used with attribution**; CCAR-F lesson library, consumed as the built `gh-pages` branch so generated code snippets are included) | Architect – Foundations |
-| — + 570 bank Qs | [utkarsh1agarwal/claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide) (MIT, 9 mock exams of original scenario questions with rationales) | Architect – Foundations & Professional |
+| `/utkarsh/foundations/`, `/utkarsh/professional/` (23 pages) + 570 bank Qs | [utkarsh1agarwal/claude-architect-exam-guide](https://github.com/utkarsh1agarwal/claude-architect-exam-guide) (MIT, 9 mock exams of original scenario questions with rationales, plus his exam-prep guides: domain deep dives, study plan, cheat sheets) | Architect – Foundations & Professional |
 
-## Practice question bank — 1,528 unique questions
+## Practice question bank — 1,788 unique questions
 
 Regenerated from the fresh clones on **every build** (push + nightly), so it always matches upstream. Questions are **shuffled per session** (order + answer options), and the build **dedupes across all sources** (case/punctuation-insensitive; first source wins), so the same question is never served twice.
 
 | Exam | Qs | Sources |
 |---|---|---|
-| Associate – Foundations | 186 | Amey 3 mocks + raybeecham + preporato |
-| Developer – Foundations | 371 | Amey 3 mocks + gwythyr (M. Purcell) + preporato + Breeganzo (180) |
-| Developer – Professional | 175 | Amey 3 mocks + pjsofts + preporato |
-| Architect – Foundations | 453 | Amey 3 mocks + preporato + utkarsh1agarwal (6 mocks) |
-| Architect – Professional | 343 | Amey 3 mocks + preporato + utkarsh1agarwal (3 mocks) |
+| Associate – Foundations | 236 | Amey 3 mocks + raybeecham + preporato + paullarionov (50) |
+| Developer – Foundations | 421 | Amey 3 mocks + gwythyr (M. Purcell) + preporato + Breeganzo (180) + paullarionov (50) |
+| Developer – Professional | 225 | Amey 3 mocks + pjsofts + preporato + paullarionov (50) |
+| Architect – Foundations | 513 | Amey 3 mocks + preporato + utkarsh1agarwal (6 mocks) + paullarionov (60) |
+| Architect – Professional | 393 | Amey 3 mocks + preporato + utkarsh1agarwal (3 mocks) + paullarionov (50) |
 
 Assets: `question-bank.json` (Amey, as-is) + `question-bank-ccdvp.json` + `question-bank-extra.json` (converted by `build.py`). Both practice pages merge them.
 

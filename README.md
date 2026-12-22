@@ -65,6 +65,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-22 01:35 UTC | [ab3326b](https://github.com/mkmkmkHL/claude-cert-web/commit/ab3326b7f93b4056959c3b0f69c9832d460b6d80) — deploy log update [skip ci] | [production](https://claude-cert-4v7pxa9n8-mkmkmk3.vercel.app) |
 | 2026-12-22 01:05 UTC | [68750fd](https://github.com/mkmkmkHL/claude-cert-web/commit/68750fd9c16a8021795eb8472184dcb8d26e71ab) — deploy log update [skip ci] | [production](https://claude-cert-br0brie6k-mkmkmk3.vercel.app) |
 | 2026-12-22 01:04 UTC | [8114331](https://github.com/mkmkmkHL/claude-cert-web/commit/8114331fe92c0a257ce77477de8056b7e80586c8) — Merge pull request #24 from mkmkmkHL/bank-refresh-2026-12-22 | [production](https://claude-cert-b0jidfzxz-mkmkmk3.vercel.app) |
 | 2026-12-21 19:10 UTC | [128c9a3](https://github.com/mkmkmkHL/claude-cert-web/commit/128c9a36e0c8638e62ff981f0df9df213d2e1b5b) — deploy log update [skip ci] | [production](https://claude-cert-ffq0s3l01-mkmkmk3.vercel.app) |
@@ -74,7 +75,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-21 02:17 UTC | [8b0d832](https://github.com/mkmkmkHL/claude-cert-web/commit/8b0d832fa840b265a6abe0dcb8aba860ff4f6f4d) — deploy log update [skip ci] | [production](https://claude-cert-mgc7ug9c1-mkmkmk3.vercel.app) |
 | 2026-12-20 22:32 UTC | [c460c63](https://github.com/mkmkmkHL/claude-cert-web/commit/c460c63d977ab01194c893b2158491c7e9e8c207) — deploy log update [skip ci] | [production](https://claude-cert-9t2yq97po-mkmkmk3.vercel.app) |
 | 2026-12-20 18:34 UTC | [e883efd](https://github.com/mkmkmkHL/claude-cert-web/commit/e883efd6844a435e50ae496ec7ebc1f54409a563) — deploy log update [skip ci] | [production](https://claude-cert-nckqhykp1-mkmkmk3.vercel.app) |
-| 2026-12-20 13:30 UTC | [57f6fc2](https://github.com/mkmkmkHL/claude-cert-web/commit/57f6fc265f3f66625a957670bc2f9bf12259253a) — deploy log update [skip ci] | [production](https://claude-cert-ithuupdtw-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

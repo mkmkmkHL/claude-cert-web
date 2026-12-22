@@ -2,6 +2,15 @@
 
 Book-keeping log of what changed and why. Newest first. Dates are when work landed on `main`.
 
+## 2026-12-22 — Bank refresh, and flavouring that cannot attach to the wrong question
+
+- **Bank 1,427 → 1,528 unique (+101), 526 → 556 pages.** Nothing was added: the nightly re-clone picked up Amey's 2026-12-18 push (17 CCAO-F, 20 CCDV-F, 34 CCDV-P, 7 CCAR-F, 23 CCAR-P questions) and the 2026-12-21 pushes from paullarionov and CorporateChittyChat (+30 guide pages). Per certification now: 186 / 371 / 175 / 453 / 343, still 0 duplicates dropped.
+- **Six Exam Engine flavourings were describing the wrong question.** Amey had moved those items from `mock*-N` ids to new `practice-N` ids and refilled the mocks with different questions, so the id-keyed scenario text was attached to whatever now owned the id — silently, with a plausible stem and a mismatched answer key. Moved each entry to the id that now holds its question and wrote fresh flavouring for the six replacements.
+- **`h:` stem hash on every id-keyed flavouring.** `variantsFor()` drops an entry whose `h` disagrees with the question in the bank, so a recycled id or a reworded stem degrades to persona-plus-raw-stem instead of serving a scenario about something else. `site_checks.py` now fails a build on an `h` mismatch, on a flavouring keyed to a question that no longer exists, and on an entry that was never stamped; it prints the hash to re-stamp. All three failure modes were proven by tampering with a built copy, and the guard itself by running the shipped lookup against the built bank (290 assertions).
+- **Every Associate item is flavoured: 186 of 186** (was 169 of 169 covered, with the 17 new items showing raw stems inside a persona). The 17 new items got two personas each, chosen by domain match, with the correct option rewritten in that persona's voice and its meaning intact.
+- Verified: `site_checks.py` 0 failures over 556 pages; a headless walk of an 80-question Exam Engine session shows flavoured wording and a scenario on every question, no raw-stem fallback, console clean; sidebar check 12/12; engine deep link and fold state unaffected.
+- Surveyed for growth rather than taking it: `paullarionov` ships five unlicensed question banks (260 items) — parked for an owner decision; `preporato`'s new `practice/*.json` is the same 150 questions we already parse from his markdown; `pjsofts` has 8 unshipped MIT domain guides; `utkarsh1agarwal` has 23 MIT study-guide pages we do not publish yet. Recorded in `NOTES.md`.
+
 ## 2026-12-16 — Sidebar: certification, then kind of material
 
 - **The sidebar's second level is now what the material *is*, not who wrote it.** Each certification holds one fold per kind it has — `Practice`, `Course`, `Guides`, `Cheat sheets`, `Lesson library`, `Archived` — instead of a header per upstream. That header tier repeated 16 times on every page (each source appeared once per certification it feeds); it is 19 kind folds across the five certifications now, and a certification shows 14–31 rows instead of 41 rows plus 16 author banners.

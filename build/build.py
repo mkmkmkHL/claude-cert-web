@@ -35,6 +35,7 @@ CCDVP_GITHUB = "https://github.com/pjsofts/claude-certified-developer-guide/blob
 CCPREP_GITHUB = "https://github.com/CorporateChittyChat/claude-certification-prep/blob/main/"
 EVG_GITHUB = "https://github.com/evggzzz/ccao-f-guide/blob/main/"
 HAMZA_GITHUB = "https://github.com/hamzafarooq/claude-certified-architect/blob/main/"
+UT_GITHUB = "https://github.com/utkarsh1agarwal/claude-architect-exam-guide/blob/main/"
 HUB_GITHUB = "https://github.com/Laverde97/claude-certification-hub/blob/gh-pages/"
 
 EXAMS = [
@@ -510,6 +511,7 @@ def bank_extra():
                         "domain": gwdom.get((_re.search(r"domain: (\d+)", blk) or ["", ""])[1], "General")})
     out += ut_items()
     out += brz_items()
+    out += pau_items()
     return out
 
 def ut_items():
@@ -586,6 +588,70 @@ def ut_items():
                             "rationale": rat, "domain": dom})
     return out
 
+def pau_items():
+    """paullarionov exam banks, exams/<track>/questions.en.json. Upstream has **no license**: served with
+    attribution and takedown on request, like gwythyr and the Laverde97 library. His items are two-part
+    (scenario + stem), so they are joined; his per-option notes become the rationale, which is what makes a
+    two-line stem answerable. Item ids are deliberately dropped - upstream reuses them, and the engine
+    addresses these by stem hash."""
+    import json as _json
+    tracks = [("ccao-f", "associate-foundations"), ("ccdv-f", "developer-foundations"),
+              ("ccdv-p", "developer-professional"), ("ccar-f", "architect-foundations"),
+              ("ccar-p", "architect-professional")]
+    out = []
+    for d, exam in tracks:
+        fp = os.path.join(PAU, "exams", d, "questions.en.json")
+        if not os.path.exists(fp):
+            continue
+        j = _json.load(open(fp, encoding="utf-8"))
+        dom = {x.get("id"): x.get("name") for x in j.get("blueprint", {}).get("domains", [])}
+        for q in j.get("questions", []):
+            opts, expl = q.get("options") or {}, q.get("explanations") or {}
+            ans = q.get("answer")
+            letters = ans if isinstance(ans, list) else ([ans] if ans else [])
+            letters = [c for c in letters if c in opts]
+            stem = " ".join(x.strip() for x in (q.get("scenario", ""), q.get("question", "")) if x and x.strip())
+            if not stem or len(opts) < 2 or not letters:
+                continue
+            out.append({"exam": exam, "question": stem, "options": opts, "selfcase": True,
+                        "answer": letters[0], "answers": letters, "multi": len(letters) > 1,
+                        "rationale": " \u00b7 ".join("%s: %s" % (k, expl[k]) for k in sorted(expl)
+                                                     if expl.get(k)),
+                        "domain": dom.get(q.get("domain"), "General")})
+    return out
+
+
+def ut_guide_groups():
+    """utkarsh1agarwal study guides (MIT): study-guide/ is Architect-Foundations, professional/study-guide/
+    is Architect-Professional. Only the mock exams were harvested before; the guides were sitting unused."""
+    titles = {"about-the-exam": "About the exam", "study-plan": "Study plan", "faq": "FAQ",
+              "resources": "Resources", "scenarios": "Scenarios overview"}
+    order = {"about-the-exam": 0, "study-plan": 1}
+    groups = []
+    for d, key, label, sec in (("study-guide", "foundations", "Foundations study guide", "architect-foundations"),
+                               ("professional/study-guide", "professional", "Professional study guide",
+                                "architect-professional")):
+        dd = os.path.join(UT, *d.split("/"))
+        if not os.path.isdir(dd):
+            continue
+        names = [f[:-3] for f in os.listdir(dd) if f.endswith(".md")]
+        def rank(stem):
+            m = re.match(r"domain-(\d+)", stem)
+            return (order.get(stem, 2 if m else 3), int(m.group(1)) if m else 0, stem)
+        pages = []
+        for stem in sorted(names, key=rank):
+            if stem == "cheat-sheet":
+                pages.append(("utkarsh/%s/cheat-sheet.html" % key, "Cheat sheet",
+                              os.path.join(dd, stem + ".md")))
+                continue
+            pages.append(("utkarsh/%s/%s.html" % (key, stem), titles.get(stem, prettify(stem)),
+                          os.path.join(dd, stem + ".md")))
+        if pages:
+            groups.append({"label": label, "prefix": "utkarsh/" + key + "/", "pages": pages,
+                           "sec": sec, "coarse": True})
+    return groups
+
+
 def ccdvp_groups():
     if not os.path.isdir(CCDVP):
         return []
@@ -617,14 +683,15 @@ KIND_LABEL = {"practice": "Practice", "course": "Course", "guides": "Guides",
 # is not repeated: "Exam guide", not "Architect Foundations".
 WHAT = {"amey": "Study guide", "ray-beecham": "Course", "evg": "7-domain guide", "pre": "Exam guide",
         "ccprep": "Prep guide", "vk": "CCDV-F book", "ccdvp": "Domain notes", "pau": "Architect guide",
-        "hub": "Lesson library", "hamza": "Domain cheats"}
+        "hub": "Lesson library", "hamza": "Domain cheats", "ut": "Study guide"}
 WHAT_KIND = {"practice": "Practice questions", "cheats": "Cheat sheet"}
 # Pages that are practice or a cheat sheet rather than reading, by source and url. Anything a source
 # does not list here keeps the kind on its SOURCES row.
 PRACTICE_URL = {"amey": r"practice-questions|mock-exam", "ray-beecham": r"^ray-beecham/practice-exams/",
                 "pre": r"practice-questions", "ccprep": r"/practice/|mock-exam",
                 "pau": r"practical_test", "ccdvp": r"/exam/"}
-CHEATS_URL = {"amey": r"cheat-sheet", "ccdvp": r"cheatsheet", "ray-beecham": r"master-cheat-sheet"}
+CHEATS_URL = {"amey": r"cheat-sheet", "ccdvp": r"cheatsheet", "ray-beecham": r"master-cheat-sheet",
+              "ut": r"utkarsh/.*/cheat-sheet"}
 
 
 def page_kind(key, url, default):
@@ -896,6 +963,7 @@ def main():
     evg = evg_groups()
     hamza = hamza_groups()
     hub = hub_groups()
+    utguides = ut_guide_groups()
     def tag(groups, sec):
         for g in groups:
             g.setdefault("sec", sec)
@@ -936,6 +1004,9 @@ def main():
         {"key": "hamza", "by": "hamzafarooq", "kind": "cheats", "nav": "Domain cheats \u00b7 hamzafarooq", "crumb": "hamzafarooq domain cheats",
          "gh": HAMZA_GITHUB, "prefix": "hamza/", "landing": "/hamza/domain1.html",
          "groups": tag(hamza, "architect-foundations")},
+        {"key": "ut", "by": "utkarsh1agarwal", "kind": "guides", "nav": "Study guides \u00b7 utkarsh1agarwal", "crumb": "utkarsh1agarwal study guides",
+         "gh": UT_GITHUB, "prefix": "utkarsh/", "landing": "/utkarsh/foundations/about-the-exam.html",
+         "groups": utguides},
     ]
     src_specs = [(s["groups"], s["gh"], s["prefix"], s["crumb"], s["landing"], s["key"]) for s in SOURCES]
     for src in SOURCES:
@@ -1015,7 +1086,7 @@ def main():
                        crumb=crumb("Resources", "/guide/index.html", "Practice Engine"),
                        body=eng_body, toc="", maincls="home-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'
-                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato &amp; utkarsh1agarwal (MIT) \u00b7 CCDV-F set \u00a9 Matthew Purcell, used with attribution</div><span></span></footer>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato, utkarsh1agarwal &amp; Breeganzo (MIT) \u00b7 CCDV-F set \u00a9 Matthew Purcell \u00b7 five-exam set \u00a9 paullarionov \u00b7 all used with attribution, removed on request</div><span></span></footer>'
                                 '<script src="/site-assets/practice_engine.js"></script>')
     open(os.path.join(OUT, "practice-engine.html"), "w", encoding="utf-8").write(out)
 

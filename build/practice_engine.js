@@ -941,10 +941,15 @@
       item.q.domain));
     var stem = null, vraw = item.cs ? (variantsFor(item.q) || {})[item.cs.id] : null;
     if (vraw) stem = (typeof vraw === "object" ? vraw.s : vraw) || null;
+    /* selfcase: the source wrote the stem as a second-person scenario itself (paullarionov). Wrapping that
+       in a persona as well puts two "you are" stories on one card, so his scenario is left to stand alone. */
+    var selfcase = !stem && !!item.q.selfcase;
     if (item.multi) tagRow.insertBefore(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-primary-container/15 text-primary tracking-wider uppercase",
       "Multi-select \u00b7 all that apply"), tagRow.lastChild);
     if (stem) tagRow.insertBefore(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-tertiary/15 text-tertiary tracking-wider uppercase",
       item.adp ? "Adapted to scenario" : "Scenario variant"), tagRow.lastChild);
+    if (selfcase) tagRow.insertBefore(h("span", "font-label-sm text-label-sm px-2.5 py-1 rounded bg-tertiary/15 text-tertiary tracking-wider uppercase",
+      "Scenario from the source"), tagRow.lastChild);
 
     tagRow.appendChild(btn("p-1.5 rounded hover:bg-surface-container flex items-center gap-1 font-label-sm text-label-sm " +
       (state.flags[state.index] ? "text-primary" : "text-text-secondary"),
@@ -953,7 +958,7 @@
         render();
       }, "flag"));
     card.appendChild(tagRow);
-    if (item.cs) {
+    if (item.cs && !selfcase) {
       var c = item.cs;
       var cp = h("div", "mb-4 rounded-lg border border-primary/30 bg-primary-container/10 p-4");
       cp.appendChild(h("div", "font-label-sm text-label-sm uppercase text-primary mb-1", "Scenario"));

@@ -6,7 +6,7 @@ known to break. Public-facing copy lives in [README.md](README.md); shipped hist
 [build/DESIGN.md](build/DESIGN.md). **This file is the only place maintenance facts go** — when you add a
 source, a bank, or a gotcha, edit the certification section here, nowhere else.
 
-Numbers below are from the 2026-12-22 build: 556 pages, 1,528 unique questions, 13 sources. Regenerated
+Numbers below are from the 2026-12-22 build: 573 pages, 1,788 unique questions, 13 sources. Regenerated
 facts (`{{QS}}`, `{{SRC}}`, `{{QSC}}`) come from `build.py`, so stale counts cannot ship.
 
 ## How the repo maps to the site
@@ -75,7 +75,7 @@ directory, so one author appears under each certification they cover.
 
 # Associate – Foundations (CCAO-F)
 
-186 questions · 202 pages · the only certification the Exam Engine rewrites.
+236 questions · 202 pages · the only certification the Exam Engine rewrites.
 
 | Source | Site path | What it gives |
 |---|---|---|
@@ -89,10 +89,13 @@ directory, so one author appears under each certification they cover.
 mode is restricted to Associate–Foundations (PR #17): it re-presents a bank item as a persona-driven
 scenario (`CASES` in `build/practice_engine.js`) and greys out options the scenario rules out.
 
-- **All 186 Associate items are flavoured** (as of the 2026-12-22 refresh), each by two of the 13 personas in
-  `CASES`. New upstream items land unflavoured: the engine still wraps them in a persona, just with the raw
-  stem. `site_checks.py` prints `associate items without it: N` after every build - that number is the
-  flavouring to-do list, and it does not block a deploy.
+- **186 of the 236 Associate items are flavoured** (as of the 2026-12-22 refresh), each by two of the 13
+  personas in `CASES`. The other 50 are paullarionov's, whose stems are already second-person scenarios:
+  the build marks those `selfcase`, the engine shows the source stem under a **Scenario from the source**
+  pill and skips the persona block, so one card never carries two "you are" stories. New upstream items
+  land unflavoured: they still get a persona, just with the raw stem. `site_checks.py` prints
+  `associate items without it: N` after every build — that number is the flavouring to-do list, and a
+  content gap never blocks a deploy.
 - **Every id-keyed flavouring entry carries `h:`**, the stem hash it was written against. `variantsFor()`
   drops an entry whose `h` no longer matches, so a reworded question falls back instead of being shown next
   to a scenario that describes something else. `site_checks.py` fails the build on an `h` mismatch, on a
@@ -117,7 +120,7 @@ Check it with `node pptr/flavour_test.js` (lookup + guard logic against the buil
 
 # Developer – Foundations (CCDV-F)
 
-371 questions · 42 pages · the source-licence minefield.
+421 questions · 42 pages · the source-licence minefield.
 
 | Source | Site path | What it gives |
 |---|---|---|
@@ -137,7 +140,7 @@ Reviewed and declined: `kuljotSB/Claude-Certified-Developer-CCDV-F` (stale labs)
 
 # Developer – Professional (CCDV-P)
 
-175 questions · 32 pages · newest track, effective Nov 2026.
+225 questions · 32 pages · newest track, effective Nov 2026.
 
 | Source | Site path | What it gives |
 |---|---|---|
@@ -153,15 +156,15 @@ kept for old bookmarks) — the engine is the only practice page.
 
 # Architect – Foundations (CCAR-F)
 
-453 questions · 219 pages · the deepest lesson library, and the widest license spread.
+513 questions · 230 pages · the deepest lesson library, and the widest license spread.
 
 | Source | Site path | What it gives |
 |---|---|---|
 | `Amey-Thakur/CLAUDE-CERTIFICATIONS` | exam pages | 3 mock exams + guide pages. |
-| `paullarionov/claude-certified-architect` | `/paullarionov/` | One long guide + TOC (`guide_en.md`, `README.md`); translations skipped. Also ships a self-contained **practical exam simulator** (`practical_test_en.html`) — copied through as an app and linked from the nav, not converted. Its 8 translations are not shipped. |
+| `paullarionov/claude-certified-architect` (**no license**) | `/paullarionov/` + 260 bank Qs | One long guide + TOC (`guide_en.md`, `README.md`); translations skipped (his simulator ships 60 items inline, not 64). Also a self-contained **practical exam simulator** (`practical_test_en.html`), copied through as an app and linked from the nav, not converted. `pau_items()` harvests his five `exams/<track>/questions.en.json` banks; attribution only, see Parked. |
 | `Laverde97/claude-certification-hub` (**no license**) | `/hub/` 160 pages | CCAR-F lesson library, attribution only. Must be consumed as the built `gh-pages` branch: the source `.qmd` files pull 400+ code includes from a `_generated/` tree that is never committed, so only rendered pages are complete. `read_hub()` lifts `<main class="content">`, strips quarto chrome, rewrites links under `/hub/`. Upstream regenerates gh-pages, so the nightly picks their changes up. |
 | `hamzafarooq/claude-certified-architect` (MIT) | `/hamza/` | 5 per-domain cheat sheets (`cheat-sheet/domain1-5.md`), labels from H1. |
-| `utkarsh1agarwal/claude-architect-exam-guide` (MIT) | bank only | 9 mock exams, 570 original scenario questions with rationales, parsed by `ut_items()`; 6 land on this exam, 3 on Architect–Professional. |
+| `utkarsh1agarwal/claude-architect-exam-guide` (MIT) | `/utkarsh/foundations/` (11 pages) + bank | 9 mock exams, 570 original scenario questions with rationales, parsed by `ut_items()`; 6 land on this exam, 3 on Architect–Professional. His CCAR-F prep guide (about-the-exam, study plan, domain pages, cheat sheets) publishes as `/utkarsh/foundations/`, rank-sorted. |
 | `preporato/claude-certification-guide` | `/preporato/cca-f/` | Directory is named `cca-f`; owner confirmed it maps to Architect–Foundations. |
 | `CorporateChittyChat/claude-certification-prep` | `/certprep/ccar-f/` | Guide pages only. |
 
@@ -172,12 +175,12 @@ questions, single markdown, **no license**); mirror `claude-cert-olivieralter-ar
 
 # Architect – Professional (CCAR-P)
 
-343 questions · 23 pages · thinnest guide coverage, but the guide is sitting in a repo we already clone.
+393 questions · 35 pages · the guide that used to be thin is now his own prep guide, 12 pages.
 
 | Source | Site path | What it gives |
 |---|---|---|
 | `Amey-Thakur/CLAUDE-CERTIFICATIONS` | exam pages | 3 mock exams + guide pages. |
-| `utkarsh1agarwal/claude-architect-exam-guide` (MIT) | bank only | 3 of his 9 mock exams. His `professional/study-guide/*.md` (12 MIT pages: 7 domains, cheat sheet, study plan) is **not published yet** — it is the cheapest fix for this certification's thin library, and his `study-guide/*.md` (11 pages) does the same for Architect–Foundations. |
+| `utkarsh1agarwal/claude-architect-exam-guide` (MIT) | `/utkarsh/professional/` (12 pages) + bank | 3 of his 9 mock exams, plus his CCAR-P prep guide: 7 domain deep dives, study plan, cheat sheet. Published by `ut_guide_groups()`; his cheat-sheet pages route to the Cheat sheets fold. |
 | `preporato/claude-certification-guide` | `/preporato/ccar-p/` | Guide + practice questions. |
 | `CorporateChittyChat/claude-certification-prep` | `/certprep/ccar-p/` | Guide pages only. |
 
@@ -288,18 +291,16 @@ Then confirm, in this order:
 
 - Domain-weighted exam draws (the exam reports per-domain scores; draws are uniform).
 - Flavoured scenario banks for the four non-Associate certifications.
-- **`paullarionov/claude-certified-architect` ships five question banks we do not harvest**:
-  `exams/{ccao-f,ccdv-f,ccdv-p,ccar-f,ccar-p}/questions.en.json`, 260 items (60 on Architect-Foundations,
-  50 each elsewhere) with scenario, options, answer, explanation and a `sources`/`verified_on`/`volatile`
-  provenance trail, weighted to the 2026-12-07 blueprints. Cleanest candidate in the field — and the repo
-  has **no LICENSE file**, so serving his questions is an owner call about redistribution, not a `build.py`
-  tweak. His guides and his simulator (which carries 60 of his own items inline) are already published with
-  attribution; nothing was harvested from `exams/` as of 2026-12-22.
+- **`paullarionov/claude-certified-architect` ships five question banks, harvested 2026-12-22**:
+  `exams/{ccao-f,ccdv-f,ccdv-p,ccar-f,ccar-p}/questions.en.json`, 260 items (60 on Architect–Foundations,
+  50 each elsewhere): scenario, options, answer, explanation and a `sources`/`verified_on`/`volatile`
+  provenance trail, weighted to the 2026-12-07 blueprints. The repo has **no LICENSE file** — owner
+  accepted attribution-only serving on 2026-12-22, so a takedown request is honoured immediately. His item
+  ids are reused across banks, so `pau_items()` drops them and extras are addressed by stem hash like
+  ray and preporato. `scenario` + `question` are joined into one stem and the item is marked `selfcase`.
 - `preporato` also publishes `practice/*.json` (150 items). Checked 2026-12-22: 29-30 of the 30 per track are
   the same questions `practice-questions.md` already feeds the bank, so the JSON is a nicer parser and no
   extra questions. Not worth touching.
-- `pjsofts` `domains/*/README.md` — 8 MIT CCDV-P domain guides, not published (the build takes
-  `README`/`STUDY-PLAN`/`CHEATSHEET` plus the exam JSON). Cheap +8 pages if that library needs depth.
 - `Laverde97` gh-pages holds only `en/certifications/ccar-f` (checked 2026-12-22): there is no second lesson
   library there to harvest, the other 300+ files are quarto assets and translated copies.
 - Upstream issue for the `practice-5` answer fix, instead of patching it in `build.py`.

@@ -65,6 +65,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-26 06:09 UTC | [48bb423](https://github.com/mkmkmkHL/claude-cert-web/commit/48bb423425834c343fa4ab3c5809ef6ad95b65fe) — deploy log update [skip ci] | [production](https://claude-cert-nhxzrbq1m-mkmkmk3.vercel.app) |
 | 2026-12-26 00:12 UTC | [9a2afc0](https://github.com/mkmkmkHL/claude-cert-web/commit/9a2afc0e1f8a21bf4f1969782f40c0529466b80b) — deploy log update [skip ci] | [production](https://claude-cert-6y1446f1r-mkmkmk3.vercel.app) |
 | 2026-12-25 19:57 UTC | [ee7030f](https://github.com/mkmkmkHL/claude-cert-web/commit/ee7030fef0f4db45614d158a3dd56c11a189f064) — deploy log update [skip ci] | [production](https://claude-cert-2bnajaice-mkmkmk3.vercel.app) |
 | 2026-12-25 14:09 UTC | [0951edb](https://github.com/mkmkmkHL/claude-cert-web/commit/0951edbfd385c8b9e305762b8fb604ee0ff8b2c7) — deploy log update [skip ci] | [production](https://claude-cert-6c84j74gb-mkmkmk3.vercel.app) |
@@ -74,7 +75,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-24 18:54 UTC | [902ccab](https://github.com/mkmkmkHL/claude-cert-web/commit/902ccab73b034fc16e6c8b575c9b8677a9d647dc) — deploy log update [skip ci] | [production](https://claude-cert-7d833pkaa-mkmkmk3.vercel.app) |
 | 2026-12-24 14:13 UTC | [93ec987](https://github.com/mkmkmkHL/claude-cert-web/commit/93ec9877d19166b80c6fecc13b2488ee3b67b0a9) — deploy log update [skip ci] | [production](https://claude-cert-hti2wfzbc-mkmkmk3.vercel.app) |
 | 2026-12-24 13:25 UTC | [93ec987](https://github.com/mkmkmkHL/claude-cert-web/commit/93ec9877d19166b80c6fecc13b2488ee3b67b0a9) — deploy log update [skip ci] | [production](https://claude-cert-omy03c4ll-mkmkmk3.vercel.app) |
-| 2026-12-24 13:23 UTC | [e1303bd](https://github.com/mkmkmkHL/claude-cert-web/commit/e1303bd1419ea804c1d8e5e989d6e7a1137f69d1) — Merge pull request #25 from mkmkmkHL/bank-2026-12-22-banks-and-guides | [production](https://claude-cert-m44mbpwlv-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

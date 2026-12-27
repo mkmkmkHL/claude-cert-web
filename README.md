@@ -65,6 +65,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-27 16:20 UTC | [12b174a](https://github.com/mkmkmkHL/claude-cert-web/commit/12b174a817d79c9d4a3d4fab20cf1900c5f64ba5) — deploy log update [skip ci] | [production](https://claude-cert-rlykkn4nj-mkmkmk3.vercel.app) |
 | 2026-12-27 13:47 UTC | [b47dafd](https://github.com/mkmkmkHL/claude-cert-web/commit/b47dafdceddbc8b0d401901b58feeb578e89f885) — deploy log update [skip ci] | [production](https://claude-cert-dlp7j7ac0-mkmkmk3.vercel.app) |
 | 2026-12-27 08:58 UTC | [b47dafd](https://github.com/mkmkmkHL/claude-cert-web/commit/b47dafdceddbc8b0d401901b58feeb578e89f885) — deploy log update [skip ci] | [production](https://claude-cert-3vmgj9etn-mkmkmk3.vercel.app) |
 | 2026-12-27 01:40 UTC | [966f3af](https://github.com/mkmkmkHL/claude-cert-web/commit/966f3afeb31ae1ea332206a9f82e963d84c3d4e5) — deploy log update [skip ci] | [production](https://claude-cert-ot0ikp4jx-mkmkmk3.vercel.app) |
@@ -74,7 +75,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-26 13:23 UTC | [bbeea6f](https://github.com/mkmkmkHL/claude-cert-web/commit/bbeea6f0cac31aa90bdded8da90f0fad3eb590bb) — deploy log update [skip ci] | [production](https://claude-cert-r805hfb7u-mkmkmk3.vercel.app) |
 | 2026-12-26 06:09 UTC | [48bb423](https://github.com/mkmkmkHL/claude-cert-web/commit/48bb423425834c343fa4ab3c5809ef6ad95b65fe) — deploy log update [skip ci] | [production](https://claude-cert-nhxzrbq1m-mkmkmk3.vercel.app) |
 | 2026-12-26 00:12 UTC | [9a2afc0](https://github.com/mkmkmkHL/claude-cert-web/commit/9a2afc0e1f8a21bf4f1969782f40c0529466b80b) — deploy log update [skip ci] | [production](https://claude-cert-6y1446f1r-mkmkmk3.vercel.app) |
-| 2026-12-25 19:57 UTC | [ee7030f](https://github.com/mkmkmkHL/claude-cert-web/commit/ee7030fef0f4db45614d158a3dd56c11a189f064) — deploy log update [skip ci] | [production](https://claude-cert-2bnajaice-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

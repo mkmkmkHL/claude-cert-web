@@ -67,6 +67,9 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-28 11:49 UTC | [5fa3ecd](https://github.com/mkmkmkHL/claude-cert-web/commit/5fa3ecde601f69ad5cb40337fabad8427918e55c) — Merge pull request #26 from mkmkmkHL/bank-2026-12-28-enkrateialucca | [production](https://claude-cert-mrvl13off-mkmkmk3.vercel.app) |
+| 2026-12-28 11:49 UTC | deploy hook (nightly rebuild, no commit) | [preview](https://claude-cert-7l6m028zp-mkmkmk3.vercel.app) |
+| 2026-12-28 08:18 UTC | [2d89eda](https://github.com/mkmkmkHL/claude-cert-web/commit/2d89eda855122d04fbb1d9383ebe28af7ee0578c) — deploy log update [skip ci] | [production](https://claude-cert-nccz8xdw5-mkmkmk3.vercel.app) |
 | 2026-12-28 01:18 UTC | [11d52b5](https://github.com/mkmkmkHL/claude-cert-web/commit/11d52b502ddcfb265b44b25f5a0a3e277ecd81ce) — deploy log update [skip ci] | [production](https://claude-cert-66eaqklhm-mkmkmk3.vercel.app) |
 | 2026-12-27 20:47 UTC | [0930fe6](https://github.com/mkmkmkHL/claude-cert-web/commit/0930fe6fc1bf990956e29017dcc772efea1ce952) — deploy log update [skip ci] | [production](https://claude-cert-59ictf4zu-mkmkmk3.vercel.app) |
 | 2026-12-27 16:20 UTC | [12b174a](https://github.com/mkmkmkHL/claude-cert-web/commit/12b174a817d79c9d4a3d4fab20cf1900c5f64ba5) — deploy log update [skip ci] | [production](https://claude-cert-rlykkn4nj-mkmkmk3.vercel.app) |
@@ -74,9 +77,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-27 08:58 UTC | [b47dafd](https://github.com/mkmkmkHL/claude-cert-web/commit/b47dafdceddbc8b0d401901b58feeb578e89f885) — deploy log update [skip ci] | [production](https://claude-cert-3vmgj9etn-mkmkmk3.vercel.app) |
 | 2026-12-27 01:40 UTC | [966f3af](https://github.com/mkmkmkHL/claude-cert-web/commit/966f3afeb31ae1ea332206a9f82e963d84c3d4e5) — deploy log update [skip ci] | [production](https://claude-cert-ot0ikp4jx-mkmkmk3.vercel.app) |
 | 2026-12-26 22:00 UTC | [fd682d2](https://github.com/mkmkmkHL/claude-cert-web/commit/fd682d2ed77d8a490b51a73eedfa1a7dcf78a361) — deploy log update [skip ci] | [production](https://claude-cert-rmr8h8zxg-mkmkmk3.vercel.app) |
-| 2026-12-26 18:15 UTC | [b22a723](https://github.com/mkmkmkHL/claude-cert-web/commit/b22a723d07e84faf624a1aa0589194a240fe0e64) — deploy log update [skip ci] | [production](https://claude-cert-9sn16e8ua-mkmkmk3.vercel.app) |
-| 2026-12-26 13:34 UTC | [bbeea6f](https://github.com/mkmkmkHL/claude-cert-web/commit/bbeea6f0cac31aa90bdded8da90f0fad3eb590bb) — deploy log update [skip ci] | [production](https://claude-cert-1zq1eqwws-mkmkmk3.vercel.app) |
-| 2026-12-26 13:23 UTC | [bbeea6f](https://github.com/mkmkmkHL/claude-cert-web/commit/bbeea6f0cac31aa90bdded8da90f0fad3eb590bb) — deploy log update [skip ci] | [production](https://claude-cert-r805hfb7u-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

@@ -233,6 +233,28 @@ else:
         fails.append("_site is stale: its oldest page predates the newest file in build/ "
                      "- re-run build/build.sh (or build/build.py) before trusting these checks")
 
+# --------------------------------------------------------------------------- engine syntax
+# The flavouring checks below read VARIANTS with a regex, so a missing comma between two entries
+# passes them and takes the whole Exam Engine down in the browser. Parse the file if node is here.
+ENGINE = os.path.join(BUILD_DIR, "practice_engine.js")
+
+
+def check_engine_syntax():
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        print("  (node not on PATH: engine syntax not checked)")
+        return
+    try:
+        subprocess.run([node, "--check", ENGINE], check=True, capture_output=True)
+    except subprocess.CalledProcessError as exc:
+        fails.append("build/practice_engine.js does not parse: %s"
+                     % exc.stderr.decode("utf-8", "replace").strip().splitlines()[:3])
+
+
+check_engine_syntax()
+
 print("FAILURES:", len(fails))
 for f in fails[:15]:
     print("  -", f)

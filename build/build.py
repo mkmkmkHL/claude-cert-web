@@ -935,6 +935,7 @@ SHELL = """<!DOCTYPE html><html lang="en"><head>
 <script src="/site-assets/tw.js"></script>
 <link rel="stylesheet" href="/stylesheets/extra.css">
 <link rel="stylesheet" href="/site-assets/site.css">
+<link rel="icon" type="image/svg+xml" href="/site-assets/favicon.svg">
 </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased overflow-x-hidden">
 <aside id="left-sidebar" class="left-sidebar"><div class="px-6 mb-6 flex items-center gap-3">
 <div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[18px]">verified</span></div>
@@ -1164,6 +1165,7 @@ def main():
 
     open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(
         '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        '<link rel="icon" type="image/svg+xml" href="/site-assets/favicon.svg">'
         '<meta http-equiv="refresh" content="0; url=/practice-engine.html">'
         '<script>location.replace("/practice-engine.html")</script></head>'
         '<body>Practice tests moved to the <a href="/practice-engine.html">practice engine</a>.</body></html>')
@@ -1252,7 +1254,7 @@ def main():
     os.makedirs(os.path.join(OUT, "stylesheets"), exist_ok=True)
     shutil.copy(os.path.join(SRC, "stylesheets", "extra.css"), os.path.join(OUT, "stylesheets", "extra.css"))
     os.makedirs(os.path.join(OUT, "site-assets"), exist_ok=True)
-    for fn in ("site.css", "tw.js", "practice_engine.js"):
+    for fn in ("site.css", "tw.js", "practice_engine.js", "favicon.svg"):
         shutil.copy(os.path.join(ROOT, fn), os.path.join(OUT, "site-assets", fn))
     for sec in [s for s, _ in EXAMS] + ["guide", "certificates"]:
         sdir, odir = os.path.join(SRC, sec), os.path.join(OUT, sec)

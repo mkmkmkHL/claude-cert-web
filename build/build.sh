@@ -11,6 +11,8 @@ git clone --depth 1 https://github.com/preporato/claude-certification-guide.git 
 git clone --depth 1 https://github.com/pjsofts/claude-certified-developer-guide.git _ccdvp
 git clone --depth 1 https://github.com/gwythyr/ccdv-practice-exam.git _gw
 git clone --depth 1 https://github.com/utkarsh1agarwal/claude-architect-exam-guide.git _ut
+git clone --depth 1 https://github.com/EnkrateiaLucca/claude-architect-foundations-cert.git _eluf
+git clone --depth 1 https://github.com/EnkrateiaLucca/claude-architect-pro-cert.git _elup
 git clone --depth 1 https://github.com/evggzzz/ccao-f-guide.git _evg
 git clone --depth 1 https://github.com/CorporateChittyChat/claude-certification-prep.git _cc
 git clone --depth 1 https://github.com/Breeganzo/CCDV-F-Preparation.git _brz

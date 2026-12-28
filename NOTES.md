@@ -89,13 +89,17 @@ directory, so one author appears under each certification they cover.
 mode is restricted to Associate–Foundations (PR #17): it re-presents a bank item as a persona-driven
 scenario (`CASES` in `build/practice_engine.js`) and greys out options the scenario rules out.
 
-- **186 of the 236 Associate items are flavoured** (as of the 2026-12-22 refresh), each by two of the 13
-  personas in `CASES`. The other 50 are paullarionov's, whose stems are already second-person scenarios:
-  the build marks those `selfcase`, the engine shows the source stem under a **Scenario from the source**
-  pill and skips the persona block, so one card never carries two "you are" stories. New upstream items
-  land unflavoured: they still get a persona, just with the raw stem. `site_checks.py` prints
-  `associate items without it: N` after every build — that number is the flavouring to-do list, and a
-  content gap never blocks a deploy.
+- **All 236 Associate items are flavoured** (since 2026-12-28). The last 50 were paullarionov's: each now
+  carries one persona rewrite, picked from the 13 in `CASES` by whose working life fits the item, and 8 of
+  them also reword the options that named the source's setting (an item about restricted collections
+  became restricted client folders, so option A had to follow). Keyed by stem hash, so no `h` stamp is
+  needed; `h` stays required only for id-keyed entries.
+- `selfcase` still earns its place: it is what an **unflavoured** Associate item falls back to (source stem
+  under a **Scenario from the source** pill, no persona block, so one card never carries two "you are"
+  stories), and it is what a second-person source gets on the Practice page. Nothing in the Associate deck
+  uses the fallback today; keep it anyway, because the next upstream bank lands unflavoured.
+- `site_checks.py` prints `associate items without it: N` after every build. That number is the flavouring
+  to-do list, and a content gap never blocks a deploy.
 - **Every id-keyed flavouring entry carries `h:`**, the stem hash it was written against. `variantsFor()`
   drops an entry whose `h` no longer matches, so a reworded question falls back instead of being shown next
   to a scenario that describes something else. `site_checks.py` fails the build on an `h` mismatch, on a
@@ -255,6 +259,15 @@ Then confirm, in this order:
    exception); and every exam-engine flavouring still belongs to its question (see the Associate section).
    Its `ALLOWED` map restates source → certification on its own, so a mistagged `sec` in
    `build.py` fails here instead of shipping.
+
+   Two more guards went in on 2026-12-28, after both failure modes actually happened. **A stale `_site`
+   fails**: the oldest page in `_site` may not predate the newest file in `build/`. Until then the checks
+   had validated a five-day-old build, because the local mirror’s `bash` call died on a Windows path and
+   nothing noticed. The checker’s own mtime is deliberately not a build input, so editing a check never
+   makes a good build look stale. **`build/practice_engine.js` is parsed** with `node --check` when node is
+   on PATH: the flavouring checks read `VARIANTS` with a regex, so a missing comma between two entries
+   passes every one of them and takes the whole Exam Engine down in the browser. That is exactly what
+   happened once, and only the headless walk caught it.
 3. Engine smoke: load `practice-engine.html` headless, answer 50 questions across all three modes, expect
    zero console errors. `node pptr/flavour_test.js` and `node pptr/engine_walk.js` (local scratch, need a
    browser) do the flavouring half: the first runs the real lookup over the whole bank, the second walks a
@@ -312,5 +325,14 @@ Then confirm, in this order:
 - `paullarionov` simulator is copied through as a raw app; converting it to our shell would make it match.
 - The headless checks (engine sweep, sidebar click-through, screenshots) stay in local scratch scripts: they
   need a browser and a port. `build/checks/site_checks.py` is the part that belongs in the repo.
-- No favicon is shipped, so every page logs one `/favicon.ico` 404 in the browser console. Harmless, but it
-  dirties "console is clean" assertions; an inline SVG in `SHELL` would settle it.
+- `lsszz2100/Claude-architect-Certification` is a real 91-chapter book, and Korean: `README.en.md` says so
+  ("the book is written in Korean... this README is the English introduction"). It covers CCAR-F only
+  (`pages/*.md` has zero hits for the other four exams), so on an English-only site it is 91 pages nobody
+  reads. If a `/ko` track is ever wanted, this is the source - take chapters 01-16 and 17-22 and `26_practice_questions.md`,
+  skip `23_sample_q1_4.md`, which is Korean renderings of the sample items Anthropic publishes itself.
+- `RitOnchain/awesome-claude-certifications` is English, covers all five exams, and polices its own integrity
+  (`myths-and-scams.md`: "every practice question in this document was written for this guide from the public
+  exam objectives"). Harvested in the wave after this one: `exam-rules.md` and the reference pages first, then
+  its questions. Held back there: its Professional-tier distractors degrade (`CCAR-P`: 58% of options are four
+  words or fewer - the same reason `srinipusuluri` was rejected), `free-courses.md` is a 38-row catalog that
+  will rot, and every page footer carries a sponsor banner and a follow-X CTA to strip.

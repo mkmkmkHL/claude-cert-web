@@ -6,7 +6,7 @@ known to break. Public-facing copy lives in [README.md](README.md); shipped hist
 [build/DESIGN.md](build/DESIGN.md). **This file is the only place maintenance facts go** — when you add a
 source, a bank, or a gotcha, edit the certification section here, nowhere else.
 
-Numbers below are from the 2026-12-22 build: 573 pages, 1,788 unique questions, 13 sources. Regenerated
+Numbers below are from the 2026-12-28 build: 589 pages, 1,908 unique questions, 15 sources. Regenerated
 facts (`{{QS}}`, `{{SRC}}`, `{{QSC}}`) come from `build.py`, so stale counts cannot ship.
 
 ## How the repo maps to the site
@@ -156,12 +156,13 @@ kept for old bookmarks) — the engine is the only practice page.
 
 # Architect – Foundations (CCAR-F)
 
-513 questions · 230 pages · the deepest lesson library, and the widest license spread.
+573 questions · 237 pages · the deepest lesson library, and the widest license spread.
 
 | Source | Site path | What it gives |
 |---|---|---|
 | `Amey-Thakur/CLAUDE-CERTIFICATIONS` | exam pages | 3 mock exams + guide pages. |
-| `paullarionov/claude-certified-architect` (**no license**) | `/paullarionov/` + 260 bank Qs | One long guide + TOC (`guide_en.md`, `README.md`); translations skipped (his simulator ships 60 items inline, not 64). Also a self-contained **practical exam simulator** (`practical_test_en.html`), copied through as an app and linked from the nav, not converted. `pau_items()` harvests his five `exams/<track>/questions.en.json` banks; attribution only, see Parked. |
+| `paullarionov/claude-certified-architect` (**CC BY-NC 4.0** since 2026-12-27; unlicensed before) | `/paullarionov/` + 260 bank Qs | One long guide + TOC (`guide_en.md`, `README.md`); translations skipped (his simulator ships 60 items inline, not 64). Also a self-contained **practical exam simulator** (`practical_test_en.html`), copied through as an app and linked from the nav, not converted. `pau_items()` harvests his five `exams/<track>/questions.en.json` banks; attribution only, see Parked. |
+| `EnkrateiaLucca/claude-architect-foundations-cert` (**no license**) | `/elu/foundations/` (7 pages) + 60 bank Qs | Full CCAR-F course: `lessons/00-exam-blueprint.md` then one lesson per domain and exam strategy; `questions/questions.json` is 60 scenario items with `why` plus a `wrong` note per distractor. `elu_items()` keeps his stem as written - his `scenario` field is a topic label, not case text - and `elu_domains()` takes domain names from his own blueprint table. Attribution only, takedown honoured. His `exercises/`, `.apkg`, PDFs and generated HTML are not shipped. |
 | `Laverde97/claude-certification-hub` (**no license**) | `/hub/` 160 pages | CCAR-F lesson library, attribution only. Must be consumed as the built `gh-pages` branch: the source `.qmd` files pull 400+ code includes from a `_generated/` tree that is never committed, so only rendered pages are complete. `read_hub()` lifts `<main class="content">`, strips quarto chrome, rewrites links under `/hub/`. Upstream regenerates gh-pages, so the nightly picks their changes up. |
 | `hamzafarooq/claude-certified-architect` (MIT) | `/hamza/` | 5 per-domain cheat sheets (`cheat-sheet/domain1-5.md`), labels from H1. |
 | `utkarsh1agarwal/claude-architect-exam-guide` (MIT) | `/utkarsh/foundations/` (11 pages) + bank | 9 mock exams, 570 original scenario questions with rationales, parsed by `ut_items()`; 6 land on this exam, 3 on Architect–Professional. His CCAR-F prep guide (about-the-exam, study plan, domain pages, cheat sheets) publishes as `/utkarsh/foundations/`, rank-sorted. |
@@ -175,11 +176,12 @@ questions, single markdown, **no license**); mirror `claude-cert-olivieralter-ar
 
 # Architect – Professional (CCAR-P)
 
-393 questions · 35 pages · the guide that used to be thin is now his own prep guide, 12 pages.
+453 questions · 44 pages · two full courses now cover this tier: utkarsh1agarwal's prep guide and EnkrateiaLucca's lessons.
 
 | Source | Site path | What it gives |
 |---|---|---|
 | `Amey-Thakur/CLAUDE-CERTIFICATIONS` | exam pages | 3 mock exams + guide pages. |
+| `EnkrateiaLucca/claude-architect-pro-cert` (**no license**) | `/elu/professional/` (9 pages) + 60 bank Qs | The CCAR-P twin of the Foundations course: 8 domain lessons, blueprint, exam strategy, and 60 items of which 5 are two-answer with five options - the only multi-answer Architect items we serve that are not Amey's. His blueprint table has no `D3` row, so `elu_domains()` falls back to the `**Exam domain:** D3` header in `lessons/03-integration.md`. |
 | `utkarsh1agarwal/claude-architect-exam-guide` (MIT) | `/utkarsh/professional/` (12 pages) + bank | 3 of his 9 mock exams, plus his CCAR-P prep guide: 7 domain deep dives, study plan, cheat sheet. Published by `ut_guide_groups()`; his cheat-sheet pages route to the Cheat sheets fold. |
 | `preporato/claude-certification-guide` | `/preporato/ccar-p/` | Guide + practice questions. |
 | `CorporateChittyChat/claude-certification-prep` | `/certprep/ccar-p/` | Guide pages only. |
@@ -210,7 +212,8 @@ items only), no duplicate-of-duplicate padding.
 ## Licensing and takedowns
 
 - Every build re-clones; nothing is vendored except the approved frozen `vendor/vkorost/` archive.
-- Two sources have no license (`gwythyr`, `Laverde97` hub): attribution only, owner accepted the risk with
+- Three sources have no license (`gwythyr`, `Laverde97` hub, `EnkrateiaLucca` courses): attribution only,
+  the owner accepted the risk with
   the site public, honour any removal request the same day.
 - `CorporateChittyChat` is CC BY-NC-SA 4.0 — non-commercial, share-alike; the site is non-commercial and
   credits them on the Sources page. Guide pages only, never their question files, to avoid duplicates.
@@ -294,8 +297,10 @@ Then confirm, in this order:
 - **`paullarionov/claude-certified-architect` ships five question banks, harvested 2026-12-22**:
   `exams/{ccao-f,ccdv-f,ccdv-p,ccar-f,ccar-p}/questions.en.json`, 260 items (60 on Architect–Foundations,
   50 each elsewhere): scenario, options, answer, explanation and a `sources`/`verified_on`/`volatile`
-  provenance trail, weighted to the 2026-12-07 blueprints. The repo has **no LICENSE file** — owner
-  accepted attribution-only serving on 2026-12-22, so a takedown request is honoured immediately. His item
+  provenance trail, weighted to the 2026-12-07 blueprints. The repo had **no LICENSE file** when we
+  started serving it; upstream added **CC BY-NC 4.0** on 2026-12-27, which covers redistribution for a
+  non-commercial site. The owner had accepted attribution-only serving on 2026-12-22, before any
+  licence existed, so a takedown request is still honoured immediately. His item
   ids are reused across banks, so `pau_items()` drops them and extras are addressed by stem hash like
   ray and preporato. `scenario` + `question` are joined into one stem and the item is marked `selfcase`.
 - `preporato` also publishes `practice/*.json` (150 items). Checked 2026-12-22: 29-30 of the 30 per track are

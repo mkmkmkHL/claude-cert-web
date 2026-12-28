@@ -26,6 +26,8 @@ UT = os.path.normpath(os.path.join(REPO, "_ut"))
 EVG = os.path.normpath(os.path.join(REPO, "_evg"))
 HAMZA = os.path.normpath(os.path.join(REPO, "_hamza"))
 HUB = os.path.normpath(os.path.join(REPO, "_hub"))
+ELUF = os.path.normpath(os.path.join(REPO, "_eluf"))   # EnkrateiaLucca CCAR-F course
+ELUP = os.path.normpath(os.path.join(REPO, "_elup"))   # EnkrateiaLucca CCAR-P course
 OUT = os.path.normpath(os.path.join(REPO, "_site"))
 RAY_GITHUB = "https://github.com/raybeecham/claude-certified-associate-foundations/blob/main/"
 PAU_GITHUB = "https://github.com/paullarionov/claude-certified-architect/blob/main/"
@@ -37,6 +39,8 @@ EVG_GITHUB = "https://github.com/evggzzz/ccao-f-guide/blob/main/"
 HAMZA_GITHUB = "https://github.com/hamzafarooq/claude-certified-architect/blob/main/"
 UT_GITHUB = "https://github.com/utkarsh1agarwal/claude-architect-exam-guide/blob/main/"
 HUB_GITHUB = "https://github.com/Laverde97/claude-certification-hub/blob/gh-pages/"
+ELUF_GITHUB = "https://github.com/EnkrateiaLucca/claude-architect-foundations-cert/blob/main/"
+ELUP_GITHUB = "https://github.com/EnkrateiaLucca/claude-architect-pro-cert/blob/main/"
 
 EXAMS = [
     ("associate-foundations", "Associate \u2013 Foundations"),
@@ -512,6 +516,7 @@ def bank_extra():
     out += ut_items()
     out += brz_items()
     out += pau_items()
+    out += elu_items()
     return out
 
 def ut_items():
@@ -621,6 +626,72 @@ def pau_items():
     return out
 
 
+def elu_domains(dd):
+    """D1..D7 to domain name, read out of the course's own blueprint table (| D1 | Name | 27% | 16 | ...).
+    Falls back to the bare code if that table ever moves, so a label is never invented."""
+    fp = os.path.join(dd, "lessons", "00-exam-blueprint.md")
+    map = {}
+    if os.path.exists(fp):
+        for code, name in re.findall(r"^\|\s*(D\d)\s*\|\s*([^|]+?)\s*\|",
+                                     open(fp, encoding="utf-8").read(), re.M):
+            map[code] = name
+    lessons = os.path.join(dd, "lessons")
+    for fn in sorted(os.listdir(lessons)) if os.path.isdir(lessons) else []:
+        if not fn.endswith(".md"):
+            continue
+        head = open(os.path.join(lessons, fn), encoding="utf-8").read(700)
+        t = re.search(r"^# (?:Lesson \d+: )?(.+)$", head, re.M)
+        for code in re.findall(r"\*\*Exam domain:\*\* (D\d)", head):
+            if code not in map and t:
+                map[code] = t.group(1).strip()
+    return map
+
+
+def elu_items():
+    """EnkrateiaLucca's two Architect courses: questions/questions.json, 60 original scenario items each,
+    one answer per item except his select:2 pairs, with a per-distractor note in "wrong". Upstream has
+    **no license**: attribution only, removal on request, like gwythyr and Laverde97. His "scenario" field
+    is a topic label rather than case text, so the stem is kept exactly as written."""
+    import json as _json
+    out = []
+    for dd, exam in ((ELUF, "architect-foundations"), (ELUP, "architect-professional")):
+        fp = os.path.join(dd, "questions", "questions.json")
+        if not os.path.exists(fp):
+            continue
+        dom = elu_domains(dd)
+        for q in _json.load(open(fp, encoding="utf-8")):
+            opts, wrong = q.get("options") or {}, q.get("wrong") or {}
+            ans = q.get("answer")
+            letters = ans if isinstance(ans, list) else ([ans] if ans else [])
+            letters = [c for c in letters if c in opts]
+            stem = (q.get("stem") or "").strip()
+            if not stem or len(opts) < 2 or not letters:
+                continue
+            notes = " ".join("%s: %s" % (k, wrong[k]) for k in sorted(wrong) if wrong.get(k))
+            out.append({"exam": exam, "question": stem, "options": opts,
+                        "answer": letters[0], "answers": letters, "multi": len(letters) > 1,
+                        "rationale": " ".join(x for x in ((q.get("why") or "").strip(), notes) if x),
+                        "domain": dom.get(q.get("domain"), q.get("domain") or "General")})
+    return out
+
+
+def elu_guide_groups():
+    """The lessons that go with those banks: blueprint first, domain lessons in order, exam strategy last -
+    his file numbering already gives that order."""
+    groups = []
+    for dd, key, sec in ((ELUF, "foundations", "architect-foundations"),
+                         (ELUP, "professional", "architect-professional")):
+        lessons = os.path.join(dd, "lessons")
+        if not os.path.isdir(lessons):
+            continue
+        pages = [("elu/%s/%s.html" % (key, f[:-3]), prettify(f[:-3]), os.path.join(lessons, f))
+                 for f in sorted(os.listdir(lessons)) if f.endswith(".md")]
+        if pages:
+            groups.append({"label": "Architect course \u00b7 EnkrateiaLucca", "prefix": "elu/" + key + "/",
+                           "pages": pages, "sec": sec, "coarse": True})
+    return groups
+
+
 def ut_guide_groups():
     """utkarsh1agarwal study guides (MIT): study-guide/ is Architect-Foundations, professional/study-guide/
     is Architect-Professional. Only the mock exams were harvested before; the guides were sitting unused."""
@@ -683,7 +754,17 @@ KIND_LABEL = {"practice": "Practice", "course": "Course", "guides": "Guides",
 # is not repeated: "Exam guide", not "Architect Foundations".
 WHAT = {"amey": "Study guide", "ray-beecham": "Course", "evg": "7-domain guide", "pre": "Exam guide",
         "ccprep": "Prep guide", "vk": "CCDV-F book", "ccdvp": "Domain notes", "pau": "Architect guide",
-        "hub": "Lesson library", "hamza": "Domain cheats", "ut": "Study guide"}
+        "hub": "Lesson library", "hamza": "Domain cheats", "ut": "Study guide",
+        "eluf": "Course lessons", "elup": "Course lessons"}
+# Some sources publish no per-page upstream link, so the pages carry their own attribution line. He
+# ships no LICENSE file: the line names the author, links the repo, and says removal is on request.
+NOTE_ELU = (
+    '<p class="font-body-sm text-body-sm text-on-surface-variant" style="margin-top:2.5rem;'
+    'border-top:1px solid rgba(128,128,128,.25);padding-top:1rem">'
+    'Lessons and questions by <a href="https://github.com/EnkrateiaLucca/%s" rel="noopener"'
+    ' target="_blank">EnkrateiaLucca</a>, from his %s course. Upstream ships no LICENSE file, so'
+    ' this is served with attribution only and removed on request.</p>')
+
 WHAT_KIND = {"practice": "Practice questions", "cheats": "Cheat sheet"}
 # Pages that are practice or a cheat sheet rather than reading, by source and url. Anything a source
 # does not list here keeps the kind on its SOURCES row.
@@ -964,6 +1045,7 @@ def main():
     hamza = hamza_groups()
     hub = hub_groups()
     utguides = ut_guide_groups()
+    elug = elu_guide_groups()
     def tag(groups, sec):
         for g in groups:
             g.setdefault("sec", sec)
@@ -1007,6 +1089,16 @@ def main():
         {"key": "ut", "by": "utkarsh1agarwal", "kind": "guides", "nav": "Study guides \u00b7 utkarsh1agarwal", "crumb": "utkarsh1agarwal study guides",
          "gh": UT_GITHUB, "prefix": "utkarsh/", "landing": "/utkarsh/foundations/about-the-exam.html",
          "groups": utguides},
+        {"key": "eluf", "by": "EnkrateiaLucca", "kind": "guides",
+         "nav": "Course \u00b7 EnkrateiaLucca (Architect F)", "crumb": "EnkrateiaLucca CCAR-F course",
+         "gh": ELUF_GITHUB, "prefix": "elu/foundations/", "landing": "/elu/foundations/00-exam-blueprint.html",
+         "note": NOTE_ELU % ("claude-architect-foundations-cert", "Architect \u2013 Foundations"),
+         "groups": [g for g in elug if g["sec"] == "architect-foundations"]},
+        {"key": "elup", "by": "EnkrateiaLucca", "kind": "guides",
+         "nav": "Course \u00b7 EnkrateiaLucca (Architect P)", "crumb": "EnkrateiaLucca CCAR-P course",
+         "gh": ELUP_GITHUB, "prefix": "elu/professional/", "landing": "/elu/professional/00-exam-blueprint.html",
+         "note": NOTE_ELU % ("claude-architect-pro-cert", "Architect \u2013 Professional"),
+         "groups": [g for g in elug if g["sec"] == "architect-professional"]},
     ]
     src_specs = [(s["groups"], s["gh"], s["prefix"], s["crumb"], s["landing"], s["key"]) for s in SOURCES]
     for src in SOURCES:
@@ -1015,6 +1107,7 @@ def main():
             assert g.get("sec"), "source group without a certification: %s" % g["label"]
             assert g.get("kind", src["kind"]) in KINDS, "source group with an unknown kind: %s" % g["label"]
     prefix_of = {}
+    NOTE_OF = {s["prefix"]: s.get("note") for s in SOURCES}
     for groups, gh, prefix, sect, sect_url, sec in src_specs:
         prefix_of[sec] = prefix
         for g in groups:
@@ -1040,6 +1133,9 @@ def main():
                     'The author has since withdrawn the licence, so these chapters are frozen and no longer updated.</div>' + html)
         if grp:
             html = externalize(html, outrel, included, gh, prefix_of[sec])
+        note = NOTE_OF.get((grp or {}).get("prefix"))
+        if note:
+            html += note
         if outrel in CERT_INDEX:
             toc = list(toc) + [(2, "all-study-material", "All study material")]
         built.append((sect, sect_url, sec, title, html, toc, outrel))
@@ -1086,7 +1182,7 @@ def main():
                        crumb=crumb("Resources", "/guide/index.html", "Practice Engine"),
                        body=eng_body, toc="", maincls="home-wrap",
                        prevnext='<footer class="pn"><a class="pn-link pn-prev" href="/guide/quiz.html">\u2190 Command-line practice engine</a>'
-                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato, utkarsh1agarwal &amp; Breeganzo (MIT) \u00b7 CCDV-F set \u00a9 Matthew Purcell \u00b7 five-exam set \u00a9 paullarionov \u00b7 all used with attribution, removed on request</div><span></span></footer>'
+                                '<div class="pn-mid">Community question bank \u00a9 Amey Thakur, pjsofts, raybeecham, preporato, utkarsh1agarwal &amp; Breeganzo (MIT) \u00b7 CCDV-F set \u00a9 Matthew Purcell \u00b7 five-exam set \u00a9 paullarionov \u00b7 Architect courses \u00a9 EnkrateiaLucca \u00b7 all used with attribution, removed on request</div><span></span></footer>'
                                 '<script src="/site-assets/practice_engine.js"></script>')
     open(os.path.join(OUT, "practice-engine.html"), "w", encoding="utf-8").write(out)
 

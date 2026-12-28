@@ -23,13 +23,13 @@ ALLOWED = {
                               "developer-foundations/"],
     "developer-professional": ["ccdvp/", "certprep/ccdv-p/", "developer-professional/"],
     "architect-foundations": ["paullarionov/", "hub/", "hamza/", "preporato/cca-f/", "certprep/ccar-f/",
-                              "utkarsh/foundations/", "architect-foundations/"],
+                              "utkarsh/foundations/", "elu/foundations/", "architect-foundations/"],
     "architect-professional": ["preporato/ccar-p/", "certprep/ccar-p/", "utkarsh/professional/",
-                               "architect-professional/"],
+                               "elu/professional/", "architect-professional/"],
 }
 KIND_LABELS = {"Practice", "Course", "Guides", "Cheat sheets", "Lesson library", "Archived"}
 SRC_PREFIXES = ("ray-beecham/", "preporato/", "certprep/", "vkorost/", "ccdvp/", "paullarionov/",
-                "hub/", "hamza/", "evg/", "utkarsh/")
+                "hub/", "hamza/", "evg/", "utkarsh/", "elu/")
 MAX_FOLDS_PER_CERT = 6      # Practice, Course, Guides, Cheat sheets, Lesson library, Archived
 MAX_ROWS_PER_CERT = 45      # certification row + folds + the rows inside them (pages are one click down)
 
@@ -216,6 +216,23 @@ if os.path.exists(ENGINE_JS):
 
 print("bank per certification:", {c: bank[c] for c in CERTS}, "| total", sum(bank.values()),
       "| pages", len(pages))
+# --------------------------------------------------------------------------- build freshness
+# Every check above reads _site, so a stale artifact passes all of them: this script once
+# validated a build that never ran. Fail when the site is older than the scripts that make it.
+BUILD_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# A build input is anything in build/ that ends up in the output. Not this file: editing a check
+# should never make a good build look stale.
+newest_src = max(os.path.getmtime(os.path.join(BUILD_DIR, f)) for f in os.listdir(BUILD_DIR)
+                   if f.endswith((".py", ".html", ".js", ".sh", ".md")))
+if not os.path.isdir(SITE):
+    fails.append("_site is missing - run build/build.py before the checks")
+else:
+    oldest_page = min(os.path.getmtime(os.path.join(r, f))
+                      for r, _, fl in os.walk(SITE) for f in fl if f.endswith(".html"))
+    if oldest_page < newest_src:
+        fails.append("_site is stale: its oldest page predates the newest file in build/ "
+                     "- re-run build/build.sh (or build/build.py) before trusting these checks")
+
 print("FAILURES:", len(fails))
 for f in fails[:15]:
     print("  -", f)

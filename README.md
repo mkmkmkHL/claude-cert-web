@@ -67,6 +67,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-28 19:12 UTC | [987c8b4](https://github.com/mkmkmkHL/claude-cert-web/commit/987c8b49a38ee8fa5b92d39fc3cb0c3aa98d5d2b) — deploy log update [skip ci] | [production](https://claude-cert-71p1uew8d-mkmkmk3.vercel.app) |
 | 2026-12-28 17:04 UTC | [8593e4a](https://github.com/mkmkmkHL/claude-cert-web/commit/8593e4a86c102b7cb8ecc90b9df2d068748bd0c6) — deploy log update [skip ci] | [production](https://claude-cert-cok84mqcn-mkmkmk3.vercel.app) |
 | 2026-12-28 13:24 UTC | [8593e4a](https://github.com/mkmkmkHL/claude-cert-web/commit/8593e4a86c102b7cb8ecc90b9df2d068748bd0c6) — deploy log update [skip ci] | [production](https://claude-cert-e7xn6cxi7-mkmkmk3.vercel.app) |
 | 2026-12-28 13:22 UTC | [38c9520](https://github.com/mkmkmkHL/claude-cert-web/commit/38c95203b62ab51bf3b2003377ebc9bd64382d8d) — Merge pull request #27 from mkmkmkHL/engine-full-associate-coverage | [production](https://claude-cert-lateqk3ie-mkmkmk3.vercel.app) |
@@ -76,7 +77,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-28 11:49 UTC | deploy hook (nightly rebuild, no commit) | [preview](https://claude-cert-7l6m028zp-mkmkmk3.vercel.app) |
 | 2026-12-28 08:18 UTC | [2d89eda](https://github.com/mkmkmkHL/claude-cert-web/commit/2d89eda855122d04fbb1d9383ebe28af7ee0578c) — deploy log update [skip ci] | [production](https://claude-cert-nccz8xdw5-mkmkmk3.vercel.app) |
 | 2026-12-28 01:18 UTC | [11d52b5](https://github.com/mkmkmkHL/claude-cert-web/commit/11d52b502ddcfb265b44b25f5a0a3e277ecd81ce) — deploy log update [skip ci] | [production](https://claude-cert-66eaqklhm-mkmkmk3.vercel.app) |
-| 2026-12-27 20:47 UTC | [0930fe6](https://github.com/mkmkmkHL/claude-cert-web/commit/0930fe6fc1bf990956e29017dcc772efea1ce952) — deploy log update [skip ci] | [production](https://claude-cert-59ictf4zu-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

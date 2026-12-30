@@ -67,6 +67,7 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-29 18:56 UTC | [e6e3150](https://github.com/mkmkmkHL/claude-cert-web/commit/e6e3150525bfd8abed1bd461ac82f1fc35860713) — deploy log update [skip ci] | [production](https://claude-cert-plyju39c9-mkmkmk3.vercel.app) |
 | 2026-12-29 15:18 UTC | [28a4268](https://github.com/mkmkmkHL/claude-cert-web/commit/28a4268fd5ba162177700c026e30540492822965) — deploy log update [skip ci] | [production](https://claude-cert-7sxeikg1f-mkmkmk3.vercel.app) |
 | 2026-12-29 11:16 UTC | [28a4268](https://github.com/mkmkmkHL/claude-cert-web/commit/28a4268fd5ba162177700c026e30540492822965) — deploy log update [skip ci] | [production](https://claude-cert-igdfk26ll-mkmkmk3.vercel.app) |
 | 2026-12-29 02:31 UTC | [c7c86aa](https://github.com/mkmkmkHL/claude-cert-web/commit/c7c86aa72bb2de77d124b9a387012635e99b7513) — deploy log update [skip ci] | [production](https://claude-cert-9yvjpminn-mkmkmk3.vercel.app) |
@@ -76,7 +77,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-28 13:22 UTC | [38c9520](https://github.com/mkmkmkHL/claude-cert-web/commit/38c95203b62ab51bf3b2003377ebc9bd64382d8d) — Merge pull request #27 from mkmkmkHL/engine-full-associate-coverage | [production](https://claude-cert-lateqk3ie-mkmkmk3.vercel.app) |
 | 2026-12-28 13:22 UTC | deploy hook (nightly rebuild, no commit) | [preview](https://claude-cert-3h0t0huap-mkmkmk3.vercel.app) |
 | 2026-12-28 11:51 UTC | [e6f030c](https://github.com/mkmkmkHL/claude-cert-web/commit/e6f030ccaae2db9048ba763914747580db289ecc) — deploy log update [skip ci] | [production](https://claude-cert-3s41y4ekh-mkmkmk3.vercel.app) |
-| 2026-12-28 11:49 UTC | [5fa3ecd](https://github.com/mkmkmkHL/claude-cert-web/commit/5fa3ecde601f69ad5cb40337fabad8427918e55c) — Merge pull request #26 from mkmkmkHL/bank-2026-12-28-enkrateialucca | [production](https://claude-cert-mrvl13off-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)

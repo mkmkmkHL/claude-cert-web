@@ -67,6 +67,8 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 
 | When | Commit | Target / URL |
 |---|---|---|
+| 2026-12-30 14:37 UTC | [32be37a](https://github.com/mkmkmkHL/claude-cert-web/commit/32be37a8f991c1d1242fba96c23c7c5a76bba94e) — deploy log update [skip ci] | [production](https://claude-cert-bfpf9w86a-mkmkmk3.vercel.app) |
+| 2026-12-30 08:00 UTC | [32be37a](https://github.com/mkmkmkHL/claude-cert-web/commit/32be37a8f991c1d1242fba96c23c7c5a76bba94e) — deploy log update [skip ci] | [production](https://claude-cert-hl1do8lco-mkmkmk3.vercel.app) |
 | 2026-12-30 00:49 UTC | [9b22219](https://github.com/mkmkmkHL/claude-cert-web/commit/9b2221990ba445930a2583819d5d348155741433) — deploy log update [skip ci] | [production](https://claude-cert-d5jjmmux5-mkmkmk3.vercel.app) |
 | 2026-12-29 18:56 UTC | [e6e3150](https://github.com/mkmkmkHL/claude-cert-web/commit/e6e3150525bfd8abed1bd461ac82f1fc35860713) — deploy log update [skip ci] | [production](https://claude-cert-plyju39c9-mkmkmk3.vercel.app) |
 | 2026-12-29 15:18 UTC | [28a4268](https://github.com/mkmkmkHL/claude-cert-web/commit/28a4268fd5ba162177700c026e30540492822965) — deploy log update [skip ci] | [production](https://claude-cert-7sxeikg1f-mkmkmk3.vercel.app) |
@@ -75,8 +77,6 @@ Latest deployments (full history: [DEPLOYS.md](DEPLOYS.md)):
 | 2026-12-28 19:12 UTC | [987c8b4](https://github.com/mkmkmkHL/claude-cert-web/commit/987c8b49a38ee8fa5b92d39fc3cb0c3aa98d5d2b) — deploy log update [skip ci] | [production](https://claude-cert-71p1uew8d-mkmkmk3.vercel.app) |
 | 2026-12-28 17:04 UTC | [8593e4a](https://github.com/mkmkmkHL/claude-cert-web/commit/8593e4a86c102b7cb8ecc90b9df2d068748bd0c6) — deploy log update [skip ci] | [production](https://claude-cert-cok84mqcn-mkmkmk3.vercel.app) |
 | 2026-12-28 13:24 UTC | [8593e4a](https://github.com/mkmkmkHL/claude-cert-web/commit/8593e4a86c102b7cb8ecc90b9df2d068748bd0c6) — deploy log update [skip ci] | [production](https://claude-cert-e7xn6cxi7-mkmkmk3.vercel.app) |
-| 2026-12-28 13:22 UTC | [38c9520](https://github.com/mkmkmkHL/claude-cert-web/commit/38c95203b62ab51bf3b2003377ebc9bd64382d8d) — Merge pull request #27 from mkmkmkHL/engine-full-associate-coverage | [production](https://claude-cert-lateqk3ie-mkmkmk3.vercel.app) |
-| 2026-12-28 13:22 UTC | deploy hook (nightly rebuild, no commit) | [preview](https://claude-cert-3h0t0huap-mkmkmk3.vercel.app) |
 <!-- deploys:end -->
 
 ## Private mirrors (GitHub mkmkmkHL, daily `sync-upstream` workflow)
